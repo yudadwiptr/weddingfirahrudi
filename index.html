@@ -1102,8 +1102,10 @@ const DATA = {
     },
   ],
 
-  // Countdown menuju acara pertama (akad)
-  countdownTo: "2026-12-10T09:00:00+07:00",
+  // Halaman Save The Date: tanggal di kartu amplop + countdown (permintaan klien: tanggal resepsi)
+  countdownTo: "2026-12-17T10:00:00+07:00",
+  // Tombol "Simpan ke Kalender" di Save The Date: indeks DATA.events (0 = akad, 1 = walimatul ursy)
+  calendarEvent: 1,
 
 
   // ---- Love story ---- (★ ganti dengan cerita asli dari klien)
@@ -1176,13 +1178,15 @@ const EMBLEM = 'public/assets/web/ornamen_01_emblem_pinto_aceh_rencong.webp';
 /* =====================================================================
    RENDER DARI DATA
    ===================================================================== */
+// Tanggal di kartu Save The Date (dari countdownTo = resepsi)
 const AKAD = (() => {
   const d = new Date(DATA.countdownTo), tz = { timeZone: 'Asia/Jakarta' };
   return {
     day: d.toLocaleDateString('id-ID', { weekday: 'long', ...tz }).toUpperCase() + ',',
     dayMonth: d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', ...tz }),
     year: d.toLocaleDateString('id-ID', { year: 'numeric', ...tz }),
-    dots: d.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric', ...tz }).split(/\D+/).join(' . '),
+    // tanggal di halaman gerbang tetap tanggal akad (acara pertama)
+    dots: new Date(DATA.events[0].start).toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric', ...tz }).split(/\D+/).join(' . '),
   };
 })();
 function bindText(){
@@ -1248,7 +1252,7 @@ function renderEvents(){
     </div>
   </section>`;
   }).join('');
-  $('#calAkad').href = gcalLink(DATA.events[0]);
+  $('#calAkad').href = gcalLink(DATA.events[DATA.calendarEvent || 0]);
 }
 function renderStory(){
   $('#timeline').innerHTML = DATA.story.map((s, i) => `
