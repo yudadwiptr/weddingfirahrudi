@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Firah & Rudi · Undangan Pernikahan</title>
+<meta name="description" content="Undangan pernikahan Musfirah & Rudi Salazar · Kamis, 10 Desember 2026 · Pidie Jaya, Aceh.">
+<meta property="og:title" content="The Wedding of Firah & Rudi">
+<meta property="og:description" content="Kamis, 10 Desember 2026 · Pidie Jaya, Aceh">
+<meta property="og:image" content="public/assets/02_Amplop_dan_Bingkai/amplop_01_tertutup_segel_pinto_aceh.png">
+<meta name="theme-color" content="#380810">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png">
+<link rel="preload" as="image" href="public/assets/transparan/amplop_01_tertutup_segel_pinto_aceh.png">
+
+<style>
+/* =====================================================================
+   TOKENS
+   ===================================================================== */
+:root{
+  --maroon:#4A0E17; --maroon-2:#380810;
+  --emerald:#132A1E; --emerald-2:#0D1F16;
+  --teak:#261710;
+  --gold:#C8A45D; --gold-2:#E2C275;
+  --ivory:#F4EDE0; --ivory-2:#FAF6EE;
+  --ink:#2C1A12; --light:#F7F1E5;
+  --ambient:#12090B;
+
+  --f-display:"Cormorant Garamond", Georgia, serif;
+  --f-deco:"Cinzel Decorative", "Cormorant Garamond", serif;
+  --f-script:"Great Vibes", cursive;
+  --f-body:"Lora", Georgia, serif;
+
+  --W:min(100vw, 430px);              /* lebar kontainer */
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --A:"public/assets/";                 /* hanya catatan; path ditulis penuh */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--ambient);
+  color:var(--light);
+  font-family:var(--f-body);
+  font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden; height:100dvh}
+img{display:block;max-width:100%;user-select:none;-webkit-user-drag:none}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Kontainer mobile */
+.app{
+  max-width:430px; min-height:100dvh; margin:0 auto;
+  position:relative; overflow-x:hidden;
+  background:var(--maroon-2);
+  box-shadow:0 0 120px rgba(0,0,0,.7);
+}
+
+/* =====================================================================
+   SECTION DASAR — background sticky 9:16 agar tidak pecah saat konten
+   lebih tinggi dari layar
+   ===================================================================== */
+.sec{position:relative; min-height:100dvh; overflow:hidden; isolation:isolate}
+.sec-bg{
+  position:sticky; top:0; height:100dvh; margin-bottom:-100dvh;
+  background:center/cover no-repeat; z-index:-2;
+}
+.sec-bg::after{content:"";position:absolute;inset:0}
+.sec-inner{position:relative; padding:88px 26px 96px; text-align:center}
+
+.bg-taman  {background-image:url("public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png")}
+.bg-tirai  {background-image:url("public/assets/01_Backgrounds/bg_02_tirai_beludru_hijau_marun.png")}
+.bg-damask {background-image:url("public/assets/01_Backgrounds/bg_03_dinding_kayu_damask.png")}
+.bg-taman::after {background:radial-gradient(120% 80% at 50% 45%, rgba(56,8,16,.25), rgba(18,9,11,.82) 85%)}
+.bg-tirai::after {background:linear-gradient(180deg, rgba(13,31,22,.55), rgba(18,9,11,.35) 40%, rgba(56,8,16,.6))}
+.bg-damask::after{background:linear-gradient(180deg, rgba(18,9,11,.45), rgba(38,23,16,.25) 50%, rgba(18,9,11,.7))}
+
+/* Kertas renda kasab — renda atas & bawah dijaga, bagian tengah memanjang */
+.paper{
+  color:var(--ink);
+  background:#EFE4CF;
+  border-style:solid; border-width:0;
+  border-image-source:url("public/assets/01_Backgrounds/bg_04_kertas_renda_kasab_aceh.png");
+  border-image-slice:196 0 228 0 fill;
+  border-image-width:calc(var(--W) * .255) 0 calc(var(--W) * .297) 0;
+  border-image-repeat:stretch;
+}
+.paper .sec-inner{padding-top:calc(var(--W) * .255 + 40px); padding-bottom:calc(var(--W) * .297 + 40px)}
+
+/* =====================================================================
+   TIPOGRAFI
+   ===================================================================== */
+.script{font-family:var(--f-script); font-weight:400; color:var(--gold-2); font-size:2.6rem; line-height:1.1}
+.paper .script{color:#8A5A1E}
+.title{font-family:var(--f-display); font-weight:600; font-size:2rem; line-height:1.15; letter-spacing:.01em}
+.lead{font-family:var(--f-display); font-style:italic; font-size:1.15rem; line-height:1.55; opacity:.9}
+.small{font-size:.85rem}
+.gold{color:var(--gold-2)}
+.rule{width:120px;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+
+/* Ikon line-art putih di atas hitam */
+.icon{mix-blend-mode:screen; pointer-events:none}
+
+/* =====================================================================
+   ANIMASI
+   ===================================================================== */
+.rv{opacity:0; transform:translate3d(0,28px,0); transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:calc(var(--i,0) * 110ms)}
+.rv.in{opacity:1; transform:none}
+.rv-scale{transform:scale(.94)}
+.rv-scale.in{transform:none}
+
+@keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
+@keyframes sway{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-6px,0) rotate(1.4deg)}}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glint{0%,55%{transform:translate3d(-120%,0,0) rotate(25deg);opacity:0}65%{opacity:1}85%,100%{transform:translate3d(120%,0,0) rotate(25deg);opacity:0}}
+@keyframes mote{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translate3d(var(--dx,10px),-90px,0) scale(1);opacity:0}}
+.float{animation:float 6s ease-in-out infinite; will-change:transform}
+.sway{animation:sway 8s ease-in-out infinite; will-change:transform}
+
+/* =====================================================================
+   S1 · COVER
+   ===================================================================== */
+.cover{
+  position:fixed; inset:0; z-index:100;
+  display:flex; justify-content:center;
+  background:var(--ambient);
+  transition:opacity 1.2s var(--ease), transform 1.4s var(--ease);
+}
+.cover.leaving{opacity:0; transform:scale(1.08); pointer-events:none}
+.cover.gone{display:none}
+.cover-frame{position:relative; width:100%; max-width:430px; height:100%; overflow:hidden}
+.cover-bg{position:absolute; inset:0; background:center/cover no-repeat url("public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png"); animation:kenburns 18s ease-in-out infinite alternate; will-change:transform}
+.cover-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,9,11,.78) 0%, rgba(18,9,11,.15) 30%, rgba(18,9,11,.1) 55%, rgba(18,9,11,.88) 100%)}
+.cover-inner{
+  position:relative; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  padding:max(36px, env(safe-area-inset-top)) 24px max(26px, env(safe-area-inset-bottom));
+  text-align:center; overflow-y:auto; gap:14px;
+}
+.eyebrow{font-family:var(--f-display); font-weight:600; font-size:.8rem; letter-spacing:.42em; color:var(--gold-2); padding-left:.42em}
+.cover-names{font-family:var(--f-deco); font-weight:400; font-size:2.35rem; line-height:1.1; margin:10px 0 6px; color:var(--ivory-2); text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.cover-names .amp{display:block; font-family:var(--f-script); font-size:2.2rem; color:var(--gold-2); margin:2px 0}
+.cover-date{font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ivory)}
+
+.cover-env{position:relative; width:min(84%, 52dvh); aspect-ratio:896/640; flex-shrink:1}
+.cover-env img{width:100%; height:100%; object-fit:cover; filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
+.seal-btn{
+  position:absolute; left:50%; top:50%; width:22%; aspect-ratio:1; transform:translate(-50%,-50%);
+  border-radius:50%; border:none; padding:0; background:transparent; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.seal-btn::before, .seal-btn::after{
+  content:""; position:absolute; inset:-6%; border-radius:50%;
+  border:1.5px solid rgba(243,213,141,.85); pointer-events:none;
+  animation:sealPulse 2.4s ease-out infinite;
+}
+.seal-btn::after{animation-delay:1.2s}
+.seal-btn:focus-visible{outline:2px solid var(--gold-2); outline-offset:6px}
+.seal-btn:active{transform:translate(-50%,-50%) scale(.94)}
+@keyframes sealPulse{0%{transform:scale(1); opacity:.9}100%{transform:scale(1.7); opacity:0}}
+.seal-glint{position:absolute; inset:4%; border-radius:50%; overflow:hidden; mix-blend-mode:screen; pointer-events:none}
+.seal-glint::before{content:""; position:absolute; inset:-30%; background:linear-gradient(90deg, transparent 35%, rgba(255,236,180,.85) 50%, transparent 65%); animation:glint 4.5s ease-in-out infinite 1.2s}
+
+/* Plakat label undangan — bingkai ganda kasab + filigree sudut */
+.cover-foot{width:100%; display:flex; flex-direction:column; align-items:center}
+.plaque{
+  position:relative; box-sizing:border-box;
+  width:88%; max-width:340px; margin:0 auto 14px;
+  padding:22px 30px 20px; text-align:center;
+  background:linear-gradient(160deg, rgba(64,12,20,.92) 0%, rgba(28,12,10,.95) 100%);
+  border:1px solid rgba(200,164,93,.7);
+  outline:1px solid rgba(200,164,93,.35); outline-offset:-6px;
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  box-shadow:0 12px 30px rgba(0,0,0,.65), inset 0 0 20px rgba(200,164,93,.12);
+}
+.plaque .fil{position:absolute; width:20px; height:20px; color:var(--gold); pointer-events:none}
+.plaque .fil.tl{top:9px; left:9px}
+.plaque .fil.tr{top:9px; right:9px; transform:scaleX(-1)}
+.plaque .fil.bl{bottom:9px; left:9px; transform:scaleY(-1)}
+.plaque .fil.br{bottom:9px; right:9px; transform:scale(-1,-1)}
+.seal-hint{font-family:var(--f-display); font-style:italic; font-size:14px; letter-spacing:.03em; color:#E8DEC8; opacity:.9; animation:hintFade 2.4s ease-in-out infinite}
+@keyframes hintFade{0%,100%{opacity:.55}50%{opacity:1}}
+.plaque-to{font-family:var(--f-display); font-style:italic; font-size:13px; letter-spacing:.04em; color:#E8DEC8}
+.plaque-div{display:flex; align-items:center; justify-content:center; gap:10px; margin:9px auto 8px; width:72%; color:var(--gold); font-size:10px; line-height:1}
+.plaque-div::before, .plaque-div::after{content:""; flex:1; height:1px}
+.plaque-div::before{background:linear-gradient(90deg, transparent, var(--gold))}
+.plaque-div::after{background:linear-gradient(90deg, var(--gold), transparent)}
+.guest{
+  font-family:var(--f-display); font-weight:600; font-size:23px; line-height:1.25;
+  color:#F3D58D; word-break:break-word;
+  text-shadow:0 1px 2px rgba(0,0,0,.7), 0 0 14px rgba(243,213,141,.22);
+}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  font-family:var(--f-body); font-weight:600; font-size:.95rem; letter-spacing:.02em;
+  padding:13px 28px; border-radius:999px; cursor:pointer; text-decoration:none;
+  color:var(--maroon-2);
+  background:linear-gradient(180deg, var(--gold-2), var(--gold));
+  border:1px solid #F0D99A;
+  box-shadow:0 0 0 3px rgba(74,14,23,.85), 0 0 0 4px var(--gold), 0 10px 24px rgba(0,0,0,.45);
+  transition:transform .25s var(--ease), filter .25s;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.btn-ghost{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:9px 18px; border-radius:999px; cursor:pointer; text-decoration:none;
+  font-size:.85rem; font-weight:500;
+  color:var(--gold-2); background:rgba(18,9,11,.25); border:1px solid rgba(226,194,117,.7);
+  transition:background .25s;
+}
+.btn-ghost:hover{background:rgba(200,164,93,.18)}
+.btn-ghost svg{width:15px;height:15px}
+
+/* =====================================================================
+   S2 · SAVE THE DATE
+   ===================================================================== */
+.s-date .sec-inner{padding-bottom:0; display:flex; flex-direction:column; align-items:center; min-height:100dvh}
+.env-open{position:relative; width:100%; max-width:380px; aspect-ratio:896/1200; margin-top:4px}
+.env-open img{width:100%; height:100%; filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
+.env-card{
+  position:absolute; left:16%; right:16%; top:40%; height:22%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:var(--ink); text-align:center;
+}
+.env-card .script{color:#7A2A20; font-size:clamp(1.55rem, 7.6vw, 2.1rem)}
+.env-card .d{font-family:var(--f-display); font-weight:600; font-size:clamp(1rem, 4.6vw, 1.2rem); letter-spacing:.12em; margin:0 0 8px; color:var(--maroon)}
+.count{display:flex; gap:6px; justify-content:center}
+.count div{
+  width:clamp(44px, 12.5vw, 54px); padding:5px 0 3px;
+  background:var(--maroon); color:var(--ivory-2); border-radius:6px;
+  border:1px solid var(--gold);
+}
+.count b{display:block; font-family:var(--f-display); font-weight:600; font-size:clamp(1.15rem,5.4vw,1.45rem); line-height:1}
+.count span{font-size:.62rem; letter-spacing:.04em; opacity:.85}
+.count-done{font-family:var(--f-display); font-style:italic; font-size:1.05rem; color:var(--maroon)}
+.s-date .after{margin-top:-6%; position:relative; z-index:2}
+.moss{position:relative; width:118%; margin:18px -9% 0; margin-top:auto; z-index:1}
+.moss img{width:100%}
+.motes{position:absolute; inset:0; pointer-events:none}
+.motes i{
+  position:absolute; width:4px; height:4px; border-radius:50%;
+  background:radial-gradient(circle, #FFF2C4 0%, rgba(226,194,117,.8) 40%, transparent 70%);
+  box-shadow:0 0 8px 2px rgba(226,194,117,.55);
+  animation:mote var(--t,6s) ease-out infinite; animation-delay:var(--dl,0s);
+  opacity:0;
+}
+
+/* =====================================================================
+   S3 · AYAT
+   ===================================================================== */
+.emblem{width:140px; margin:0 auto 4px}
+.scallop{
+  position:relative; margin:8px auto 0; max-width:380px;
+  background:center/100% 100% no-repeat;
+  aspect-ratio:896/1200;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:17% 21.5%;
+  color:var(--light);
+}
+.ayat-id{font-family:var(--f-display); font-style:italic; font-size:.93rem; line-height:1.6; color:var(--light); margin:0 auto}
+.ayat-src{display:inline-block; font-family:var(--f-display); font-weight:600; letter-spacing:.12em; color:var(--gold-2); font-size:.9rem}
+
+/* =====================================================================
+   S4 · MEMPELAI
+   ===================================================================== */
+.corner{position:absolute; width:46%; pointer-events:none; z-index:0}
+.corner.tr{top:calc(var(--W) * .12); right:-12%; transform:rotate(-12deg)}
+.corner.bl{bottom:calc(var(--W) * .16); left:-14%; transform:scaleX(-1) rotate(-14deg)}
+.corner img{width:100%}
+.paper .sec-inner{z-index:1}
+.salam{font-family:var(--f-display); font-size:1.08rem; line-height:1.6; max-width:32ch; margin:10px auto 34px}
+.person{position:relative}
+.oval{position:relative; width:250px; margin:0 auto; aspect-ratio:896/1200}
+.oval .photo{
+  position:absolute; inset:0;
+  clip-path:ellipse(29% 36% at 51% 50%);
+  background:radial-gradient(circle at 50% 38%, #6B1A26, var(--maroon-2) 70%);
+  display:grid; place-items:center;
+}
+.oval .photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.oval .photo .ini{font-family:var(--f-deco); font-size:3.4rem; color:var(--gold-2)}
+.oval > img.frame{position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 10px 16px rgba(44,26,18,.35))}
+.p-name{font-family:var(--f-display); font-weight:600; font-size:1.9rem; line-height:1.15; color:var(--maroon); margin-top:6px}
+.p-nick{font-family:var(--f-script); font-size:1.7rem; color:#8A5A1E; line-height:1}
+.p-parent{font-size:.92rem; margin-top:10px; line-height:1.65}
+.p-parent b{font-weight:600}
+.pill{
+  display:inline-flex; align-items:center; gap:7px; margin-top:14px;
+  padding:7px 16px; border-radius:999px; text-decoration:none;
+  background:var(--maroon); color:var(--ivory-2); font-size:.85rem;
+  border:1px solid var(--gold);
+}
+.pill svg{width:15px;height:15px}
+.divider-emblem{width:110px; margin:34px auto}
+
+/* =====================================================================
+   S5 · ACARA
+   ===================================================================== */
+.arch{position:relative; width:290px; margin:0 auto; aspect-ratio:896/1200}
+.arch img{width:100%;height:100%}
+.arch-text{position:absolute; left:22%; right:22%; top:40%; bottom:8%; display:flex; flex-direction:column; align-items:center; justify-content:center}
+.arch-text .script{font-size:2.1rem}
+.arch-text .title{font-size:1.75rem; color:var(--ivory-2)}
+.event{margin-top:26px}
+.event .scallop{padding:16% 19%}
+.event .actions{display:flex; flex-wrap:wrap; justify-content:center; gap:6px}
+.event .btn-ghost{font-size:.74rem; padding:6px 11px; white-space:nowrap; gap:5px}
+.event .btn-ghost svg{width:13px;height:13px}
+.event .icon{width:58px; margin:0 auto}
+.event h3{font-family:var(--f-display); font-weight:600; font-size:1.6rem; line-height:1.15; color:var(--gold-2)}
+.event .day{font-family:var(--f-display); font-size:1.08rem; font-weight:600; margin-top:4px}
+.event .time{font-size:.85rem; color:var(--gold-2); letter-spacing:.04em}
+.event .place{font-weight:600; font-size:.92rem; margin-top:8px; line-height:1.35}
+.event .addr{font-size:.78rem; opacity:.85; margin:3px auto 12px; line-height:1.45}
+.dress{
+  margin:26px auto 0; max-width:380px; padding:28px 24px 30px;
+  background:linear-gradient(180deg, rgba(74,14,23,.92), rgba(56,8,16,.95));
+  border:1px solid var(--gold); border-radius:18px;
+  box-shadow:inset 0 0 0 5px rgba(56,8,16,.9), inset 0 0 0 6px rgba(200,164,93,.45);
+}
+.dress .icon{width:96px; margin:0 auto}
+.dress h3{font-family:var(--f-display); font-weight:600; font-size:1.6rem; color:var(--gold-2)}
+.dress p{font-size:.92rem; margin-top:6px}
+.swatches{display:flex; justify-content:center; gap:12px; margin-top:16px}
+.swatches span{width:34px; height:34px; border-radius:50%; border:2px solid var(--gold); box-shadow:0 4px 10px rgba(0,0,0,.35)}
+
+/* =====================================================================
+   S6 · LOVE STORY
+   ===================================================================== */
+.timeline{position:relative; margin:30px auto 0; max-width:360px; text-align:left; padding-left:34px}
+.timeline::before{content:""; position:absolute; left:11px; top:6px; bottom:6px; width:2px; background:linear-gradient(180deg, transparent, var(--gold) 6%, var(--gold) 94%, transparent)}
+.story{position:relative; margin-bottom:26px; padding:20px 20px 18px; background:rgba(250,246,238,.82); border:1px solid rgba(200,164,93,.65); border-radius:14px; box-shadow:0 10px 26px rgba(44,26,18,.12); overflow:hidden}
+.story::before{content:""; position:absolute; left:-30px; top:22px; width:14px; height:14px; border-radius:50%; background:var(--maroon); border:2px solid var(--gold); box-shadow:0 0 0 4px rgba(239,228,207,1)}
+.story{overflow:visible}
+.story .yr{font-family:var(--f-display); font-weight:600; font-size:.95rem; letter-spacing:.14em; color:#8A5A1E}
+.story h3{font-family:var(--f-display); font-weight:600; font-size:1.45rem; line-height:1.2; color:var(--maroon)}
+.story p{font-size:.9rem; margin-top:6px}
+.story .bloom{position:absolute; right:-16px; top:-22px; width:66px; pointer-events:none}
+.story h3, .story .yr{padding-right:34px}
+
+/* =====================================================================
+   S7 · GALERI
+   ===================================================================== */
+.gallery{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:28px}
+.g-item{position:relative; cursor:zoom-in; border:none; background:none; padding:0}
+.g-sq{aspect-ratio:3/4; padding:5px; background:linear-gradient(135deg, #8C6A2C, var(--gold-2) 30%, #8C6A2C 60%, var(--gold) 100%); box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.g-sq.wide{grid-column:span 2; aspect-ratio:4/3}
+.g-sq .ph{width:100%; height:100%; outline:1px solid rgba(38,23,16,.6); outline-offset:-4px}
+.g-ov{aspect-ratio:896/1200}
+.g-ov .ph{position:absolute; inset:0; clip-path:ellipse(29% 36% at 51% 50%)}
+.g-ov img.frame{position:absolute; inset:0; width:100%; height:100%}
+.ph{background:radial-gradient(circle at 50% 35%, #5A2A1E, var(--teak) 75%); display:grid; place-items:center; overflow:hidden}
+.ph img{width:100%; height:100%; object-fit:cover}
+.ph .ph-mark{font-family:var(--f-deco); font-size:1.6rem; color:rgba(226,194,117,.55)}
+.lightbox{position:fixed; inset:0; z-index:120; background:rgba(18,9,11,.95); display:grid; place-items:center; padding:24px; opacity:0; pointer-events:none; transition:opacity .35s var(--ease)}
+.lightbox.open{opacity:1; pointer-events:auto}
+.lightbox img{max-height:86dvh; max-width:100%; border:3px solid var(--gold); transform:scale(.96); transition:transform .4s var(--ease)}
+.lightbox.open img{transform:none}
+.lightbox .x{position:absolute; top:16px; right:16px; width:44px; height:44px; border-radius:50%; border:1px solid var(--gold); background:rgba(74,14,23,.8); color:var(--gold-2); font-size:1.4rem; cursor:pointer}
+
+/* =====================================================================
+   S8 · RSVP
+   ===================================================================== */
+.scroll{
+  position:relative; margin:22px auto 0; max-width:390px;
+  background:center/100% 100% no-repeat;
+  padding:37% 15% 33%;
+  color:var(--ink); text-align:left;
+}
+.scroll h3{font-family:var(--f-display); font-weight:600; font-size:1.55rem; text-align:center; color:var(--maroon); line-height:1.2}
+.scroll .hint{text-align:center; font-size:.82rem; opacity:.8; margin-bottom:14px}
+.field{margin-bottom:12px}
+.field label, .field .lbl{display:block; font-size:.8rem; font-weight:600; margin-bottom:4px; color:#5B3A22}
+.field input, .field select, .field textarea{
+  width:100%; padding:9px 12px; border-radius:8px;
+  border:1px solid rgba(138,90,30,.55); background:rgba(250,246,238,.75); color:var(--ink);
+  font-size:.92rem;
+}
+.field textarea{min-height:76px; resize:vertical}
+.choice{display:flex; gap:8px}
+.choice label{flex:1; margin:0; font-weight:500; font-size:.85rem; text-align:center; padding:8px 4px; border-radius:8px; border:1px solid rgba(138,90,30,.55); background:rgba(250,246,238,.6); cursor:pointer; transition:background .2s, color .2s}
+.choice input{position:absolute; opacity:0; pointer-events:none}
+.choice input:checked + span{color:var(--ivory-2)}
+.choice label:has(input:checked){background:var(--maroon); color:var(--ivory-2); border-color:var(--maroon)}
+.choice label:has(input:focus-visible){outline:2px solid var(--maroon); outline-offset:2px}
+.submit{width:100%; margin-top:6px; padding:11px; border-radius:999px; border:1px solid var(--gold); background:linear-gradient(180deg, #5E1420, var(--maroon-2)); color:var(--gold-2); font-weight:600; cursor:pointer}
+.form-err{font-size:.8rem; color:#8E1B1B; text-align:center; min-height:1.2em}
+.wishes{margin:26px auto 0; max-width:390px; text-align:left}
+.wishes h3{font-family:var(--f-display); font-weight:600; font-size:1.45rem; text-align:center; color:var(--gold-2); margin-bottom:12px}
+.wish-list{max-height:420px; overflow-y:auto; padding-right:4px; display:flex; flex-direction:column; gap:10px; overscroll-behavior:contain}
+.wish{padding:14px 16px; border-radius:12px; background:rgba(18,9,11,.5); border:1px solid rgba(200,164,93,.35); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+.wish.new{animation:wishIn .6s var(--ease)}
+@keyframes wishIn{from{opacity:0;transform:translate3d(0,-10px,0)}to{opacity:1;transform:none}}
+.wish .who{display:flex; justify-content:space-between; gap:10px; align-items:baseline}
+.wish .who b{font-family:var(--f-display); font-size:1.12rem; color:var(--gold-2)}
+.wish .tag{font-size:.7rem; padding:2px 9px; border-radius:999px; border:1px solid rgba(200,164,93,.5); white-space:nowrap}
+.wish p{font-size:.88rem; margin-top:4px}
+.wish time{display:block; font-size:.72rem; opacity:.6; margin-top:6px}
+
+/* =====================================================================
+   S9 · GIFT & PENUTUP
+   ===================================================================== */
+.tray{width:86%; margin:0 auto -4px}
+.bank{
+  position:relative; margin:16px auto 0; max-width:360px; padding:22px 22px 20px; text-align:left;
+  border-radius:16px; overflow:hidden;
+  background:linear-gradient(135deg, #5A1320 0%, var(--maroon-2) 55%, #2A060C 100%);
+  border:1px solid var(--gold);
+  box-shadow:0 14px 30px rgba(0,0,0,.45);
+}
+.bank::after{content:""; position:absolute; right:-40px; top:-40px; width:160px; height:160px; border-radius:50%; border:1px solid rgba(226,194,117,.25); box-shadow:0 0 0 18px rgba(226,194,117,.05)}
+.bank .bn{font-family:var(--f-display); font-weight:600; font-size:1.2rem; color:var(--gold-2)}
+.bank .no{font-family:var(--f-display); font-weight:600; font-size:1.65rem; letter-spacing:.08em; margin:6px 0 0; word-break:break-all}
+.bank .an{font-size:.88rem; opacity:.85; margin-bottom:14px}
+.chip{position:absolute; right:22px; top:24px; width:38px; height:28px; border-radius:6px; background:linear-gradient(135deg, var(--gold-2), #9C7A3A); z-index:1}
+.addr-box{margin:16px auto 0; max-width:360px; padding:20px 22px; border-radius:16px; background:rgba(18,9,11,.55); border:1px dashed rgba(200,164,93,.6); text-align:left}
+.addr-box .bn{font-family:var(--f-display); font-weight:600; font-size:1.15rem; color:var(--gold-2)}
+.addr-box p{font-size:.9rem; margin:6px 0 14px}
+.qris{max-width:220px; margin:16px auto 0; background:#fff; padding:10px; border-radius:10px; border:2px solid var(--gold)}
+.closing{margin-top:64px}
+.closing .names{font-family:var(--f-deco); font-size:2.1rem; line-height:1.15; color:var(--ivory-2); margin-top:10px}
+.closing .names .amp{display:block; font-family:var(--f-script); font-size:2rem; color:var(--gold-2)}
+.closing .fam{font-size:.85rem; opacity:.8; margin-top:12px}
+.s-gift .sec-inner{padding-bottom:0}
+.footer-moss{position:relative; width:120%; margin:28px -10% 0}
+.credit{font-size:.72rem; opacity:.45; padding:6px 0 18px; text-align:center; background:var(--ambient)}
+
+/* =====================================================================
+   MUSIK & TOAST
+   ===================================================================== */
+.music{
+  position:fixed; z-index:90; bottom:max(18px, env(safe-area-inset-bottom));
+  right:max(16px, calc((100vw - 430px) / 2 + 16px));
+  width:56px; height:56px; border-radius:50%; padding:0; cursor:pointer;
+  background:radial-gradient(circle, #2A0710 0%, #12090B 100%);
+  border:1px solid var(--gold); box-shadow:0 8px 20px rgba(0,0,0,.5);
+  opacity:0; transform:scale(.6); pointer-events:none;
+  transition:opacity .5s var(--ease), transform .5s var(--ease);
+}
+.music.show{opacity:1; transform:none; pointer-events:auto}
+.music img{width:100%; height:100%; border-radius:50%; animation:spin 6s linear infinite; animation-play-state:paused}
+.music.playing img{animation-play-state:running}
+.music::after{content:""; position:absolute; right:-2px; bottom:-2px; width:16px; height:16px; border-radius:50%; background:var(--gold); border:2px solid var(--maroon-2)}
+.music:not(.playing)::after{background:var(--maroon); box-shadow:inset 0 0 0 3px var(--gold)}
+
+.toast{
+  position:fixed; left:50%; bottom:90px; z-index:130;
+  transform:translate3d(-50%,20px,0); opacity:0; pointer-events:none;
+  padding:11px 20px; border-radius:999px; font-size:.88rem; white-space:nowrap;
+  background:var(--ivory-2); color:var(--maroon-2); border:1px solid var(--gold);
+  box-shadow:0 10px 28px rgba(0,0,0,.45);
+  transition:opacity .35s var(--ease), transform .35s var(--ease);
+}
+.toast.show{opacity:1; transform:translate3d(-50%,0,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  .rv{opacity:1; transform:none}
+}
+#s-quote .sec-inner, #s-event .sec-inner{padding-left:14px; padding-right:14px}
+/* Layar pendek: semua isi cover tetap muat tanpa scroll */
+@media (max-height:740px){
+  .cover-inner{padding-top:max(22px, env(safe-area-inset-top)); padding-bottom:max(16px, env(safe-area-inset-bottom)); gap:8px}
+  .cover-names{font-size:1.95rem; margin:6px 0 4px}
+  .cover-names .amp{font-size:1.7rem}
+  .cover-env{width:min(72%, 36dvh)}
+  .plaque{padding:16px 28px 14px; margin-bottom:10px}
+  .plaque-div{margin:6px auto 5px}
+  .guest{font-size:20px}
+}
+@media (max-height:600px){
+  .cover-names{font-size:1.6rem}
+  .cover-names .amp{display:inline; font-size:1.4rem; margin:0 6px}
+  .cover-env{width:min(64%, 32dvh)}
+}
+@media (max-width:360px){
+  .sec-inner{padding-left:18px; padding-right:18px}
+  .cover-names{font-size:2rem}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- =====================================================================
+     S1 · COVER (terkunci sampai "Buka Undangan")
+     ===================================================================== -->
+<div class="cover" id="cover" role="dialog" aria-labelledby="coverNames">
+  <div class="cover-frame">
+    <div class="cover-bg"></div>
+    <div class="cover-shade"></div>
+    <div class="cover-inner">
+      <div>
+        <p class="eyebrow">THE WEDDING OF</p>
+        <h1 class="cover-names" id="coverNames"><span data-bind="nickFirst"></span><span class="amp">&amp;</span><span data-bind="nickSecond"></span></h1>
+        <p class="cover-date" data-bind="coverDate"></p>
+      </div>
+
+      <div class="cover-env float">
+        <img  src="public/assets/transparan/amplop_01_tertutup_segel_pinto_aceh.png" alt="Amplop undangan bersegel Pinto Aceh">
+        <button class="seal-btn" id="openBtn" aria-label="Buka undangan">
+          <span class="seal-glint" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="cover-foot">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <symbol id="filigree" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+              <path d="M1.5 21V9.5a8 8 0 0 1 8-8H21"/>
+              <path d="M5.5 16.5V11a5.5 5.5 0 0 1 5.5-5.5h5.5"/>
+              <path d="M1.5 9.5c3 0 4.6 2 4.1 4.2-.4 1.6-2.4 1.8-2.9.6"/>
+              <path d="M9.5 1.5c0 3 2 4.6 4.2 4.1 1.6-.4 1.8-2.4.6-2.9"/>
+            </g>
+            <path d="M9.6 7.4l2.2 2.2-2.2 2.2-2.2-2.2z" fill="currentColor"/>
+          </symbol>
+        </svg>
+        <div class="plaque">
+          <svg class="fil tl" aria-hidden="true"><use href="#filigree"/></svg>
+          <svg class="fil tr" aria-hidden="true"><use href="#filigree"/></svg>
+          <svg class="fil bl" aria-hidden="true"><use href="#filigree"/></svg>
+          <svg class="fil br" aria-hidden="true"><use href="#filigree"/></svg>
+          <p class="plaque-to">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+          <div class="plaque-div" aria-hidden="true">❖</div>
+          <p class="guest" id="guest">Tamu Undangan</p>
+        </div>
+        <p class="seal-hint">Sentuh segel Pinto Aceh untuk membuka undangan</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="app" id="app">
+
+  <!-- ===================================================================
+       S2 · SAVE THE DATE & COUNTDOWN
+       =================================================================== -->
+  <section class="sec s-date" id="s-date">
+    <div class="sec-bg bg-taman"></div>
+    <div class="sec-inner">
+      <p class="script rv" style="font-size:2.8rem">Save The Date</p>
+      <div class="env-open rv rv-scale" style="--i:1">
+        <img  src="public/assets/transparan/amplop_02_terbuka_kartu_gading.png" alt="">
+        <div class="env-card">
+          <p class="d" data-bind="akadDateShort"></p>
+          <div class="count" id="count" aria-live="off">
+            <div><b data-c="d">0</b><span>Hari</span></div>
+            <div><b data-c="h">0</b><span>Jam</span></div>
+            <div><b data-c="m">0</b><span>Menit</span></div>
+            <div><b data-c="s">0</b><span>Detik</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="after rv" style="--i:2">
+        <a class="btn-ghost" id="calAkad" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          Simpan ke Kalender
+        </a>
+      </div>
+      <div class="moss">
+        <img class="sway" src="public/assets/transparan/botani_02_batu_lumut_kupu_emas.png" alt="">
+        <div class="motes" id="motes" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       S3 · AYAT SUCI
+       =================================================================== -->
+  <section class="sec" id="s-quote">
+    <div class="sec-bg bg-tirai"></div>
+    <div class="sec-inner" style="display:flex;flex-direction:column;justify-content:center;min-height:100dvh">
+      <img class="emblem rv float" src="public/assets/transparan/ornamen_01_emblem_pinto_aceh_rencong.png" alt="">
+      <div class="scallop rv" style="--i:1;background-image:url('public/assets/transparan/bingkai_02_kartu_scalloped_marun_kasab.png')">
+        <p class="ayat-id">"Di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir."</p>
+        <div class="rule"></div>
+        <span class="ayat-src">QS. AR-RUM : 21</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       S4 · PROFIL MEMPELAI
+       =================================================================== -->
+  <section class="sec paper" id="s-couple">
+    <div class="corner tr"><img class="sway" src="public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png" alt=""></div>
+    <div class="corner bl"><img class="sway" style="animation-delay:-3s" src="public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png" alt=""></div>
+    <div class="sec-inner">
+      <p class="script rv">Bismillahirrahmanirrahim</p>
+      <p class="salam rv" style="--i:1">Assalamu'alaikum Warahmatullahi Wabarakatuh.<br>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+      <div id="couple"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       S5 · RANGKAIAN ACARA
+       =================================================================== -->
+  <section class="sec" id="s-event">
+    <div class="sec-bg bg-tirai"></div>
+    <div class="sec-inner">
+      <div class="arch rv">
+        <img  src="public/assets/transparan/bingkai_01_ukiran_rumoh_aceh.png" alt="">
+        <div class="arch-text">
+          <p class="script">Rangkaian</p>
+          <h2 class="title">Acara</h2>
+        </div>
+      </div>
+      <div id="events"></div>
+
+      <div class="dress rv">
+        <img class="icon" src="public/assets/transparan/ikon_03_dresscode_jas_gaun.png" alt="">
+        <h3>Dresscode</h3>
+        <p data-bind="dresscode"></p>
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       S6 · LOVE STORY
+       =================================================================== -->
+  <section class="sec paper" id="s-story">
+    <div class="sec-inner">
+      <p class="script rv">Kisah Kami</p>
+      <h2 class="title rv" style="--i:1;color:var(--maroon)">Perjalanan Cinta</h2>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       S7 · GALERI
+       =================================================================== -->
+  <section class="sec" id="s-gallery">
+    <div class="sec-bg bg-damask"></div>
+    <div class="sec-inner">
+      <p class="script rv">Galeri Momen</p>
+      <h2 class="title rv" style="--i:1">Potret Kebersamaan</h2>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       S8 · RSVP & UCAPAN
+       =================================================================== -->
+  <section class="sec" id="s-rsvp">
+    <div class="sec-bg bg-tirai"></div>
+    <div class="sec-inner">
+      <p class="script rv">Konfirmasi Kehadiran</p>
+      <h2 class="title rv" style="--i:1">RSVP &amp; Doa Restu</h2>
+
+      <form class="scroll rv" style="--i:2;background-image:url('public/assets/transparan/props_01_gulungan_perkamen_rsvp.png')" id="rsvpForm" novalidate>
+        <h3>Kirim Ucapan</h3>
+        <p class="hint">Mohon konfirmasi kehadiran Anda</p>
+        <div class="field">
+          <label for="fName">Nama</label>
+          <input id="fName" name="name" maxlength="50" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <span class="lbl" id="lblHadir">Kehadiran</span>
+          <div class="choice" role="radiogroup" aria-labelledby="lblHadir">
+            <label><input type="radio" name="status" value="Hadir" checked><span>Hadir</span></label>
+            <label><input type="radio" name="status" value="Tidak Hadir"><span>Tidak Hadir</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fCount">Jumlah Tamu</label>
+          <select id="fCount" name="count">
+            <option value="1">1 Orang</option><option value="2">2 Orang</option>
+            <option value="3">3 Orang</option><option value="4">4 Orang</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fMsg">Ucapan &amp; Doa</label>
+          <textarea id="fMsg" name="msg" maxlength="400" required></textarea>
+        </div>
+        <p class="form-err" id="formErr" role="alert"></p>
+        <button class="submit" type="submit">Kirim Ucapan</button>
+      </form>
+
+      <div class="wishes rv">
+        <h3><span id="wishCount">0</span> Ucapan &amp; Doa</h3>
+        <div class="wish-list" id="wishList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       S9 · TANDA KASIH & PENUTUP
+       =================================================================== -->
+  <section class="sec s-gift" id="s-gift">
+    <div class="sec-bg bg-damask"></div>
+    <div class="sec-inner">
+      <img class="tray rv float" src="public/assets/transparan/props_02_nampan_perak_amplop_gift.png" alt="">
+      <p class="script rv">Tanda Kasih</p>
+      <p class="lead rv" style="--i:1;max-width:32ch;margin:6px auto 4px">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui:</p>
+      <div id="banks"></div>
+      <div id="addrWrap"></div>
+      <img class="qris" id="qris" alt="QRIS" hidden>
+
+      <div class="closing">
+        <img class="emblem rv" src="public/assets/transparan/ornamen_01_emblem_pinto_aceh_rencong.png" alt="">
+        <p class="lead rv" style="max-width:32ch;margin:10px auto 0">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+        <p class="rv" style="margin-top:14px;font-family:var(--f-display);font-size:1.1rem">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+        <p class="rv" style="margin-top:26px;font-family:var(--f-display);font-style:italic;opacity:.85">Kami yang berbahagia,</p>
+        <p class="names rv"><span data-bind="nickFirst"></span><span class="amp">&amp;</span><span data-bind="nickSecond"></span></p>
+        <p class="fam rv" data-bind="families"></p>
+      </div>
+      <div class="footer-moss">
+        <img  src="public/assets/transparan/botani_02_batu_lumut_kupu_emas.png" alt="">
+      </div>
+    </div>
+  </section>
+  <p class="credit">Dibuat dengan doa untuk <span data-bind="nickFirst"></span> &amp; <span data-bind="nickSecond"></span></p>
+</main>
+
+<!-- Tombol musik (vinyl) -->
+<button class="music" id="music" aria-label="Jeda musik">
+  <img class="icon" src="public/assets/transparan/ikon_04_pemutar_musik_vinyl.png" alt="">
+</button>
+<audio id="audio" loop preload="auto"></audio>
+
+<!-- Lightbox galeri -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto galeri">
+  <button class="x" id="lbClose" aria-label="Tutup">×</button>
+  <img alt="">
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   ★ DATA UNDANGAN — UBAH DI SINI SESUAI DATA KLIEN ★
+   ===================================================================== */
+const DATA = {
+  // Lagu latar
+  music: "public/song.mp3",
+
+  // Urutan tampil: mempelai pertama di cover & profil (adat: wanita lebih dulu)
+  first: "bride",            // "bride" atau "groom"
+
+  // ---- Mempelai wanita ----
+  bride: {
+    nick: "Firah",
+    name: "Musfirah",                        // tambahkan gelar jika ada, mis. "Musfirah, S.Pd"
+    initial: "F",
+    photo: "public/assets/foto/wanita.jpg",  // foto portrait; kosongkan "" jika belum ada
+    childOf: "Putri keempat (bungsu) dari",
+    father: "Bapak Iskandar (Alm.)",
+    mother: "Ibu Asmaul Husna",
+    instagram: "firaaiskandar",
+  },
+
+  // ---- Mempelai pria ----
+  groom: {
+    nick: "Rudi",
+    name: "Rudi Salazar",
+    initial: "R",
+    photo: "public/assets/foto/pria.jpg",
+    childOf: "Putra pertama dari",
+    father: "Bapak Ahadi Yusuf",
+    mother: "Ibu Nasriyati",
+    instagram: "rudisala",
+  },
+
+  // Tanggal di cover
+  coverDate: "Kamis, 10 Desember 2026",
+
+  // ---- Rangkaian acara ---- (waktu ISO dengan zona +07:00 = WIB)
+  events: [
+    {
+      title: "Akad Nikah",
+      icon: "public/assets/transparan/ikon_01_cincin_pernikahan.png",
+      day: "Kamis, 10 Desember 2026",
+      start: "2026-12-10T09:00:00+07:00",
+      end:   "2026-12-10T11:00:00+07:00",
+      place: "Masjid Istiqamah Ulee Glee",
+      address: "Ulee Glee, Kec. Bandar Dua, Kab. Pidie Jaya, Aceh",
+      maps: "https://www.google.com/maps/search/?api=1&query=Masjid+Istiqamah+Ulee+Glee+Pidie+Jaya",
+    },
+    {
+      title: "Walimatul Ursy",
+      icon: "public/assets/transparan/ikon_02_gelas_toast.png",
+      day: "Kamis, 17 Desember 2026",
+      start: "2026-12-17T10:00:00+07:00",
+      end:   "2026-12-17T14:00:00+07:00",
+      place: "Gampong Meunasah Paku",
+      address: "Gampong Meunasah Paku, Kec. Bandar Dua, Kab. Pidie Jaya, Aceh",
+      maps: "https://www.google.com/maps/search/?api=1&query=Meunasah+Paku+Bandar+Dua+Pidie+Jaya",
+    },
+  ],
+
+  // Countdown menuju acara pertama (akad)
+  countdownTo: "2026-12-10T09:00:00+07:00",
+  akadDateShort: "10 . 12 . 2026",
+
+  // ---- Dresscode ----
+  dresscode: "Pakaian Adat Aceh / Formal bernuansa Royal Maroon, Emerald & Gold",
+  swatches: ["#4A0E17", "#132A1E", "#C8A45D", "#F4EDE0"],
+
+  // ---- Love story ---- (★ ganti dengan cerita asli dari klien)
+  story: [
+    { year: "", title: "Pertemuan Pertama", text: "Atas izin Allah, jalan kami bertemu. Dari perkenalan sederhana tumbuh rasa saling menghargai." },
+    { year: "", title: "Ba Ranup", text: "Keluarga datang membawa ranup sebagai tanda niat baik. Lamaran diterima dengan penuh syukur dan restu kedua keluarga." },
+    { year: "2026", title: "Menuju Pelaminan", text: "Dengan memohon ridha Allah, kami melangkah ke ikatan suci pernikahan. Mohon doa agar menjadi keluarga sakinah, mawaddah, warahmah." },
+  ],
+
+  // ---- Galeri ---- (type: "sq" persegi berlist emas, "wide" lebar, "oval" bingkai jeumpa)
+  gallery: [
+    { src: "public/assets/foto/galeri-1.jpg", type: "wide" },
+    { src: "public/assets/foto/galeri-2.jpg", type: "oval" },
+    { src: "public/assets/foto/galeri-3.jpg", type: "sq" },
+    { src: "public/assets/foto/galeri-4.jpg", type: "sq" },
+    { src: "public/assets/foto/galeri-5.jpg", type: "oval" },
+    { src: "public/assets/foto/galeri-6.jpg", type: "wide" },
+  ],
+
+  // ---- Rekening ----
+  banks: [
+    { bank: "Bank Syariah Indonesia (BSI)", number: "7236798757", holder: "Musfirah" },
+    { bank: "Bank Aceh Syariah",            number: "08202200044780", holder: "Musfirah" },
+  ],
+  qris: "",                    // mis. "public/assets/foto/qris.png" — kosong = tidak tampil
+
+  // ---- Alamat kirim kado ---- (kosong = kotak alamat tidak tampil)
+  giftAddress: { name: "", address: "" },
+
+  // ---- Ucapan contoh awal ---- (★ kosongkan [] sebelum disebar ke tamu)
+  sampleWishes: [
+    { name: "Teungku Ahmad", status: "Hadir", msg: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Semoga menjadi keluarga sakinah, mawaddah, warahmah." },
+    { name: "Cut Nurul", status: "Hadir", msg: "Selamat Firah & Rudi! Semoga Allah limpahkan berkah dalam setiap langkah rumah tangga kalian. Aamiin." },
+    { name: "Keluarga di Banda Aceh", status: "Tidak Hadir", msg: "Mohon maaf belum bisa hadir. Doa terbaik kami dari jauh, semoga lancar sampai hari H." },
+  ],
+};
+
+/* =====================================================================
+   UTIL
+   ===================================================================== */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P = DATA[DATA.first], Q = DATA[DATA.first === 'bride' ? 'groom' : 'bride'];
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); }
+  catch(_) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+}
+const gcalDate = iso => new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, '');
+function gcalLink(ev){
+  const p = new URLSearchParams({ action:'TEMPLATE', text:`${ev.title} ${DATA.bride.nick} & ${DATA.groom.nick}`, dates:`${gcalDate(ev.start)}/${gcalDate(ev.end)}`, location:`${ev.place}, ${ev.address}` });
+  return 'https://calendar.google.com/calendar/render?' + p;
+}
+const IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+const OVAL_FRAME = 'public/assets/transparan/bingkai_03_foto_oval_emas_jeumpa.png';
+const SCALLOP = 'public/assets/transparan/bingkai_02_kartu_scalloped_marun_kasab.png';
+const BLOOM = 'public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png';
+const EMBLEM = 'public/assets/transparan/ornamen_01_emblem_pinto_aceh_rencong.png';
+
+/* =====================================================================
+   RENDER DARI DATA
+   ===================================================================== */
+function bindText(){
+  const map = {
+    nickFirst: P.nick, nickSecond: Q.nick,
+    coverDate: DATA.coverDate, akadDateShort: DATA.akadDateShort,
+    dresscode: DATA.dresscode,
+    families: `Keluarga ${DATA.bride.father} & ${DATA.bride.mother}<br>Keluarga ${DATA.groom.father} & ${DATA.groom.mother}`,
+  };
+  $$('[data-bind]').forEach(el => { const v = map[el.dataset.bind]; if (v != null) el.innerHTML = v.includes('<br>') ? v : esc(v); });
+  const to = new URLSearchParams(location.search).get('to');
+  $('#guest').textContent = (to && to.trim()) || 'Tamu Undangan';
+}
+
+function personHTML(p, role){
+  return `
+  <div class="person">
+    <div class="oval rv rv-scale">
+      <div class="photo"><span class="ini">${esc(p.initial)}</span>${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.remove()">` : ''}</div>
+      <img class="frame" src="${OVAL_FRAME}" alt="">
+    </div>
+    <p class="p-nick rv">${esc(p.nick)}</p>
+    <h3 class="p-name rv" style="--i:1">${esc(p.name)}</h3>
+    <p class="p-parent rv" style="--i:2">${esc(p.childOf)}<br><b>${esc(p.father)}</b> &amp; <b>${esc(p.mother)}</b></p>
+    ${p.instagram ? `<a class="pill rv" style="--i:3" href="https://instagram.com/${esc(p.instagram)}" target="_blank" rel="noopener">${IG}@${esc(p.instagram)}</a>` : ''}
+  </div>`;
+}
+function renderCouple(){
+  $('#couple').innerHTML = personHTML(P) +
+    `<img class="divider-emblem rv" src="${EMBLEM}" alt="">` +
+    personHTML(Q);
+}
+function renderEvents(){
+  $('#events').innerHTML = DATA.events.map(ev => {
+    const t = (iso) => new Date(iso).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit', timeZone:'Asia/Jakarta' });
+    return `
+    <article class="event rv">
+      <div class="scallop" style="background-image:url('${SCALLOP}')">
+        <img class="icon" src="${esc(ev.icon)}" alt="">
+        <h3>${esc(ev.title)}</h3>
+        <p class="day">${esc(ev.day)}</p>
+        <p class="time">Pukul ${t(ev.start)} – ${t(ev.end)} WIB</p>
+        <p class="place">${esc(ev.place)}</p>
+        <p class="addr">${esc(ev.address)}</p>
+        <div class="actions">
+          <a class="btn-ghost" href="${esc(ev.maps)}" target="_blank" rel="noopener">${PIN}Lihat Lokasi</a>
+          <a class="btn-ghost" href="${gcalLink(ev)}" target="_blank" rel="noopener">${CAL}Kalender</a>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  $('#swatches').innerHTML = DATA.swatches.map(c => `<span style="background:${esc(c)}" title="${esc(c)}"></span>`).join('');
+  $('#calAkad').href = gcalLink(DATA.events[0]);
+}
+function renderStory(){
+  $('#timeline').innerHTML = DATA.story.map((s, i) => `
+    <article class="story rv" style="--i:${i}">
+      ${s.year ? `<p class="yr">${esc(s.year)}</p>` : ''}
+      <h3>${esc(s.title)}</h3>
+      <p>${esc(s.text)}</p>
+      <img class="bloom" src="${BLOOM}" alt="">
+    </article>`).join('');
+}
+function renderGallery(){
+  $('#gallery').innerHTML = DATA.gallery.map((g, i) => {
+    const ph = `<div class="ph"><span class="ph-mark">${esc(P.initial)}&amp;${esc(Q.initial)}</span><img src="${esc(g.src)}" alt="Foto ${i+1}" loading="lazy" onerror="this.remove()"></div>`;
+    if (g.type === 'oval') return `<button class="g-item g-ov rv" style="--i:${i%2}" data-i="${i}" aria-label="Buka foto ${i+1}">${ph}<img class="frame" src="${OVAL_FRAME}" alt=""></button>`;
+    return `<button class="g-item g-sq ${g.type === 'wide' ? 'wide' : ''} rv" style="--i:${i%2}" data-i="${i}" aria-label="Buka foto ${i+1}">${ph}</button>`;
+  }).join('');
+}
+function renderGift(){
+  $('#banks').innerHTML = DATA.banks.map((b, i) => `
+    <div class="bank rv" style="--i:${i}">
+      <span class="chip" aria-hidden="true"></span>
+      <p class="bn">${esc(b.bank)}</p>
+      <p class="no">${esc(b.number)}</p>
+      <p class="an">a.n. ${esc(b.holder)}</p>
+      <button class="btn-ghost" data-copy="${esc(b.number)}" data-msg="Nomor rekening berhasil disalin!">${COPY}Salin Rekening</button>
+    </div>`).join('');
+  const a = DATA.giftAddress;
+  if (a && a.address){
+    $('#addrWrap').innerHTML = `
+      <div class="addr-box rv">
+        <p class="bn">Kirim Kado</p>
+        <p>${a.name ? `<b>${esc(a.name)}</b><br>` : ''}${esc(a.address)}</p>
+        <button class="btn-ghost" data-copy="${esc((a.name ? a.name + ', ' : '') + a.address)}" data-msg="Alamat berhasil disalin!">${COPY}Salin Alamat</button>
+      </div>`;
+  }
+  if (DATA.qris){ const q = $('#qris'); q.src = DATA.qris; q.hidden = false; q.onerror = () => q.remove(); }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    await copyText(b.dataset.copy); toast(b.dataset.msg);
+  });
+}
+
+/* =====================================================================
+   RSVP & UCAPAN (localStorage)
+   ===================================================================== */
+const WKEY = 'undangan-firah-rudi-wishes';
+function getWishes(){
+  try { return JSON.parse(localStorage.getItem(WKEY)) || []; } catch(_) { return []; }
+}
+function saveWishes(list){ try { localStorage.setItem(WKEY, JSON.stringify(list)); } catch(_) {} }
+function wishHTML(w, isNew){
+  const when = w.at ? new Date(w.at).toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' }) : '';
+  return `<div class="wish${isNew ? ' new' : ''}">
+    <div class="who"><b>${esc(w.name)}</b><span class="tag">${esc(w.status)}${w.status === 'Hadir' && w.count ? ' · ' + esc(w.count) + ' org' : ''}</span></div>
+    <p>${esc(w.msg)}</p>${when ? `<time>${when}</time>` : ''}
+  </div>`;
+}
+function renderWishes(highlightFirst){
+  const mine = getWishes();
+  const all = [...mine, ...DATA.sampleWishes];
+  $('#wishList').innerHTML = all.map((w, i) => wishHTML(w, highlightFirst && i === 0)).join('');
+  $('#wishCount').textContent = all.length;
+}
+function setupRSVP(){
+  renderWishes(false);
+  const f = $('#rsvpForm');
+  const to = new URLSearchParams(location.search).get('to');
+  if (to) f.name.value = to.trim();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = f.name.value.trim(), msg = f.msg.value.trim();
+    if (!name){ $('#formErr').textContent = 'Isi nama Anda terlebih dahulu.'; f.name.focus(); return; }
+    if (!msg){ $('#formErr').textContent = 'Tulis ucapan atau doa untuk mempelai.'; f.msg.focus(); return; }
+    $('#formErr').textContent = '';
+    const w = { name, status: f.status.value, count: f.count.value, msg, at: Date.now() };
+    saveWishes([w, ...getWishes()]);
+    renderWishes(true);
+    f.msg.value = '';
+    $('#wishList').scrollTop = 0;
+    toast('Terima kasih, ucapan Anda terkirim');
+  });
+}
+
+/* =====================================================================
+   COUNTDOWN
+   ===================================================================== */
+function setupCountdown(){
+  const target = new Date(DATA.countdownTo).getTime();
+  const el = k => $(`[data-c="${k}"]`);
+  const tick = () => {
+    const ms = target - Date.now();
+    if (ms <= 0){ $('#count').outerHTML = '<p class="count-done">Alhamdulillah, hari bahagia telah tiba</p>'; return false; }
+    el('d').textContent = Math.floor(ms / 864e5);
+    el('h').textContent = String(Math.floor(ms / 36e5) % 24).padStart(2, '0');
+    el('m').textContent = String(Math.floor(ms / 6e4) % 60).padStart(2, '0');
+    el('s').textContent = String(Math.floor(ms / 1e3) % 60).padStart(2, '0');
+    return true;
+  };
+  if (tick()) { const id = setInterval(() => { if (!tick()) clearInterval(id); }, 1000); }
+}
+
+/* Partikel cahaya di sekitar kupu-kupu */
+function setupMotes(){
+  if (REDUCE) return;
+  const box = $('#motes');
+  for (let i = 0; i < 14; i++){
+    const m = document.createElement('i');
+    m.style.left = (15 + Math.random() * 70) + '%';
+    m.style.top  = (25 + Math.random() * 45) + '%';
+    m.style.setProperty('--t', (4.5 + Math.random() * 4).toFixed(1) + 's');
+    m.style.setProperty('--dl', (-Math.random() * 8).toFixed(1) + 's');
+    m.style.setProperty('--dx', (Math.random() * 40 - 20).toFixed(0) + 'px');
+    box.appendChild(m);
+  }
+}
+
+/* =====================================================================
+   SCROLL REVEAL
+   ===================================================================== */
+function setupReveal(){
+  const els = $$('.rv');
+  if (REDUCE || !('IntersectionObserver' in window)){ els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  els.forEach(e => io.observe(e));
+}
+
+/* =====================================================================
+   GALERI LIGHTBOX
+   ===================================================================== */
+function setupLightbox(){
+  const lb = $('#lightbox'), img = $('img', lb);
+  let last;
+  $('#gallery').addEventListener('click', e => {
+    const b = e.target.closest('.g-item'); if (!b) return;
+    const photo = $('.ph img', b);
+    if (!photo){ toast('Foto belum tersedia'); return; }
+    last = b; img.src = photo.src; lb.classList.add('open'); $('#lbClose').focus();
+  });
+  const close = () => { lb.classList.remove('open'); last && last.focus(); };
+  lb.addEventListener('click', e => { if (e.target !== img) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+}
+
+/* =====================================================================
+   COVER → BUKA UNDANGAN + MUSIK
+   ===================================================================== */
+function setupOpen(){
+  const audio = $('#audio'), btn = $('#music'), cover = $('#cover');
+  audio.src = DATA.music;
+  const setPlaying = on => { btn.classList.toggle('playing', on); btn.setAttribute('aria-label', on ? 'Jeda musik' : 'Putar musik'); };
+  audio.addEventListener('play',  () => setPlaying(true));
+  audio.addEventListener('pause', () => setPlaying(false));
+
+  $('#openBtn').addEventListener('click', () => {
+    audio.play().catch(() => setPlaying(false));
+    window.scrollTo(0, 0);
+    document.body.classList.remove('locked');
+    cover.classList.add('leaving');
+    btn.classList.add('show');
+    // picu reveal section 2 segera
+    $$('#s-date .rv').forEach(e => e.classList.add('in'));
+    setTimeout(() => cover.classList.add('gone'), REDUCE ? 0 : 1400);
+  });
+  btn.addEventListener('click', () => audio.paused ? audio.play() : audio.pause());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !audio.paused){ audio.pause(); audio.dataset.resume = '1'; }
+    else if (!document.hidden && audio.dataset.resume){ delete audio.dataset.resume; audio.play().catch(()=>{}); }
+  });
+}
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+bindText();
+renderCouple();
+renderEvents();
+renderStory();
+renderGallery();
+renderGift();
+setupRSVP();
+setupCountdown();
+setupMotes();
+setupReveal();
+setupLightbox();
+setupOpen();
+</script>
+</body>
+</html>
