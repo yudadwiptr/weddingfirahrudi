@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Firah & Rudi · Undangan Pernikahan</title>
-<meta name="description" content="Undangan pernikahan Musfirah & Rudi Salazar. Akad nikah Kamis, 10 Desember 2026 di Masjid Istiqamah Ulee Glee dan Preh Linto Baro Kamis, 17 Desember 2026 di Gampong Meunasah Paku, Pidie Jaya, Aceh.">
-<meta name="author" content="Firah & Rudi">
+<title>Rudy & Firah · Undangan Pernikahan</title>
+<meta name="description" content="Undangan pernikahan Rudy Salazar & Musfirah. Akad nikah Kamis, 10 Desember 2026 di Masjid Istiqamah Ulee Glee dan Preh Linto Baro Kamis, 17 Desember 2026 di Gampong Meunasah Paku, Pidie Jaya, Aceh.">
+<meta name="author" content="Rudy & Firah">
 <meta name="robots" content="index, follow">
 <!-- ★ Jika domain berubah, ganti semua "https://theweddingof-firahrudi.vercel.app/" di head ini -->
 <link rel="canonical" href="https://theweddingof-firahrudi.vercel.app/">
@@ -21,8 +21,8 @@
 <!-- Open Graph (preview WhatsApp / Facebook / Telegram) -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
-<meta property="og:site_name" content="Undangan Firah & Rudi">
-<meta property="og:title" content="The Wedding of Firah & Rudi">
+<meta property="og:site_name" content="Undangan Rudy & Firah">
+<meta property="og:title" content="The Wedding of Rudy & Firah">
 <meta property="og:description" content="Kamis, 10 Desember 2026 · Pidie Jaya, Aceh. Mohon doa restu dan kehadiran Bapak/Ibu/Saudara/i. #MeuligoeFirahRudi">
 <meta property="og:url" content="https://theweddingof-firahrudi.vercel.app/">
 <meta property="og:image" content="https://theweddingof-firahrudi.vercel.app/public/icons/og-image.jpg">
@@ -30,9 +30,9 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Monogram FR — Firah & Rudi">
+<meta property="og:image:alt" content="Monogram FR — Rudy & Firah">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Wedding of Firah & Rudi">
+<meta name="twitter:title" content="The Wedding of Rudy & Firah">
 <meta name="twitter:description" content="Kamis, 10 Desember 2026 · Pidie Jaya, Aceh">
 <meta name="twitter:image" content="https://theweddingof-firahrudi.vercel.app/public/icons/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -576,25 +576,27 @@ a{color:inherit}
    ===================================================================== */
 .tray{width:86%; margin:0 auto -4px}
 .bank{
-  position:relative; width:90%; max-width:350px; aspect-ratio:16/9; margin:0 auto 16px;
+  /* lebar juga dibatasi tinggi layar supaya 3 kartu tetap muat di HP pendek */
+  position:relative; width:min(90%, 350px, calc((var(--page-h) - 250px) / 1.85)); aspect-ratio:16/9; margin:0 auto 14px;
   border-radius:14px; overflow:hidden; text-align:left;
   background:#2A060C url("public/assets/web/kartu_01_rekening_royal_aceh.jpg") center/cover no-repeat;
   box-shadow:0 12px 28px rgba(0,0,0,.65);
-  /* teks mulai 18% dari kiri: aman dari sulaman sudut; 20% kanan: aman dari chip */
-  padding:7% 20% 7% 18%;
-  display:flex; flex-direction:column; justify-content:center;
+  container-type:inline-size;               /* ukuran teks mengikuti lebar kartu */
 }
-.bank .bn{font-family:var(--f-display); font-weight:600; font-size:14.5px; line-height:1.2; color:#F3D58D; letter-spacing:.02em; white-space:nowrap}
-.bank .no{font-family:var(--f-display); font-weight:700; font-size:22px; line-height:1.15; letter-spacing:.08em; font-variant-numeric:tabular-nums; color:#FAF6EE; margin-top:6px; white-space:nowrap; text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.bank .an{font-family:var(--f-body); font-size:12.5px; color:#E8DEC8; margin-top:2px}
+/* isi kartu: padding % dihitung dari lebar kartu (bukan kontainer induk).
+   teks mulai 18% dari kiri: aman dari sulaman sudut; 20% kanan: aman dari chip */
+.bank-in{position:absolute; inset:0; padding:7% 20% 7% 18%; display:flex; flex-direction:column; justify-content:center}
+.bank .bn{font-family:var(--f-display); font-weight:600; font-size:14.5px; font-size:4.9cqw; line-height:1.2; color:#F3D58D; letter-spacing:.02em; white-space:nowrap}
+.bank .no{font-family:var(--f-display); font-weight:700; font-size:22px; font-size:7.2cqw; line-height:1.15; letter-spacing:.08em; font-variant-numeric:tabular-nums; color:#FAF6EE; margin-top:2cqw; white-space:nowrap; text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.bank .an{font-family:var(--f-body); font-size:12.5px; font-size:4.2cqw; color:#E8DEC8; margin-top:.6cqw}
 .copy-btn{
-  align-self:flex-start; display:inline-flex; align-items:center; gap:6px; margin-top:10px;
-  padding:7px 16px; font-size:12px; font-weight:500; border-radius:999px; cursor:pointer;
+  align-self:flex-start; display:inline-flex; align-items:center; gap:2cqw; margin-top:3.2cqw;
+  padding:7px 16px; padding:2.3cqw 5.4cqw; font-size:12px; font-size:4cqw; font-weight:500; border-radius:999px; cursor:pointer;
   background:rgba(200,164,93,.16); border:1px solid #C8A45D; color:#F3D58D;
   transition:background .2s;
 }
 .copy-btn:hover{background:rgba(200,164,93,.28)}
-.copy-btn svg{width:13px; height:13px}
+.copy-btn svg{width:13px; height:13px; width:4.4cqw; height:4.4cqw}
 .addr-box{margin:16px auto 0; max-width:360px; padding:20px 22px; border-radius:16px; background:rgba(18,9,11,.55); border:1px dashed rgba(200,164,93,.6); text-align:left}
 .addr-box .bn{font-family:var(--f-display); font-weight:600; font-size:1.15rem; color:var(--gold-2)}
 .addr-box p{font-size:.9rem; margin:6px 0 14px}
@@ -776,7 +778,7 @@ html.is-short .story::before{top:16px}
     <div class="loader-mark"><img src="public/icons/icon-192.png" alt="" width="104" height="104"></div>
   </div>
   <p class="loader-sub">THE WEDDING OF</p>
-  <p class="loader-name">Firah <span>&amp;</span> Rudi</p>
+  <p class="loader-name">Rudy <span>&amp;</span> Firah</p>
   <div class="loader-bar"><span id="loaderBar"></span></div>
   <p class="loader-txt"><span id="loaderTxt">Membuka undangan</span> <b id="loaderPct">0%</b></p>
 </div>
@@ -1037,7 +1039,7 @@ html.is-short .story::before{top:16px}
    ===================================================================== */
 const DATA = {
   // Lagu latar
-  music: "public/song.mp3",
+  music: "public/lagu-aceh.mp3",
 
   // ---- Supabase (RSVP & ucapan dibagikan ke semua tamu) ----
   // Ambil dari Supabase → Connect → tab .env.local:
@@ -1050,7 +1052,7 @@ const DATA = {
   },
 
   // Urutan tampil: mempelai pertama di cover & profil (adat: wanita lebih dulu)
-  first: "bride",            // "bride" atau "groom"
+  first: "groom",            // "bride" atau "groom" (permintaan klien: pria dulu)
 
   // ---- Mempelai wanita ----
   bride: {
@@ -1066,8 +1068,8 @@ const DATA = {
 
   // ---- Mempelai pria ----
   groom: {
-    nick: "Rudi",
-    name: "Rudi Salazar",
+    nick: "Rudy",
+    name: "Rudy Salazar",
     initial: "R",
     photo: "public/assets/foto/pria.jpg",
     childOf: "Putra pertama dari",
@@ -1130,6 +1132,7 @@ const DATA = {
   banks: [
     { bank: "Bank Syariah Indonesia (BSI)", number: "7236798757", holder: "Musfirah" },
     { bank: "Bank Aceh Syariah",            number: "08202200044780", holder: "Musfirah" },
+    { bank: "Bank Syariah Indonesia (BSI)", number: "7236192827", holder: "Rudy Salazar" },   // ★ nama bank belum dikonfirmasi klien
   ],
   qris: "",                    // mis. "public/assets/foto/qris.png" — kosong = tidak tampil
 
@@ -1139,7 +1142,7 @@ const DATA = {
   // ---- Ucapan contoh ---- (hanya tampil di mode lokal; saat Supabase aktif tidak ditampilkan)
   sampleWishes: [
     { name: "Teungku Ahmad", status: "Hadir", msg: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Semoga menjadi keluarga sakinah, mawaddah, warahmah." },
-    { name: "Cut Nurul", status: "Hadir", msg: "Selamat Firah & Rudi! Semoga Allah limpahkan berkah dalam setiap langkah rumah tangga kalian. Aamiin." },
+    { name: "Cut Nurul", status: "Hadir", msg: "Selamat Rudy & Firah! Semoga Allah limpahkan berkah dalam setiap langkah rumah tangga kalian. Aamiin." },
     { name: "Keluarga di Banda Aceh", status: "Tidak Hadir", msg: "Mohon maaf belum bisa hadir. Doa terbaik kami dari jauh, semoga lancar sampai hari H." },
   ],
 };
@@ -1163,7 +1166,7 @@ async function copyText(text){
 }
 const gcalDate = iso => new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, '');
 function gcalLink(ev){
-  const p = new URLSearchParams({ action:'TEMPLATE', text:`${ev.title} ${DATA.bride.nick} & ${DATA.groom.nick}`, dates:`${gcalDate(ev.start)}/${gcalDate(ev.end)}`, location:`${ev.place}, ${ev.address}` });
+  const p = new URLSearchParams({ action:'TEMPLATE', text:`${ev.title} ${P.nick} & ${Q.nick}`, dates:`${gcalDate(ev.start)}/${gcalDate(ev.end)}`, location:`${ev.place}, ${ev.address}` });
   return 'https://calendar.google.com/calendar/render?' + p;
 }
 const IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
@@ -1273,12 +1276,12 @@ function renderGallery(){
 }
 function renderGift(){
   $('#banks').innerHTML = DATA.banks.map((b, i) => `
-    <div class="bank rv" style="--i:${i}">
+    <div class="bank rv" style="--i:${i}"><div class="bank-in">
       <p class="bn">${esc(b.bank)}</p>
       <p class="no">${esc(b.number)}</p>
       <p class="an">a.n. ${esc(b.holder)}</p>
       <button class="copy-btn" data-copy="${esc(b.number)}" data-msg="Nomor rekening berhasil disalin!">${COPY}Salin Rekening</button>
-    </div>`).join('');
+    </div></div>`).join('');
   const a = DATA.giftAddress;
   if (a && a.address){
     $('#addrWrap').innerHTML = `
