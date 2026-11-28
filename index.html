@@ -64,15 +64,16 @@
   --A:"public/assets/";                 /* hanya catatan; path ditulis penuh */
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%; height:100%}
 body{
   background:var(--ambient);
   color:var(--light);
   font-family:var(--f-body);
   font-size:16px; line-height:1.7;
   -webkit-font-smoothing:antialiased;
+  height:100%; overflow:hidden;            /* yang di-scroll adalah .app, bukan halaman browser */
 }
-body.locked{overflow:hidden}
+body.locked .app{overflow:hidden}
 img{display:block;max-width:100%;user-select:none;-webkit-user-drag:none}
 [hidden]{display:none !important}
 html{scrollbar-width:none}
@@ -83,20 +84,27 @@ a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Kontainer mobile */
+/* .app adalah kontainer scroll: di iPhone toolbar Safari tidak menyusut saat
+   menggulir, jadi tinggi layar tetap dan setiap halaman terkunci pas */
 .app{
-  max-width:430px; min-height:100dvh; margin:0 auto;
-  position:relative; overflow-x:hidden; overflow-x:clip;
+  max-width:430px; height:100%; height:100dvh; margin:0 auto;
+  position:relative; overflow-x:hidden; overflow-y:auto;
+  scroll-snap-type:y mandatory; overscroll-behavior-y:none; -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
   background:var(--maroon-2);
   box-shadow:0 0 120px rgba(0,0,0,.7);
 }
+.app::-webkit-scrollbar{display:none}
+:root{--page-h:100svh}                    /* diganti JS dengan tinggi .app yang persis */
 
 /* =====================================================================
    SECTION DASAR — background sticky 9:16 agar tidak pecah saat konten
    lebih tinggi dari layar
    ===================================================================== */
-.sec{position:relative; min-height:100vh; min-height:100svh; overflow:hidden; overflow:clip; isolation:isolate}
+/* tinggi dikunci = tinggi layar (bukan min-height) supaya snap selalu tepat, tanpa sisa piksel */
+.sec{position:relative; height:var(--page-h); overflow:hidden; overflow:clip; isolation:isolate}
 .sec-bg{
-  position:sticky; top:0; height:100vh; height:100lvh; margin-bottom:-100vh; margin-bottom:-100lvh;
+  position:sticky; top:0; height:var(--page-h); margin-bottom:calc(-1 * var(--page-h));
   background:center/cover no-repeat; z-index:-2;
 }
 .sec-bg::after{content:"";position:absolute;inset:0}
@@ -345,7 +353,7 @@ a{color:inherit}
 /* =====================================================================
    S3 · SAVE THE DATE
    ===================================================================== */
-.s-date .sec-inner{padding-bottom:0; display:flex; flex-direction:column; align-items:center; min-height:100dvh}
+.s-date .sec-inner{padding-bottom:0; display:flex; flex-direction:column; align-items:center; min-height:var(--page-h)}
 .env-stage{position:relative; width:100%; max-width:360px; margin:6px auto 0}
 .env-open{position:relative; width:100%; aspect-ratio:896/1200; margin:-10% 0 -14%}
 .env-open img{width:100%; height:100%; filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
@@ -407,7 +415,7 @@ a{color:inherit}
 #s-quote .sec-inner{padding-top:24px; padding-bottom:64px}
 .person-page .sec-inner{
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  min-height:100vh; min-height:100svh;
+  min-height:var(--page-h);
   padding-top:calc(calc(var(--W) * .2552) + 12px); padding-bottom:calc(calc(var(--W) * .2969) + 12px);
 }
 .pp-title{font-size:clamp(2rem, 5.6svh, 2.5rem); margin-bottom:2px}
@@ -605,10 +613,9 @@ a{color:inherit}
 /* =====================================================================
    HALAMAN PER SECTION — scroll berhenti per halaman
    ===================================================================== */
-html{scroll-snap-type:y mandatory}
 .sec{scroll-snap-align:start}
 .sec-inner{
-  min-height:100vh; min-height:100svh;
+  min-height:var(--page-h);
   display:flex; flex-direction:column; justify-content:center;
   padding:56px 22px 64px;
 }
@@ -638,7 +645,7 @@ html{scroll-snap-type:y mandatory}
 #s-rsvp .ev-div{margin:6px auto 16px}
 .s-gift .gift-lead{margin:6px auto 24px}
 .s-gift .sec-inner{padding-top:8px}
-.page-wishes .wish-list{max-height:calc(100svh - 250px)}
+.page-wishes .wish-list{max-height:calc(var(--page-h) - 250px)}
 .page-closing .sec-bg{background-position:center bottom}
 .page-closing .sec-bg::after{background:radial-gradient(90% 70% at 50% 45%, rgba(18,9,11,.35), rgba(18,9,11,.72) 100%)}
 .page-closing .sec-inner{padding:40px 24px 72px; z-index:2}
@@ -1425,6 +1432,17 @@ function setupReveal(){
     entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
   els.forEach(e => io.observe(e));
+
+  // cadangan: halaman yang sedang tampil di kontainer scroll langsung di-reveal
+  const app = $('#app'), secs = $$('.sec');
+  let ticking = false;
+  const revealCurrent = () => {
+    ticking = false;
+    const h = app.clientHeight || 1;
+    const sec = secs[Math.floor((app.scrollTop + h * 0.55) / h)];
+    if (sec) sec.querySelectorAll('.rv:not(.in)').forEach(e => e.classList.add('in'));
+  };
+  app.addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(revealCurrent); } }, { passive: true });
 }
 
 /* =====================================================================
@@ -1458,7 +1476,7 @@ function setupOpen(){
   $('#openBtn').addEventListener('click', () => {
     if (opened) return; opened = true;
     audio.play().catch(() => setPlaying(false));
-    if (scrollY) window.scrollTo(0, 0);
+    $('#app').scrollTop = 0;
     requestAnimationFrame(() => cover.classList.add('opening'));   // segel pecah -> amplop naik -> cover memudar
     const wait = ms => REDUCE ? 0 : ms;
     setTimeout(() => {                          // isi gerbang muncul saat cover setengah memudar
@@ -1491,8 +1509,14 @@ function setupOpen(){
    Jika isi sebuah halaman lebih tinggi dari layar yang terlihat (HP kecil,
    toolbar browser tebal), isinya diperkecil proporsional dengan CSS zoom.
    ===================================================================== */
-// tinggi layar "kecil" (toolbar browser tampil) — stabil, tidak berubah saat di-scroll
+// tinggi area undangan (= tinggi .app); dipakai sebagai tinggi setiap halaman
+function setPageH(){
+  const h = $('#app').clientHeight;
+  if (h) document.documentElement.style.setProperty('--page-h', h + 'px');
+}
 function visibleHeight(){
+  const app = $('#app');
+  if (app && app.clientHeight) return app.clientHeight;
   const probe = document.createElement('div');
   probe.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden;pointer-events:none';
   document.body.appendChild(probe);
@@ -1502,6 +1526,7 @@ function visibleHeight(){
 }
 function markShort(){ document.documentElement.classList.toggle('is-short', visibleHeight() <= 760); }
 function fitPages(){
+  setPageH();
   markShort();
   const vh = visibleHeight();
   $$('.sec > .sec-inner').forEach(inner => {
@@ -1515,7 +1540,7 @@ function fitPages(){
     let f = 1;
     // elemen berlebar persen (kartu, gulungan) tidak langsung mengecil: turun minimal 2% per putaran
     for (let i = 0; i < 8; i++){
-      if (inner.offsetHeight <= vh + 1) break;
+      if (inner.offsetHeight <= vh) break;
       const need = inner.offsetHeight - pad;
       f = Math.max(0.7, Math.min(f * (avail / need), f - 0.02));
       kids.forEach(k => { k.style.zoom = f.toFixed(3); });
@@ -1526,6 +1551,7 @@ function fitPages(){
 function setupFit(){
   let t, lastW = innerWidth;
   const run = () => { clearTimeout(t); t = setTimeout(fitPages, 150); };
+  setPageH();
   markShort();
   addEventListener('load', fitPages);
   // hanya saat lebar/orientasi berubah — bukan saat toolbar Safari muncul/hilang
