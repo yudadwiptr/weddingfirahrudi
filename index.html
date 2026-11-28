@@ -7,8 +7,8 @@
 <meta name="description" content="Undangan pernikahan Musfirah & Rudi Salazar. Akad nikah Kamis, 10 Desember 2026 di Masjid Istiqamah Ulee Glee dan walimatul ursy Kamis, 17 Desember 2026 di Gampong Meunasah Paku, Pidie Jaya, Aceh.">
 <meta name="author" content="Firah & Rudi">
 <meta name="robots" content="index, follow">
-<!-- ★ Jika hosting di domain lain, ganti semua "https://yudadwiptr.github.io/weddingfirahrudi/" di head ini -->
-<link rel="canonical" href="https://yudadwiptr.github.io/weddingfirahrudi/">
+<!-- ★ Jika domain berubah, ganti semua "https://theweddingof-firahrudi.vercel.app/" di head ini -->
+<link rel="canonical" href="https://theweddingof-firahrudi.vercel.app/">
 
 <!-- Favicon -->
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -24,8 +24,8 @@
 <meta property="og:site_name" content="Undangan Firah & Rudi">
 <meta property="og:title" content="The Wedding of Firah & Rudi">
 <meta property="og:description" content="Kamis, 10 Desember 2026 · Pidie Jaya, Aceh. Mohon doa restu dan kehadiran Bapak/Ibu/Saudara/i.">
-<meta property="og:url" content="https://yudadwiptr.github.io/weddingfirahrudi/">
-<meta property="og:image" content="https://yudadwiptr.github.io/weddingfirahrudi/public/icons/og-image.jpg">
+<meta property="og:url" content="https://theweddingof-firahrudi.vercel.app/">
+<meta property="og:image" content="https://theweddingof-firahrudi.vercel.app/public/icons/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Wedding of Firah & Rudi">
 <meta name="twitter:description" content="Kamis, 10 Desember 2026 · Pidie Jaya, Aceh">
-<meta name="twitter:image" content="https://yudadwiptr.github.io/weddingfirahrudi/public/icons/og-image.jpg">
+<meta name="twitter:image" content="https://theweddingof-firahrudi.vercel.app/public/icons/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -212,34 +212,23 @@ a{color:inherit}
 .seal-glint{position:absolute; inset:4%; border-radius:50%; overflow:hidden; mix-blend-mode:screen; pointer-events:none}
 .seal-glint::before{content:""; position:absolute; inset:-30%; background:linear-gradient(90deg, transparent 35%, rgba(255,236,180,.85) 50%, transparent 65%); animation:glint 4.5s ease-in-out infinite 1.2s}
 
-/* Plakat label undangan — bingkai ganda kasab + filigree sudut */
+/* Nama tamu — tipografi saja, tanpa kotak */
 .cover-foot{width:100%; display:flex; flex-direction:column; align-items:center}
-.plaque{
-  position:relative; box-sizing:border-box;
-  width:88%; max-width:340px; margin:0 auto 14px;
-  padding:22px 30px 20px; text-align:center;
-  background:linear-gradient(160deg, rgba(64,12,20,.92) 0%, rgba(28,12,10,.95) 100%);
-  border:1px solid rgba(200,164,93,.7);
-  outline:1px solid rgba(200,164,93,.35); outline-offset:-6px;
-  box-shadow:0 12px 30px rgba(0,0,0,.65), inset 0 0 20px rgba(200,164,93,.12);
+.plaque{position:relative; isolation:isolate; width:92%; max-width:360px; margin:0 auto 14px; padding:18px 12px; text-align:center}
+.plaque::before{
+  content:""; position:absolute; inset:-25% -12%; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse at center, rgba(14,6,7,.62) 0%, rgba(14,6,7,.3) 52%, transparent 74%);
 }
-.plaque .fil{position:absolute; width:20px; height:20px; color:var(--gold); pointer-events:none}
-.plaque .fil.tl{top:9px; left:9px}
-.plaque .fil.tr{top:9px; right:9px; transform:scaleX(-1)}
-.plaque .fil.bl{bottom:9px; left:9px; transform:scaleY(-1)}
-.plaque .fil.br{bottom:9px; right:9px; transform:scale(-1,-1)}
+.plaque-to{font-family:var(--f-display); font-size:16px; letter-spacing:.03em; color:#EFE6D2; text-shadow:0 1px 8px rgba(0,0,0,.75)}
+.guest{
+  font-family:var(--f-deco); font-weight:700; font-size:clamp(22px, 6.6vw, 27px); line-height:1.25; letter-spacing:.04em;
+  margin-top:6px; word-break:break-word; color:#F3D58D;
+  background:linear-gradient(180deg, #FCEBB8 0%, #E9CB82 50%, #B98D46 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.75));
+}
 .seal-hint{font-family:var(--f-display); font-style:italic; font-size:14px; letter-spacing:.03em; color:#E8DEC8; opacity:.9; animation:hintFade 2.4s ease-in-out infinite}
 @keyframes hintFade{0%,100%{opacity:.55}50%{opacity:1}}
-.plaque-to{font-family:var(--f-display); font-style:italic; font-size:13px; letter-spacing:.04em; color:#E8DEC8}
-.plaque-div{display:flex; align-items:center; justify-content:center; gap:10px; margin:9px auto 8px; width:72%; color:var(--gold); font-size:10px; line-height:1}
-.plaque-div::before, .plaque-div::after{content:""; flex:1; height:1px}
-.plaque-div::before{background:linear-gradient(90deg, transparent, var(--gold))}
-.plaque-div::after{background:linear-gradient(90deg, var(--gold), transparent)}
-.guest{
-  font-family:var(--f-display); font-weight:600; font-size:23px; line-height:1.25;
-  color:#F3D58D; word-break:break-word;
-  text-shadow:0 1px 2px rgba(0,0,0,.7), 0 0 14px rgba(243,213,141,.22);
-}
 
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:10px;
@@ -265,7 +254,42 @@ a{color:inherit}
 .btn-ghost svg{width:15px;height:15px}
 
 /* =====================================================================
-   S2 · SAVE THE DATE
+   S2 · GERBANG RUMOH ACEH (hero)
+   ===================================================================== */
+.s-gate{background:#140C0A}
+.gate-bg{
+  position:absolute; inset:0; z-index:0;
+  background:center/cover no-repeat url("public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png");
+  animation:kenburns2 20s ease-in-out infinite alternate; will-change:transform;
+}
+@keyframes kenburns2{from{transform:scale(1)}to{transform:scale(1.07)}}
+/* lengkung atas proporsional; tiang (45% ke bawah) disambung memanjang sampai dasar layar */
+.gate-frame{
+  position:absolute; inset:0; z-index:2; pointer-events:none;
+  border-style:solid; border-width:0;
+  border-image-source:url("public/assets/transparan/bingkai_01_ukiran_rumoh_aceh.png");
+  border-image-slice:540 0 0 0 fill;
+  border-image-width:calc(var(--W) * .6027) 0 0 0;
+  border-image-repeat:stretch round;
+  filter:drop-shadow(0 0 18px rgba(0,0,0,.45));
+}
+.gate-bloom{position:absolute; bottom:-10px; right:-15px; width:190px; z-index:3; pointer-events:none; filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.gate-inner{position:relative; z-index:4; padding:calc(var(--W) * .42) 18% 60px}
+.gate-text{
+  position:relative; text-align:center; padding:28px 0;
+}
+.gate-text::before{
+  content:""; position:absolute; left:50%; top:50%; width:150%; aspect-ratio:1; transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(18,9,11,.45) 0%, transparent 70%); z-index:-1; pointer-events:none;
+}
+.gate-sub{font-family:var(--f-display); font-weight:600; font-size:13px; letter-spacing:.25em; padding-left:.25em; color:var(--ivory-2); text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.gate-names{font-family:var(--f-script); font-weight:400; font-size:clamp(48px, 14vw, 56px); line-height:1.05; color:#FAF6EE; margin:14px 0 12px; text-shadow:0 2px 16px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.4)}
+.gate-names span{display:block}
+.gate-names .amp{font-size:.72em; color:var(--gold-2); margin:2px 0}
+.gate-date{font-family:var(--f-display); font-weight:600; font-size:18px; letter-spacing:.2em; padding-left:.2em; color:#F3D58D; text-shadow:0 1px 10px rgba(0,0,0,.6)}
+
+/* =====================================================================
+   S3 · SAVE THE DATE
    ===================================================================== */
 .s-date .sec-inner{padding-bottom:0; display:flex; flex-direction:column; align-items:center; min-height:100dvh}
 .env-stage{position:relative; width:100%; max-width:360px; margin:6px auto 0}
@@ -316,17 +340,17 @@ a{color:inherit}
   padding:17% 21.5%;
   color:var(--light);
 }
-.ayat-id{font-family:var(--f-display); font-style:italic; font-size:.93rem; line-height:1.6; color:var(--light); margin:0 auto}
-.ayat-src{display:inline-block; font-family:var(--f-display); font-weight:600; letter-spacing:.12em; color:var(--gold-2); font-size:.9rem}
+.ayat-id{font-family:var(--f-display); font-style:italic; font-size:13px; line-height:1.55; text-align:center; color:#F7F1E5; margin:0 auto}
+.ayat-src{display:inline-block; margin-top:12px; font-family:var(--f-display); font-weight:600; font-size:11px; letter-spacing:.18em; padding-left:.18em; color:#E2C275}
 
 /* =====================================================================
    S4 · MEMPELAI
    ===================================================================== */
 .paper .sec-inner{z-index:1}
-.salam-q{font-family:var(--f-display); font-size:1rem; line-height:1.6; max-width:32ch; margin:18px auto 0; color:var(--ivory)}
-#s-quote .emblem{width:104px}
-#s-quote .scallop{max-width:316px}
-#s-quote .sec-inner{padding-top:40px; padding-bottom:48px}
+.salam-q{font-family:var(--f-display); font-size:13.5px; line-height:1.6; margin:24px auto 0; padding:0 28px; color:var(--ivory)}
+#s-quote .emblem{width:95px; margin:32px auto 16px}
+#s-quote .scallop{width:88%; max-width:340px; aspect-ratio:3/4; margin:0 auto; padding:22% 18%; justify-content:center; align-items:center}
+#s-quote .sec-inner{padding-top:24px; padding-bottom:64px}
 .person-page .sec-inner{
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   min-height:100vh; min-height:100svh;
@@ -340,8 +364,12 @@ a{color:inherit}
 .side-r .pp-bloom{right:-20%; transform:scaleX(-1) rotate(-14deg)}
 .pp-moss{position:absolute; left:50%; bottom:-9%; width:84%; transform:translateX(-50%); z-index:2; pointer-events:none}
 .pp-name{font-family:var(--f-script); font-weight:400; font-size:clamp(2.3rem, 11vw, 2.9rem); line-height:1.15; color:var(--maroon); margin-top:18px}
-.pp-parent{font-size:.92rem; line-height:1.65; max-width:30ch; margin:8px auto 0}
-.pp-parent b{font-weight:600}
+.pp-parent{margin:6px auto 0; text-align:center}
+.pp-of{font-family:var(--f-display); font-style:italic; font-size:.98rem; letter-spacing:.02em; color:#6B4A2E; margin-bottom:6px}
+.pp-of::before, .pp-of::after{content:""; display:inline-block; width:22px; height:1px; vertical-align:middle; margin:0 10px; background:linear-gradient(90deg, transparent, #A9824A)}
+.pp-of::after{background:linear-gradient(90deg, #A9824A, transparent)}
+.pp-ortu{font-family:var(--f-display); font-weight:600; font-size:1.18rem; line-height:1.25; letter-spacing:.03em; color:var(--ink)}
+.pp-amp{display:block; font-family:var(--f-script); font-size:1.5rem; line-height:1; color:#9A6B2A; margin:1px 0}
 .oval{position:relative; width:250px; margin:0 auto; aspect-ratio:896/1200}
 .oval .photo{
   position:absolute; inset:0;
@@ -369,27 +397,16 @@ a{color:inherit}
 .arch-text .script{font-size:2.1rem}
 .arch-text .title{font-size:1.75rem; color:var(--ivory-2)}
 .event{margin-top:26px}
-.event .scallop{padding:16% 19%}
+.event .scallop{padding:20% 16%}
 .event .actions{display:flex; flex-wrap:wrap; justify-content:center; gap:6px}
 .event .btn-ghost{font-size:.74rem; padding:6px 11px; white-space:nowrap; gap:5px}
 .event .btn-ghost svg{width:13px;height:13px}
-.event .icon{width:58px; margin:0 auto}
+.event .icon{width:54px; height:54px; object-fit:contain; mix-blend-mode:screen; margin:-10px auto 10px}
 .event h3{font-family:var(--f-display); font-weight:600; font-size:1.6rem; line-height:1.15; color:var(--gold-2)}
 .event .day{font-family:var(--f-display); font-size:1.08rem; font-weight:600; margin-top:4px}
 .event .time{font-size:.85rem; color:var(--gold-2); letter-spacing:.04em}
 .event .place{font-weight:600; font-size:.92rem; margin-top:8px; line-height:1.35}
 .event .addr{font-size:.78rem; opacity:.85; margin:3px auto 12px; line-height:1.45}
-.dress{
-  margin:26px auto 0; max-width:380px; padding:28px 24px 30px;
-  background:linear-gradient(180deg, rgba(74,14,23,.92), rgba(56,8,16,.95));
-  border:1px solid var(--gold); border-radius:18px;
-  box-shadow:inset 0 0 0 5px rgba(56,8,16,.9), inset 0 0 0 6px rgba(200,164,93,.45);
-}
-.dress .icon{width:96px; margin:0 auto}
-.dress h3{font-family:var(--f-display); font-weight:600; font-size:1.6rem; color:var(--gold-2)}
-.dress p{font-size:.92rem; margin-top:6px}
-.swatches{display:flex; justify-content:center; gap:12px; margin-top:16px}
-.swatches span{width:34px; height:34px; border-radius:50%; border:2px solid var(--gold); box-shadow:0 4px 10px rgba(0,0,0,.35)}
 
 /* =====================================================================
    S6 · LOVE STORY
@@ -429,29 +446,53 @@ a{color:inherit}
    S8 · RSVP
    ===================================================================== */
 .scroll{
-  position:relative; margin:22px auto 0; max-width:390px;
+  position:relative; width:100%; max-width:360px; margin:0 auto;
+  aspect-ratio:896/1200;                       /* rasio asli: pita bordir tetap di posisinya */
   background:center/100% 100% no-repeat;
-  padding:37% 15% 33%;
+  padding:27% 15% 26%;                         /* diukur dari aset: kertas polos 19,5%-81,5% */
+  display:flex; flex-direction:column; justify-content:center; gap:8px;
   color:var(--ink); text-align:left;
 }
-.scroll h3{font-family:var(--f-display); font-weight:600; font-size:1.55rem; text-align:center; color:var(--maroon); line-height:1.2}
-.scroll .hint{text-align:center; font-size:.82rem; opacity:.8; margin-bottom:14px}
-.field{margin-bottom:12px}
-.field label, .field .lbl{display:block; font-size:.8rem; font-weight:600; margin-bottom:4px; color:#5B3A22}
-.field input, .field select, .field textarea{
-  width:100%; padding:9px 12px; border-radius:8px;
-  border:1px solid rgba(138,90,30,.55); background:rgba(250,246,238,.75); color:var(--ink);
-  font-size:.92rem;
+.scroll h3{font-family:var(--f-display); font-weight:600; font-size:1.4rem; letter-spacing:.02em; line-height:1.1; text-align:center; color:var(--maroon)}
+.scroll-sub{font-family:var(--f-display); font-style:italic; font-size:13px; line-height:1.2; text-align:center; color:#6B4A2E; margin-top:-6px}
+.scroll input, .scroll select, .scroll textarea, .count-row{
+  width:100%; padding:9px 12px; font-family:var(--f-body); font-size:13px; line-height:1.35;
+  border-radius:6px; background:rgba(255,251,242,.72); border:1px solid rgba(154,118,62,.55); color:#2C1A12;
+  transition:border-color .2s, box-shadow .2s, background-color .2s;
 }
-.field textarea{min-height:76px; resize:vertical}
+.scroll input::placeholder, .scroll textarea::placeholder{font-family:var(--f-display); font-style:italic; font-size:14.5px; color:rgba(91,58,34,.62)}
+.scroll input:focus, .scroll textarea:focus, .count-row:focus-within{
+  outline:none; border-color:#9A6B2A; background-color:rgba(255,251,242,.94); box-shadow:0 0 0 3px rgba(200,164,93,.28);
+}
+.scroll textarea{height:54px; resize:none; scrollbar-width:none}
+.scroll textarea::-webkit-scrollbar{display:none}
 .choice{display:flex; gap:8px}
-.choice label{flex:1; margin:0; font-weight:500; font-size:.85rem; text-align:center; padding:8px 4px; border-radius:8px; border:1px solid rgba(138,90,30,.55); background:rgba(250,246,238,.6); cursor:pointer; transition:background .2s, color .2s}
+.choice label{
+  flex:1; display:flex; align-items:center; justify-content:center; gap:7px;
+  padding:9px 10px; font-size:13px; font-weight:500; border-radius:6px; cursor:pointer;
+  color:#5B3A22; background:rgba(255,251,242,.55); border:1px solid rgba(154,118,62,.55);
+  transition:background .25s, color .25s, border-color .25s;
+}
 .choice input{position:absolute; opacity:0; pointer-events:none}
-.choice input:checked + span{color:var(--ivory-2)}
-.choice label:has(input:checked){background:var(--maroon); color:var(--ivory-2); border-color:var(--maroon)}
+.choice .dot{width:8px; height:8px; border-radius:50%; border:1px solid currentColor; transition:background .25s}
+.choice label:has(input:checked){background:linear-gradient(180deg, #5E1420, var(--maroon-2)); color:var(--gold-2); border-color:#C8A45D}
+.choice label:has(input:checked) .dot{background:currentColor}
 .choice label:has(input:focus-visible){outline:2px solid var(--maroon); outline-offset:2px}
-.submit{width:100%; margin-top:6px; padding:11px; border-radius:999px; border:1px solid var(--gold); background:linear-gradient(180deg, #5E1420, var(--maroon-2)); color:var(--gold-2); font-weight:600; cursor:pointer}
-.form-err{font-size:.8rem; color:#8E1B1B; text-align:center; min-height:1.2em}
+.count-row{display:flex; align-items:center; justify-content:space-between; padding:0 6px 0 12px}
+.count-row span{font-family:var(--f-display); font-style:italic; font-size:14.5px; color:rgba(91,58,34,.75)}
+.scroll .count-row select{width:auto; padding:9px 6px; border:none; background:transparent; box-shadow:none; font-weight:600; cursor:pointer}
+.count-row.off{opacity:.45}
+.submit{
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:2px;
+  padding:11px 20px; font-size:14px; font-weight:600; letter-spacing:.04em; border-radius:999px; cursor:pointer;
+  color:var(--gold-2); background:linear-gradient(180deg, #5E1420, var(--maroon-2)); border:1px solid #C8A45D;
+  box-shadow:0 6px 14px rgba(56,8,16,.35), inset 0 1px 0 rgba(226,194,117,.28);
+  transition:filter .2s, transform .15s;
+}
+.submit:hover{filter:brightness(1.1)}
+.submit:active{transform:scale(.98)}
+.submit svg{width:16px; height:16px}
+.form-err{position:absolute; left:0; right:0; top:100%; margin-top:8px; font-size:.84rem; color:#F3D58D; text-align:center; text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .wishes{margin:26px auto 0; max-width:390px; text-align:left}
 .wishes h3{font-family:var(--f-display); font-weight:600; font-size:1.45rem; text-align:center; color:var(--gold-2); margin-bottom:12px}
 .wish-list{max-height:420px; overflow-y:auto; padding-right:4px; display:flex; flex-direction:column; gap:10px; overscroll-behavior:contain}
@@ -471,17 +512,25 @@ a{color:inherit}
    ===================================================================== */
 .tray{width:86%; margin:0 auto -4px}
 .bank{
-  position:relative; margin:16px auto 0; max-width:360px; padding:22px 22px 20px; text-align:left;
-  border-radius:16px; overflow:hidden;
-  background:linear-gradient(135deg, #5A1320 0%, var(--maroon-2) 55%, #2A060C 100%);
-  border:1px solid var(--gold);
-  box-shadow:0 14px 30px rgba(0,0,0,.45);
+  position:relative; width:90%; max-width:350px; aspect-ratio:16/9; margin:0 auto 16px;
+  border-radius:14px; overflow:hidden; text-align:left;
+  background:#2A060C url("public/assets/web/kartu_01_rekening_royal_aceh.jpg") center/cover no-repeat;
+  box-shadow:0 12px 28px rgba(0,0,0,.65);
+  /* teks mulai 18% dari kiri: aman dari sulaman sudut; 20% kanan: aman dari chip */
+  padding:7% 20% 7% 18%;
+  display:flex; flex-direction:column; justify-content:center;
 }
-.bank::after{content:""; position:absolute; right:-40px; top:-40px; width:160px; height:160px; border-radius:50%; border:1px solid rgba(226,194,117,.25); box-shadow:0 0 0 18px rgba(226,194,117,.05)}
-.bank .bn{font-family:var(--f-display); font-weight:600; font-size:1.2rem; color:var(--gold-2)}
-.bank .no{font-family:var(--f-display); font-weight:600; font-size:1.65rem; letter-spacing:.08em; margin:6px 0 0; word-break:break-all}
-.bank .an{font-size:.88rem; opacity:.85; margin-bottom:14px}
-.chip{position:absolute; right:22px; top:24px; width:38px; height:28px; border-radius:6px; background:linear-gradient(135deg, var(--gold-2), #9C7A3A); z-index:1}
+.bank .bn{font-family:var(--f-display); font-weight:600; font-size:14.5px; line-height:1.2; color:#F3D58D; letter-spacing:.02em; white-space:nowrap}
+.bank .no{font-family:var(--f-display); font-weight:700; font-size:22px; line-height:1.15; letter-spacing:.08em; font-variant-numeric:tabular-nums; color:#FAF6EE; margin-top:6px; white-space:nowrap; text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.bank .an{font-family:var(--f-body); font-size:12.5px; color:#E8DEC8; margin-top:2px}
+.copy-btn{
+  align-self:flex-start; display:inline-flex; align-items:center; gap:6px; margin-top:10px;
+  padding:7px 16px; font-size:12px; font-weight:500; border-radius:999px; cursor:pointer;
+  background:rgba(200,164,93,.16); border:1px solid #C8A45D; color:#F3D58D;
+  transition:background .2s;
+}
+.copy-btn:hover{background:rgba(200,164,93,.28)}
+.copy-btn svg{width:13px; height:13px}
 .addr-box{margin:16px auto 0; max-width:360px; padding:20px 22px; border-radius:16px; background:rgba(18,9,11,.55); border:1px dashed rgba(200,164,93,.6); text-align:left}
 .addr-box .bn{font-family:var(--f-display); font-weight:600; font-size:1.15rem; color:var(--gold-2)}
 .addr-box p{font-size:.9rem; margin:6px 0 14px}
@@ -492,10 +541,9 @@ a{color:inherit}
 .closing .fam{font-size:.85rem; opacity:.8; margin-top:12px}
 .s-gift .sec-inner{padding-bottom:60px}
 .footer-moss{position:relative; width:120%; margin:28px -10% 0}
-.site-foot{position:relative; text-align:center; padding:18px 20px calc(30px + env(safe-area-inset-bottom)); background:#140A09; border-top:1px solid rgba(200,164,93,.22)}
-.site-foot .foot-rule{display:block; color:var(--gold); font-size:10px; margin-bottom:8px; opacity:.8}
-.site-foot p{font-family:var(--f-display); font-size:.95rem; letter-spacing:.03em; color:rgba(247,241,229,.7)}
-.site-foot .heart{color:#B5404F}
+.site-foot{position:relative; z-index:2; margin-top:24px; padding-top:14px; border-top:1px solid rgba(200,164,93,.25); text-align:center}
+.site-foot p{font-family:var(--f-display); font-size:12.5px; letter-spacing:.04em; color:rgba(247,241,229,.72)}
+.site-foot .heart{color:#C9505F}
 .site-foot a{color:var(--gold-2); text-decoration:none; font-weight:600; border-bottom:1px solid rgba(226,194,117,.4); padding-bottom:1px; transition:border-color .2s}
 .site-foot a:hover{border-color:var(--gold-2)}
 
@@ -510,16 +558,12 @@ html{scroll-snap-type:y mandatory}
   padding:56px 22px 64px;
 }
 .pill{align-self:center}
-.ev-head{font-size:2.3rem; margin-bottom:8px}
+.ev-head{font-size:2.3rem; text-shadow:0 3px 14px rgba(0,0,0,.85)}
+.ev-div{display:flex; align-items:center; gap:10px; width:140px; margin:8px auto 20px; color:#C8A45D; font-size:10px; line-height:1}
+.ev-div::before, .ev-div::after{content:""; flex:1; height:1px}
+.ev-div::before{background:linear-gradient(90deg, transparent, #C8A45D)}
+.ev-div::after{background:linear-gradient(90deg, #C8A45D, transparent)}
 .page-event .event{margin-top:0}
-.page-dress .arch{width:min(92%, 350px)}
-.page-dress .arch img{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%); mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
-.page-dress .arch-text{left:23%; right:23%; top:29%; bottom:12%; gap:2px}
-.page-dress .arch-text .icon{width:68px}
-.page-dress .arch-text .script{font-size:2.3rem}
-.dress-txt{font-size:.84rem; line-height:1.55; color:var(--ivory); margin-top:2px}
-.page-dress .swatches{gap:8px; margin-top:12px}
-.page-dress .swatches span{width:26px; height:26px}
 .timeline{margin-top:16px}
 #s-story .sec-inner{padding-top:calc(var(--W) * .255 + 6px); padding-bottom:calc(var(--W) * .297 + 6px)}
 .story{margin-bottom:16px; padding:14px 16px 13px}
@@ -535,36 +579,35 @@ html{scroll-snap-type:y mandatory}
 .g-sq{aspect-ratio:3/4}
 .g-hint{font-family:var(--f-display); font-style:italic; font-size:.95rem; opacity:.75; margin-top:6px}
 .page-wishes .wishes{margin-top:16px; width:100%}
-#s-rsvp .sec-inner{padding-top:34px; padding-bottom:36px}
-#s-rsvp .scroll{padding-top:31%; padding-bottom:27%}
-#s-rsvp .scroll .hint{margin-bottom:8px}
-#s-rsvp .field{margin-bottom:9px}
-#s-rsvp .field textarea{min-height:62px}
-.s-gift .tray{width:50%}
-.s-gift .bank{padding:15px 20px 14px; margin-top:10px}
-.s-gift .bank .no{font-size:1.5rem}
+#s-rsvp .sec-inner{padding:40px 14px 64px}
+#s-rsvp .ev-div{margin:6px auto 16px}
+.s-gift .tray{width:165px; margin:36px auto 12px}
+.s-gift .gift-lead{margin:6px auto 24px}
+.s-gift .sec-inner{padding-top:8px}
 .page-wishes .wish-list{max-height:calc(100svh - 250px)}
 .page-closing .sec-bg{background-position:center bottom}
 .page-closing .sec-bg::after{background:radial-gradient(90% 70% at 50% 45%, rgba(18,9,11,.35), rgba(18,9,11,.72) 100%)}
-.page-closing .sec-inner{padding:76px 24px 170px; z-index:3}
-.page-closing .closing{margin:0}
-.cl-hang{position:absolute; top:0; left:0; width:150px; pointer-events:none; z-index:2; transform-origin:top left; animation:hang 9s ease-in-out infinite}
+.page-closing .sec-inner{padding:40px 24px 72px; z-index:2}
+.page-closing .closing{
+  position:relative; z-index:2; margin:auto -8px; padding:28px 8px 20px; text-align:center;
+  background:radial-gradient(ellipse at center, rgba(16,8,9,.62) 0%, rgba(16,8,9,.25) 68%, transparent 100%);
+}
+.cl-hang{position:absolute; top:8px; left:-10px; width:118px; opacity:.92; pointer-events:none; z-index:1; transform-origin:top left; animation:hang 9s ease-in-out infinite}
 @keyframes hang{0%,100%{transform:rotate(0)}50%{transform:rotate(2.2deg)}}
-.cl-moss{position:absolute; bottom:0; right:0; width:190px; pointer-events:none; z-index:2}
-.page-closing .emblem{width:84px}
-.cl-aceh{font-family:var(--f-script); font-size:2.5rem; line-height:1.1; color:var(--gold-2); margin-top:2px; text-shadow:0 2px 12px rgba(0,0,0,.5)}
-.cl-aceh-id{font-family:var(--f-display); font-style:italic; font-size:.9rem; color:rgba(247,241,229,.7); margin-top:-2px}
-.cl-text{font-family:var(--f-display); font-style:italic; font-size:1.05rem; line-height:1.6; max-width:30ch; margin:14px auto 0; color:var(--ivory)}
-.cl-salam{font-family:var(--f-display); font-size:1.02rem; margin-top:10px}
-.cl-kami{font-family:var(--f-display); font-style:italic; font-size:.98rem; opacity:.8; margin-top:18px}
-.page-closing .names{font-size:1.85rem; margin-top:4px; text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.page-closing .names .amp{display:inline; font-size:1.8rem}
-.page-closing .fam{font-size:.82rem; line-height:1.6; margin-top:8px}
-.cl-pepatah{margin-top:16px}
+.cl-moss{position:absolute; bottom:38px; right:-12px; width:155px; pointer-events:none; z-index:1}
+.page-closing .emblem{width:80px; margin-bottom:6px}
+.cl-aceh{font-family:var(--f-script); font-size:2.4rem; line-height:1.1; color:var(--gold-2); text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.cl-aceh-id{font-family:var(--f-display); font-style:italic; font-size:.88rem; color:rgba(247,241,229,.72); margin:-2px 0 12px}
+.cl-text{font-family:var(--f-display); font-style:italic; font-size:1rem; line-height:1.5; max-width:30ch; margin:0 auto 8px; color:var(--ivory)}
+.cl-salam{font-family:var(--f-display); font-size:.98rem; line-height:1.5; margin-bottom:16px}
+.cl-kami{font-family:var(--f-display); font-style:italic; font-size:.95rem; opacity:.8}
+.page-closing .names{font-size:1.8rem; margin:2px 0 6px; text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.page-closing .names .amp{display:inline; font-size:1.75rem}
+.page-closing .fam{font-size:.78rem; line-height:1.6; margin:0; white-space:nowrap}
+.cl-pepatah{margin-top:14px}
 .cl-div{display:block; color:var(--gold); font-size:10px; margin-bottom:6px}
-.cl-pepatah p{font-family:var(--f-display); font-style:italic; font-weight:600; font-size:1.05rem; color:var(--gold-2)}
-.cl-pepatah small{display:block; font-family:var(--f-display); font-style:italic; font-size:.82rem; opacity:.7}
-.site-foot{scroll-snap-align:end}
+.cl-pepatah p{font-family:var(--f-display); font-style:italic; font-weight:600; font-size:1rem; line-height:1.5; color:var(--gold-2)}
+.cl-pepatah small{display:block; font-family:var(--f-display); font-style:italic; font-size:.8rem; line-height:1.5; opacity:.72}
 
 /* =====================================================================
    MUSIK & TOAST
@@ -605,9 +648,8 @@ html{scroll-snap-type:y mandatory}
   .cover-names{font-size:1.95rem; margin:6px 0 4px}
   .cover-names .amp{font-size:1.7rem}
   .cover-env{width:min(72%, 36dvh)}
-  .plaque{padding:16px 28px 14px; margin-bottom:10px}
-  .plaque-div{margin:6px auto 5px}
-  .guest{font-size:20px}
+  .plaque{padding:12px 10px; margin-bottom:10px}
+  .guest{font-size:21px}
 }
 @media (max-height:600px){
   .cover-names{font-size:1.6rem}
@@ -647,24 +689,8 @@ html{scroll-snap-type:y mandatory}
       </div>
 
       <div class="cover-foot">
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-          <symbol id="filigree" viewBox="0 0 24 24">
-            <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
-              <path d="M1.5 21V9.5a8 8 0 0 1 8-8H21"/>
-              <path d="M5.5 16.5V11a5.5 5.5 0 0 1 5.5-5.5h5.5"/>
-              <path d="M1.5 9.5c3 0 4.6 2 4.1 4.2-.4 1.6-2.4 1.8-2.9.6"/>
-              <path d="M9.5 1.5c0 3 2 4.6 4.2 4.1 1.6-.4 1.8-2.4.6-2.9"/>
-            </g>
-            <path d="M9.6 7.4l2.2 2.2-2.2 2.2-2.2-2.2z" fill="currentColor"/>
-          </symbol>
-        </svg>
         <div class="plaque">
-          <svg class="fil tl" aria-hidden="true"><use href="#filigree"/></svg>
-          <svg class="fil tr" aria-hidden="true"><use href="#filigree"/></svg>
-          <svg class="fil bl" aria-hidden="true"><use href="#filigree"/></svg>
-          <svg class="fil br" aria-hidden="true"><use href="#filigree"/></svg>
-          <p class="plaque-to">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-          <div class="plaque-div" aria-hidden="true">❖</div>
+          <p class="plaque-to">Kepada Yth. Bapak/Ibu/Saudara/i</p>
           <p class="guest" id="guest">Tamu Undangan</p>
         </div>
         <p class="seal-hint">Sentuh segel Pinto Aceh untuk membuka undangan</p>
@@ -677,6 +703,26 @@ html{scroll-snap-type:y mandatory}
 
   <!-- ===================================================================
        S2 · SAVE THE DATE & COUNTDOWN
+       =================================================================== -->
+  <section class="sec s-gate" id="s-gate">
+    <div class="gate-bg" aria-hidden="true"></div>
+    <div class="gate-frame" aria-hidden="true"></div>
+    <img class="gate-bloom" src="public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png" alt="">
+    <div class="sec-inner gate-inner">
+      <div class="gate-text">
+        <p class="gate-sub rv">PERAYAAN PERNIKAHAN</p>
+        <h2 class="gate-names">
+          <span class="rv" style="--i:1" data-bind="nickFirst"></span>
+          <span class="amp rv" style="--i:2">&amp;</span>
+          <span class="rv" style="--i:3" data-bind="nickSecond"></span>
+        </h2>
+        <p class="gate-date rv" style="--i:4" data-bind="akadDots"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       S3 · SAVE THE DATE & COUNTDOWN
        =================================================================== -->
   <section class="sec s-date" id="s-date">
     <div class="sec-bg bg-taman"></div>
@@ -723,7 +769,6 @@ html{scroll-snap-type:y mandatory}
       <img class="emblem rv float" src="public/assets/transparan/ornamen_01_emblem_pinto_aceh_rencong.png" alt="">
       <div class="scallop rv" style="--i:1;background-image:url('public/assets/transparan/bingkai_02_kartu_scalloped_marun_kasab.png')">
         <p class="ayat-id">"Di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir."</p>
-        <div class="rule"></div>
         <span class="ayat-src">QS. AR-RUM : 21</span>
       </div>
       <p class="salam-q rv" style="--i:2">Assalamu'alaikum Warahmatullahi Wabarakatuh.<br>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
@@ -739,24 +784,6 @@ html{scroll-snap-type:y mandatory}
        ACARA — satu halaman per acara (dirender dari DATA.events)
        =================================================================== -->
   <div id="events"></div>
-
-  <!-- ===================================================================
-       DRESSCODE — di dalam gapura Rumoh Aceh
-       =================================================================== -->
-  <section class="sec page-dress" id="s-dress">
-    <div class="sec-bg bg-tirai"></div>
-    <div class="sec-inner">
-      <div class="arch rv rv-scale">
-        <img src="public/assets/transparan/bingkai_01_ukiran_rumoh_aceh.png" alt="">
-        <div class="arch-text">
-          <img class="icon" src="public/assets/transparan/ikon_03_dresscode_jas_gaun.png" alt="">
-          <p class="script">Dresscode</p>
-          <p class="dress-txt" data-bind="dresscode"></p>
-          <div class="swatches" id="swatches"></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ===================================================================
        LOVE STORY
@@ -788,34 +815,30 @@ html{scroll-snap-type:y mandatory}
   <section class="sec" id="s-rsvp">
     <div class="sec-bg bg-tirai"></div>
     <div class="sec-inner">
-      <p class="script rv">Konfirmasi Kehadiran</p>
+      <p class="script ev-head rv">Konfirmasi Kehadiran</p>
+      <div class="ev-div rv" aria-hidden="true">&#10070;</div>
       <form class="scroll rv" style="--i:1;background-image:url('public/assets/transparan/props_01_gulungan_perkamen_rsvp.png')" id="rsvpForm" novalidate>
         <h3>RSVP &amp; Ucapan</h3>
-        <p class="hint">Mohon konfirmasi kehadiran Anda</p>
-        <div class="field">
-          <label for="fName">Nama</label>
-          <input id="fName" name="name" maxlength="50" autocomplete="name" required>
+        <label class="sr" for="fName">Nama</label>
+        <input id="fName" name="name" maxlength="50" autocomplete="name" placeholder="Nama Anda" required>
+        <div class="choice" role="radiogroup" aria-label="Kehadiran">
+          <label><input type="radio" name="status" value="Hadir" checked><span class="dot" aria-hidden="true"></span><span>Hadir</span></label>
+          <label><input type="radio" name="status" value="Tidak Hadir"><span class="dot" aria-hidden="true"></span><span>Tidak Hadir</span></label>
         </div>
-        <div class="field">
-          <span class="lbl" id="lblHadir">Kehadiran</span>
-          <div class="choice" role="radiogroup" aria-labelledby="lblHadir">
-            <label><input type="radio" name="status" value="Hadir" checked><span>Hadir</span></label>
-            <label><input type="radio" name="status" value="Tidak Hadir"><span>Tidak Hadir</span></label>
-          </div>
-        </div>
-        <div class="field">
-          <label for="fCount">Jumlah Tamu</label>
-          <select id="fCount" name="count">
-            <option value="1">1 Orang</option><option value="2">2 Orang</option>
-            <option value="3">3 Orang</option><option value="4">4 Orang</option>
+        <div class="count-row" id="countRow">
+          <span>Jumlah tamu</span>
+          <select id="fCount" name="count" aria-label="Jumlah tamu">
+            <option value="1">1 orang</option><option value="2">2 orang</option>
+            <option value="3">3 orang</option><option value="4">4 orang</option>
           </select>
         </div>
-        <div class="field">
-          <label for="fMsg">Ucapan &amp; Doa</label>
-          <textarea id="fMsg" name="msg" maxlength="400" required></textarea>
-        </div>
+        <label class="sr" for="fMsg">Ucapan &amp; doa</label>
+        <textarea id="fMsg" name="msg" maxlength="400" rows="2" placeholder="Tulis ucapan &amp; doa…" required></textarea>
+        <button class="submit" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4L9.5 14.5"/><path d="M20 4l-6.5 16-4-5.5L4 10.5z"/></svg>
+          <span class="submit-txt">Kirim Ucapan</span>
+        </button>
         <p class="form-err" id="formErr" role="alert"></p>
-        <button class="submit" type="submit">Kirim Ucapan</button>
       </form>
     </div>
   </section>
@@ -842,7 +865,7 @@ html{scroll-snap-type:y mandatory}
     <div class="sec-inner">
       <img class="tray rv float" src="public/assets/transparan/props_02_nampan_perak_amplop_gift.png" alt="">
       <p class="script rv">Tanda Kasih</p>
-      <p class="lead rv" style="--i:1;max-width:32ch;margin:6px auto 4px">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui:</p>
+      <p class="lead gift-lead rv" style="--i:1;max-width:32ch">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui:</p>
       <div id="banks"></div>
       <div id="addrWrap"></div>
       <img class="qris" id="qris" alt="QRIS" hidden>
@@ -854,7 +877,7 @@ html{scroll-snap-type:y mandatory}
        =================================================================== -->
   <section class="sec page-closing" id="s-closing">
     <div class="sec-bg bg-damask"></div>
-    <img class="cl-hang sway" src="public/assets/transparan/botani_03_bunga_gantung_pojok_kiri.png" alt="">
+    <img class="cl-hang" src="public/assets/transparan/botani_03_bunga_gantung_pojok_kiri.png" alt="">
     <img class="cl-moss" src="public/assets/transparan/botani_04_lumut_bunga_pojok_kanan.png" alt="">
     <div class="sec-inner">
       <div class="closing">
@@ -872,12 +895,11 @@ html{scroll-snap-type:y mandatory}
           <small>Memuliakan tamu adalah adat kita</small>
         </div>
       </div>
+      <footer class="site-foot">
+        <p>Made with <span class="heart" aria-label="cinta">&#9829;</span> by <a href="https://yumastudio.digital/" target="_blank" rel="noopener">Yuma Studio</a></p>
+      </footer>
     </div>
   </section>
-  <footer class="site-foot">
-    <span class="foot-rule" aria-hidden="true">&#10070;</span>
-    <p>Made with <span class="heart" aria-label="cinta">&#9829;</span> by <a href="https://yumastudio.digital/" target="_blank" rel="noopener">Yuma Studio</a></p>
-  </footer>
 </main>
 
 <!-- Tombol musik (vinyl) -->
@@ -969,9 +991,6 @@ const DATA = {
   // Countdown menuju acara pertama (akad)
   countdownTo: "2026-12-10T09:00:00+07:00",
 
-  // ---- Dresscode ----
-  dresscode: "Pakaian Adat Aceh / Formal bernuansa Royal Maroon, Emerald & Gold",
-  swatches: ["#4A0E17", "#132A1E", "#C8A45D", "#F4EDE0"],
 
   // ---- Love story ---- (★ ganti dengan cerita asli dari klien)
   story: [
@@ -1049,14 +1068,14 @@ const AKAD = (() => {
     day: d.toLocaleDateString('id-ID', { weekday: 'long', ...tz }).toUpperCase() + ',',
     dayMonth: d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', ...tz }),
     year: d.toLocaleDateString('id-ID', { year: 'numeric', ...tz }),
+    dots: d.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric', ...tz }).split(/\D+/).join(' . '),
   };
 })();
 function bindText(){
   const map = {
     nickFirst: P.nick, nickSecond: Q.nick,
     coverDate: DATA.coverDate,
-    akadDay: AKAD.day, akadDayMonth: AKAD.dayMonth, akadYear: AKAD.year,
-    dresscode: DATA.dresscode,
+    akadDay: AKAD.day, akadDayMonth: AKAD.dayMonth, akadYear: AKAD.year, akadDots: AKAD.dots,
     families: `Keluarga ${DATA.bride.father} & ${DATA.bride.mother}<br>Keluarga ${DATA.groom.father} & ${DATA.groom.mother}`,
   };
   $$('[data-bind]').forEach(el => { const v = map[el.dataset.bind]; if (v != null) el.innerHTML = v.includes('<br>') ? v : esc(v); });
@@ -1079,7 +1098,12 @@ function personHTML(p, side){
         <img class="pp-moss" src="${MOSS}" alt="">
       </div>
       <h3 class="pp-name rv" style="--i:2">${esc(p.name)}</h3>
-      <p class="pp-parent rv" style="--i:3">${esc(p.childOf)} <b>${esc(p.father)}</b> dan <b>${esc(p.mother)}</b></p>
+      <div class="pp-parent rv" style="--i:3">
+        <p class="pp-of">${esc(p.childOf)}</p>
+        <p class="pp-ortu">${esc(p.father)}</p>
+        <span class="pp-amp" aria-label="dan">&amp;</span>
+        <p class="pp-ortu">${esc(p.mother)}</p>
+      </div>
       ${p.instagram ? `<a class="pill rv" style="--i:4" href="https://instagram.com/${esc(p.instagram)}" target="_blank" rel="noopener">${IG}@${esc(p.instagram)}</a>` : ''}
     </div>
   </section>`;
@@ -1095,6 +1119,7 @@ function renderEvents(){
     <div class="sec-bg bg-tirai"></div>
     <div class="sec-inner">
     <p class="script ev-head rv">Rangkaian Acara</p>
+    <div class="ev-div rv" aria-hidden="true">&#10070;</div>
     <article class="event rv" style="--i:1">
       <div class="scallop" style="background-image:url('${SCALLOP}')">
         <img class="icon" src="${esc(ev.icon)}" alt="">
@@ -1112,7 +1137,6 @@ function renderEvents(){
     </div>
   </section>`;
   }).join('');
-  $('#swatches').innerHTML = DATA.swatches.map(c => `<span style="background:${esc(c)}" title="${esc(c)}"></span>`).join('');
   $('#calAkad').href = gcalLink(DATA.events[0]);
 }
 function renderStory(){
@@ -1134,11 +1158,10 @@ function renderGallery(){
 function renderGift(){
   $('#banks').innerHTML = DATA.banks.map((b, i) => `
     <div class="bank rv" style="--i:${i}">
-      <span class="chip" aria-hidden="true"></span>
       <p class="bn">${esc(b.bank)}</p>
       <p class="no">${esc(b.number)}</p>
       <p class="an">a.n. ${esc(b.holder)}</p>
-      <button class="btn-ghost" data-copy="${esc(b.number)}" data-msg="Nomor rekening berhasil disalin!">${COPY}Salin Rekening</button>
+      <button class="copy-btn" data-copy="${esc(b.number)}" data-msg="Nomor rekening berhasil disalin!">${COPY}Salin Rekening</button>
     </div>`).join('');
   const a = DATA.giftAddress;
   if (a && a.address){
@@ -1203,7 +1226,9 @@ function addWish(w, highlight){
 }
 
 async function setupRSVP(){
-  const f = $('#rsvpForm'), err = $('#formErr'), btnSend = $('button[type=submit]', f);
+  const f = $('#rsvpForm'), err = $('#formErr'), btnSend = $('button[type=submit]', f), btnTxt = $('.submit-txt', f);
+  const syncCount = () => { const off = f.status.value === 'Tidak Hadir'; f.count.disabled = off; $('#countRow').classList.toggle('off', off); };
+  f.addEventListener('change', e => { if (e.target.name === 'status') syncCount(); });
   const to = new URLSearchParams(location.search).get('to');
   if (to) f.name.value = to.trim();
 
@@ -1233,12 +1258,12 @@ async function setupRSVP(){
     if (!name){ err.textContent = 'Isi nama Anda terlebih dahulu.'; f.name.focus(); return; }
     if (!msg){ err.textContent = 'Tulis ucapan atau doa untuk mempelai.'; f.msg.focus(); return; }
     err.textContent = '';
-    const row = { name, status: f.status.value, guest_count: Number(f.count.value), message: msg };
+    const row = { name, status: f.status.value, guest_count: f.status.value === 'Hadir' ? Number(f.count.value) : 1, message: msg };
 
     if (sb){
-      btnSend.disabled = true; btnSend.textContent = 'Mengirim…';
+      btnSend.disabled = true; btnTxt.textContent = 'Mengirim…';
       const { data, error } = await sb.from('wishes').insert(row).select('id,name,status,guest_count,message,created_at').single();
-      btnSend.disabled = false; btnSend.textContent = 'Kirim Ucapan';
+      btnSend.disabled = false; btnTxt.textContent = 'Kirim Ucapan';
       if (error){ err.textContent = 'Ucapan belum terkirim. Periksa koneksi internet lalu coba lagi.'; return; }
       addWish(fromRow(data), true);
     } else {
@@ -1331,7 +1356,7 @@ function setupOpen(){
     cover.classList.add('opening');            // segel pecah -> amplop naik -> cover memudar
     const wait = ms => REDUCE ? 0 : ms;
     setTimeout(() => {                          // section 2 muncul saat cover mulai memudar
-      $$('#s-date .rv').forEach(e => e.classList.add('in'));
+      $$('#s-gate .rv').forEach(e => e.classList.add('in'));
     }, wait(750));
     setTimeout(() => {
       document.body.classList.remove('locked');
