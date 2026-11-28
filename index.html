@@ -71,7 +71,7 @@ body{
   font-size:16px; line-height:1.7;
   -webkit-font-smoothing:antialiased;
 }
-body.locked{overflow:hidden; height:100dvh}
+body.locked{overflow:hidden}
 img{display:block;max-width:100%;user-select:none;-webkit-user-drag:none}
 [hidden]{display:none !important}
 html{scrollbar-width:none}
@@ -159,10 +159,12 @@ a{color:inherit}
   position:fixed; inset:0; z-index:100;
   display:flex; justify-content:center;
   background:var(--ambient);
-  transition:opacity .9s cubic-bezier(.4,0,.2,1) .75s;
+  transition:opacity .85s cubic-bezier(.45,0,.25,1) .6s;
+  will-change:opacity;
 }
 .cover.opening{opacity:0; pointer-events:none}
 .cover.gone{display:none}
+.cover.opening .cover-bg{animation-play-state:paused}
 .cover-frame{position:relative; width:100%; max-width:430px; height:100%; overflow:hidden}
 .cover-bg{position:absolute; inset:0; background:center/cover no-repeat url("public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png"); animation:kenburns 18s ease-in-out infinite alternate; will-change:transform}
 .cover-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,9,11,.78) 0%, rgba(18,9,11,.15) 30%, rgba(18,9,11,.1) 55%, rgba(18,9,11,.88) 100%)}
@@ -177,10 +179,10 @@ a{color:inherit}
 .cover-names .amp{display:block; font-family:var(--f-script); font-size:2.2rem; color:var(--gold-2); margin:2px 0}
 .cover-date{font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ivory)}
 
-.cover-head, .cover-foot{transition:opacity .55s var(--ease), transform .7s var(--ease)}
+.cover-head, .cover-foot{transition:opacity .5s var(--ease), transform .6s var(--ease); will-change:opacity, transform}
 .cover.opening .cover-head{opacity:0; transform:translate3d(0,-16px,0)}
 .cover.opening .cover-foot{opacity:0; transform:translate3d(0,18px,0)}
-.cover-env{position:relative; width:min(84%, 52dvh); aspect-ratio:896/640; flex-shrink:1;
+.cover-env{position:relative; width:min(84%, 52dvh); aspect-ratio:896/640; flex-shrink:1; will-change:transform, opacity;
   transition:transform 1.25s cubic-bezier(.7,0,.25,1) .12s, opacity .6s ease .7s}
 .cover.opening .cover-env{transform:translate3d(0,-3%,0) scale(1.22); opacity:0}
 .env-inner{position:absolute; inset:0}
@@ -265,16 +267,18 @@ a{color:inherit}
 @keyframes kenburns2{from{transform:scale(1)}to{transform:scale(1.07)}}
 /* lengkung atas proporsional; tiang (45% ke bawah) disambung memanjang sampai dasar layar */
 .gate-frame{
-  position:absolute; inset:0; z-index:2; pointer-events:none;
+  /* diperbesar 8%: lengkung menyentuh tepi atas, ukiran tiang tetap terlihat */
+  position:absolute; top:calc(var(--W) * -.072); left:calc(var(--W) * -.04); right:calc(var(--W) * -.04); bottom:0;
+  z-index:2; pointer-events:none;
   border-style:solid; border-width:0;
   border-image-source:url("public/assets/transparan/bingkai_01_ukiran_rumoh_aceh.png");
   border-image-slice:540 0 0 0 fill;
-  border-image-width:calc(var(--W) * .6027) 0 0 0;
+  border-image-width:calc(var(--W) * 1.08 * .6027) 0 0 0;
   border-image-repeat:stretch round;
-  filter:drop-shadow(0 0 18px rgba(0,0,0,.45));
 }
 .gate-bloom{position:absolute; bottom:-10px; right:-15px; width:190px; z-index:3; pointer-events:none; filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
-.gate-inner{position:relative; z-index:4; padding:calc(var(--W) * .42) 18% 60px}
+.gate-inner{position:relative; z-index:4; padding:calc(var(--W) * .44) 16% 70px}
+.gate-names span, .gate-sub, .gate-date{will-change:opacity, transform}
 .gate-text{
   position:relative; text-align:center; padding:28px 0;
 }
@@ -930,8 +934,8 @@ const DATA = {
   // Pakai HANYA publishable/anon key (aman di browser). JANGAN secret / service_role key.
   // Kosongkan keduanya = ucapan hanya tersimpan di HP tamu (mode lokal).
   supabase: {
-    url: "",
-    key: "",
+    url: "https://pthkotekjritmgxwkpck.supabase.co",
+    key: "sb_publishable_QUqryUPcw26Mt2o6dcWBOw_1nHC9AyX",
   },
 
   // Urutan tampil: mempelai pertama di cover & profil (adat: wanita lebih dulu)
@@ -1248,7 +1252,9 @@ async function setupRSVP(){
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'wishes' }, payload => addWish(fromRow(payload.new), true))
         .subscribe();
     } else {
-      console.warn('Gagal memuat ucapan dari Supabase:', error.message);
+      // tabel belum dibuat / tidak terjangkau: tetap jalan dengan mode lokal
+      console.warn('Supabase belum siap, pakai mode lokal:', error.message);
+      sb = null;
     }
   }
 
@@ -1352,20 +1358,25 @@ function setupOpen(){
   $('#openBtn').addEventListener('click', () => {
     if (opened) return; opened = true;
     audio.play().catch(() => setPlaying(false));
-    window.scrollTo(0, 0);
-    cover.classList.add('opening');            // segel pecah -> amplop naik -> cover memudar
+    if (scrollY) window.scrollTo(0, 0);
+    requestAnimationFrame(() => cover.classList.add('opening'));   // segel pecah -> amplop naik -> cover memudar
     const wait = ms => REDUCE ? 0 : ms;
-    setTimeout(() => {                          // section 2 muncul saat cover mulai memudar
+    setTimeout(() => {                          // isi gerbang muncul saat cover setengah memudar
       $$('#s-gate .rv').forEach(e => e.classList.add('in'));
-    }, wait(750));
+    }, wait(900));
     setTimeout(() => {
+      cover.classList.add('gone');
       document.body.classList.remove('locked');
       btn.classList.add('show');
-      cover.classList.add('gone');
-    }, wait(1700));
+    }, wait(1550));
   });
   // decode gambar section berikutnya sejak awal supaya transisi tidak tersendat
-  const warm = () => $$('#app img').forEach(im => im.decode && im.decode().catch(() => {}));
+  const warm = () => {
+    $$('#app img').forEach(im => im.decode && im.decode().catch(() => {}));
+    // gambar latar (CSS) gerbang juga di-decode lebih awal
+    ['public/assets/transparan/bingkai_01_ukiran_rumoh_aceh.png', 'public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png']
+      .forEach(src => { const im = new Image(); im.src = src; im.decode && im.decode().catch(() => {}); });
+  };
   ('requestIdleCallback' in window) ? requestIdleCallback(warm, { timeout: 1500 }) : setTimeout(warm, 600);
   btn.addEventListener('click', () => audio.paused ? audio.play() : audio.pause());
   document.addEventListener('visibilitychange', () => {
