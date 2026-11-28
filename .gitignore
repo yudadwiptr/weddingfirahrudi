@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# sumber lagu asli (12,9 MB); yang dipakai: public/raja-siuroe.mp3
+public/RAJA SIUROE - LIZA RAHMI.mp3
