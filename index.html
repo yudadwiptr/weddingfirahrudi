@@ -73,6 +73,9 @@ body{
 }
 body.locked{overflow:hidden; height:100dvh}
 img{display:block;max-width:100%;user-select:none;-webkit-user-drag:none}
+[hidden]{display:none !important}
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
@@ -81,7 +84,7 @@ a{color:inherit}
 /* Kontainer mobile */
 .app{
   max-width:430px; min-height:100dvh; margin:0 auto;
-  position:relative; overflow-x:hidden;
+  position:relative; overflow-x:hidden; overflow-x:clip;
   background:var(--maroon-2);
   box-shadow:0 0 120px rgba(0,0,0,.7);
 }
@@ -90,9 +93,9 @@ a{color:inherit}
    SECTION DASAR — background sticky 9:16 agar tidak pecah saat konten
    lebih tinggi dari layar
    ===================================================================== */
-.sec{position:relative; min-height:100dvh; overflow:hidden; isolation:isolate}
+.sec{position:relative; min-height:100vh; min-height:100svh; overflow:hidden; overflow:clip; isolation:isolate}
 .sec-bg{
-  position:sticky; top:0; height:100dvh; margin-bottom:-100dvh;
+  position:sticky; top:0; height:100vh; height:100lvh; margin-bottom:-100vh; margin-bottom:-100lvh;
   background:center/cover no-repeat; z-index:-2;
 }
 .sec-bg::after{content:"";position:absolute;inset:0}
@@ -156,9 +159,9 @@ a{color:inherit}
   position:fixed; inset:0; z-index:100;
   display:flex; justify-content:center;
   background:var(--ambient);
-  transition:opacity 1.2s var(--ease), transform 1.4s var(--ease);
+  transition:opacity .9s cubic-bezier(.4,0,.2,1) .75s;
 }
-.cover.leaving{opacity:0; transform:scale(1.08); pointer-events:none}
+.cover.opening{opacity:0; pointer-events:none}
 .cover.gone{display:none}
 .cover-frame{position:relative; width:100%; max-width:430px; height:100%; overflow:hidden}
 .cover-bg{position:absolute; inset:0; background:center/cover no-repeat url("public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png"); animation:kenburns 18s ease-in-out infinite alternate; will-change:transform}
@@ -167,14 +170,30 @@ a{color:inherit}
   position:relative; height:100%;
   display:flex; flex-direction:column; align-items:center; justify-content:space-between;
   padding:max(36px, env(safe-area-inset-top)) 24px max(26px, env(safe-area-inset-bottom));
-  text-align:center; overflow-y:auto; gap:14px;
+  text-align:center; overflow:hidden; gap:14px;
 }
 .eyebrow{font-family:var(--f-display); font-weight:600; font-size:.8rem; letter-spacing:.42em; color:var(--gold-2); padding-left:.42em}
 .cover-names{font-family:var(--f-deco); font-weight:400; font-size:2.35rem; line-height:1.1; margin:10px 0 6px; color:var(--ivory-2); text-shadow:0 2px 18px rgba(0,0,0,.55)}
 .cover-names .amp{display:block; font-family:var(--f-script); font-size:2.2rem; color:var(--gold-2); margin:2px 0}
 .cover-date{font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ivory)}
 
-.cover-env{position:relative; width:min(84%, 52dvh); aspect-ratio:896/640; flex-shrink:1}
+.cover-head, .cover-foot{transition:opacity .55s var(--ease), transform .7s var(--ease)}
+.cover.opening .cover-head{opacity:0; transform:translate3d(0,-16px,0)}
+.cover.opening .cover-foot{opacity:0; transform:translate3d(0,18px,0)}
+.cover-env{position:relative; width:min(84%, 52dvh); aspect-ratio:896/640; flex-shrink:1;
+  transition:transform 1.25s cubic-bezier(.7,0,.25,1) .12s, opacity .6s ease .7s}
+.cover.opening .cover-env{transform:translate3d(0,-3%,0) scale(1.22); opacity:0}
+.env-inner{position:absolute; inset:0}
+.cover.opening .env-inner{animation-play-state:paused}
+.seal-burst{
+  position:absolute; left:50%; top:50%; width:22%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,244,212,.95) 0%, rgba(226,194,117,.55) 38%, rgba(226,194,117,0) 70%);
+  transform:translate(-50%,-50%) scale(.3); opacity:0; pointer-events:none;
+}
+.cover.opening .seal-burst{animation:burst 1s cubic-bezier(.2,.7,.3,1) .05s forwards}
+@keyframes burst{0%{opacity:0; transform:translate(-50%,-50%) scale(.3)}22%{opacity:1}100%{opacity:0; transform:translate(-50%,-50%) scale(5.5)}}
+.cover.opening .seal-btn::before, .cover.opening .seal-btn::after{animation:none; opacity:0}
+.cover.opening .seal-btn{transform:translate(-50%,-50%) scale(.9); transition:transform .25s ease}
 .cover-env img{width:100%; height:100%; object-fit:cover; filter:drop-shadow(0 18px 26px rgba(0,0,0,.55))}
 .seal-btn{
   position:absolute; left:50%; top:50%; width:22%; aspect-ratio:1; transform:translate(-50%,-50%);
@@ -202,7 +221,6 @@ a{color:inherit}
   background:linear-gradient(160deg, rgba(64,12,20,.92) 0%, rgba(28,12,10,.95) 100%);
   border:1px solid rgba(200,164,93,.7);
   outline:1px solid rgba(200,164,93,.35); outline-offset:-6px;
-  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   box-shadow:0 12px 30px rgba(0,0,0,.65), inset 0 0 20px rgba(200,164,93,.12);
 }
 .plaque .fil{position:absolute; width:20px; height:20px; color:var(--gold); pointer-events:none}
@@ -250,25 +268,31 @@ a{color:inherit}
    S2 · SAVE THE DATE
    ===================================================================== */
 .s-date .sec-inner{padding-bottom:0; display:flex; flex-direction:column; align-items:center; min-height:100dvh}
-.env-open{position:relative; width:100%; max-width:380px; aspect-ratio:896/1200; margin-top:4px}
+.env-stage{position:relative; width:100%; max-width:360px; margin:6px auto 0}
+.env-open{position:relative; width:100%; aspect-ratio:896/1200; margin:-10% 0 -14%}
 .env-open img{width:100%; height:100%; filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
 .env-card{
-  position:absolute; left:16%; right:16%; top:40%; height:22%;
+  position:absolute; left:18%; right:18%; top:40.5%; height:22%;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   color:var(--ink); text-align:center;
 }
-.env-card .script{color:#7A2A20; font-size:clamp(1.55rem, 7.6vw, 2.1rem)}
-.env-card .d{font-family:var(--f-display); font-weight:600; font-size:clamp(1rem, 4.6vw, 1.2rem); letter-spacing:.12em; margin:0 0 8px; color:var(--maroon)}
-.count{display:flex; gap:6px; justify-content:center}
-.count div{
-  width:clamp(44px, 12.5vw, 54px); padding:5px 0 3px;
-  background:var(--maroon); color:var(--ivory-2); border-radius:6px;
-  border:1px solid var(--gold);
-}
-.count b{display:block; font-family:var(--f-display); font-weight:600; font-size:clamp(1.15rem,5.4vw,1.45rem); line-height:1}
-.count span{font-size:.62rem; letter-spacing:.04em; opacity:.85}
-.count-done{font-family:var(--f-display); font-style:italic; font-size:1.05rem; color:var(--maroon)}
-.s-date .after{margin-top:-6%; position:relative; z-index:2}
+.ec-day{font-family:var(--f-display); font-weight:600; font-size:clamp(.72rem, 3.3vw, .85rem); letter-spacing:.32em; padding-left:.32em; color:#5B3A22}
+.ec-date{font-family:var(--f-script); color:#7A2A20; font-size:clamp(1.9rem, 9.4vw, 2.5rem); line-height:1.05; margin:1px 0}
+.ec-year{font-family:var(--f-display); font-weight:600; font-size:clamp(.95rem, 4.4vw, 1.12rem); letter-spacing:.24em; padding-left:.24em; color:#5B3A22}
+.env-bloom{position:absolute; width:44%; pointer-events:none; z-index:2; filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.env-bloom.l{left:-12%; top:12%; transform:rotate(-16deg)}
+.env-bloom.r{right:-12%; bottom:12%; transform:scaleX(-1) rotate(-12deg)}
+.count-title{font-size:2.4rem; margin-top:4px; text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.count{display:flex; align-items:flex-start; justify-content:center; gap:4px; margin-top:8px}
+.count div{min-width:62px; text-align:center}
+.count b{display:block; font-family:var(--f-display); font-weight:600; font-size:clamp(2.3rem, 11vw, 2.9rem); line-height:1; color:var(--ivory-2); font-variant-numeric:tabular-nums; text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.count span{display:block; margin-top:6px; font-size:.62rem; letter-spacing:.22em; padding-left:.22em; color:var(--gold-2)}
+.count i{font-style:normal; font-family:var(--f-display); font-size:clamp(1.8rem, 8vw, 2.2rem); line-height:1.1; color:var(--gold)}
+.count-done{font-family:var(--f-display); font-style:italic; font-size:1.15rem; color:var(--ivory)}
+.s-date .after{margin-top:16px; position:relative; z-index:2}
+.s-date .sec-inner{padding-top:40px}
+.s-date .env-stage{max-width:320px}
+.s-date .moss{width:100%; margin:10px 0 0; margin-top:auto}
 .moss{position:relative; width:118%; margin:18px -9% 0; margin-top:auto; z-index:1}
 .moss img{width:100%}
 .motes{position:absolute; inset:0; pointer-events:none}
@@ -298,13 +322,26 @@ a{color:inherit}
 /* =====================================================================
    S4 · MEMPELAI
    ===================================================================== */
-.corner{position:absolute; width:46%; pointer-events:none; z-index:0}
-.corner.tr{top:calc(var(--W) * .12); right:-12%; transform:rotate(-12deg)}
-.corner.bl{bottom:calc(var(--W) * .16); left:-14%; transform:scaleX(-1) rotate(-14deg)}
-.corner img{width:100%}
 .paper .sec-inner{z-index:1}
-.salam{font-family:var(--f-display); font-size:1.08rem; line-height:1.6; max-width:32ch; margin:10px auto 34px}
-.person{position:relative}
+.salam-q{font-family:var(--f-display); font-size:1rem; line-height:1.6; max-width:32ch; margin:18px auto 0; color:var(--ivory)}
+#s-quote .emblem{width:104px}
+#s-quote .scallop{max-width:316px}
+#s-quote .sec-inner{padding-top:40px; padding-bottom:48px}
+.person-page .sec-inner{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:100vh; min-height:100svh;
+  padding-top:calc(var(--W) * .255 + 12px); padding-bottom:calc(var(--W) * .297 + 12px);
+}
+.pp-title{font-size:2.5rem; margin-bottom:2px}
+.pp-stage{position:relative; width:min(78%, 290px); margin:0 auto}
+.pp-stage .oval{width:78%}
+.pp-bloom{position:absolute; width:58%; top:-2%; z-index:2; pointer-events:none; filter:drop-shadow(0 8px 12px rgba(44,26,18,.3))}
+.side-l .pp-bloom{left:-20%; transform:rotate(-14deg)}
+.side-r .pp-bloom{right:-20%; transform:scaleX(-1) rotate(-14deg)}
+.pp-moss{position:absolute; left:50%; bottom:-9%; width:84%; transform:translateX(-50%); z-index:2; pointer-events:none}
+.pp-name{font-family:var(--f-script); font-weight:400; font-size:clamp(2.3rem, 11vw, 2.9rem); line-height:1.15; color:var(--maroon); margin-top:18px}
+.pp-parent{font-size:.92rem; line-height:1.65; max-width:30ch; margin:8px auto 0}
+.pp-parent b{font-weight:600}
 .oval{position:relative; width:250px; margin:0 auto; aspect-ratio:896/1200}
 .oval .photo{
   position:absolute; inset:0;
@@ -315,10 +352,6 @@ a{color:inherit}
 .oval .photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
 .oval .photo .ini{font-family:var(--f-deco); font-size:3.4rem; color:var(--gold-2)}
 .oval > img.frame{position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 10px 16px rgba(44,26,18,.35))}
-.p-name{font-family:var(--f-display); font-weight:600; font-size:1.9rem; line-height:1.15; color:var(--maroon); margin-top:6px}
-.p-nick{font-family:var(--f-script); font-size:1.7rem; color:#8A5A1E; line-height:1}
-.p-parent{font-size:.92rem; margin-top:10px; line-height:1.65}
-.p-parent b{font-weight:600}
 .pill{
   display:inline-flex; align-items:center; gap:7px; margin-top:14px;
   padding:7px 16px; border-radius:999px; text-decoration:none;
@@ -326,13 +359,12 @@ a{color:inherit}
   border:1px solid var(--gold);
 }
 .pill svg{width:15px;height:15px}
-.divider-emblem{width:110px; margin:34px auto}
 
 /* =====================================================================
    S5 · ACARA
    ===================================================================== */
 .arch{position:relative; width:290px; margin:0 auto; aspect-ratio:896/1200}
-.arch img{width:100%;height:100%}
+.arch img{width:100%;height:100%; -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 98%); mask-image:linear-gradient(180deg,#000 72%,transparent 98%)}
 .arch-text{position:absolute; left:22%; right:22%; top:40%; bottom:8%; display:flex; flex-direction:column; align-items:center; justify-content:center}
 .arch-text .script{font-size:2.1rem}
 .arch-text .title{font-size:1.75rem; color:var(--ivory-2)}
@@ -456,9 +488,81 @@ a{color:inherit}
 .closing .names{font-family:var(--f-deco); font-size:2.1rem; line-height:1.15; color:var(--ivory-2); margin-top:10px}
 .closing .names .amp{display:block; font-family:var(--f-script); font-size:2rem; color:var(--gold-2)}
 .closing .fam{font-size:.85rem; opacity:.8; margin-top:12px}
-.s-gift .sec-inner{padding-bottom:0}
+.s-gift .sec-inner{padding-bottom:60px}
 .footer-moss{position:relative; width:120%; margin:28px -10% 0}
-.credit{font-size:.72rem; opacity:.45; padding:6px 0 18px; text-align:center; background:var(--ambient)}
+.site-foot{position:relative; text-align:center; padding:18px 20px calc(30px + env(safe-area-inset-bottom)); background:#140A09; border-top:1px solid rgba(200,164,93,.22)}
+.site-foot .foot-rule{display:block; color:var(--gold); font-size:10px; margin-bottom:8px; opacity:.8}
+.site-foot p{font-family:var(--f-display); font-size:.95rem; letter-spacing:.03em; color:rgba(247,241,229,.7)}
+.site-foot .heart{color:#B5404F}
+.site-foot a{color:var(--gold-2); text-decoration:none; font-weight:600; border-bottom:1px solid rgba(226,194,117,.4); padding-bottom:1px; transition:border-color .2s}
+.site-foot a:hover{border-color:var(--gold-2)}
+
+/* =====================================================================
+   HALAMAN PER SECTION — scroll berhenti per halaman
+   ===================================================================== */
+html{scroll-snap-type:y mandatory}
+.sec{scroll-snap-align:start}
+.sec-inner{
+  min-height:100vh; min-height:100svh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:56px 22px 64px;
+}
+.pill{align-self:center}
+.ev-head{font-size:2.3rem; margin-bottom:8px}
+.page-event .event{margin-top:0}
+.page-dress .arch{width:min(92%, 350px)}
+.page-dress .arch img{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%); mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
+.page-dress .arch-text{left:23%; right:23%; top:29%; bottom:12%; gap:2px}
+.page-dress .arch-text .icon{width:68px}
+.page-dress .arch-text .script{font-size:2.3rem}
+.dress-txt{font-size:.84rem; line-height:1.55; color:var(--ivory); margin-top:2px}
+.page-dress .swatches{gap:8px; margin-top:12px}
+.page-dress .swatches span{width:26px; height:26px}
+.timeline{margin-top:16px}
+#s-story .sec-inner{padding-top:calc(var(--W) * .255 + 6px); padding-bottom:calc(var(--W) * .297 + 6px)}
+.story{margin-bottom:16px; padding:14px 16px 13px}
+.story p{font-size:.86rem; margin-top:3px; line-height:1.6}
+.story h3{font-size:1.3rem}
+.gallery{
+  display:flex; gap:14px; margin:22px -22px 0; padding:8px calc((var(--W) - min(72vw, 300px)) / 2) 14px;
+  overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+  scrollbar-width:none;
+}
+.gallery::-webkit-scrollbar{display:none}
+.g-item{flex:0 0 min(72vw, 300px); scroll-snap-align:center}
+.g-sq{aspect-ratio:3/4}
+.g-hint{font-family:var(--f-display); font-style:italic; font-size:.95rem; opacity:.75; margin-top:6px}
+.page-wishes .wishes{margin-top:16px; width:100%}
+#s-rsvp .sec-inner{padding-top:34px; padding-bottom:36px}
+#s-rsvp .scroll{padding-top:31%; padding-bottom:27%}
+#s-rsvp .scroll .hint{margin-bottom:8px}
+#s-rsvp .field{margin-bottom:9px}
+#s-rsvp .field textarea{min-height:62px}
+.s-gift .tray{width:50%}
+.s-gift .bank{padding:15px 20px 14px; margin-top:10px}
+.s-gift .bank .no{font-size:1.5rem}
+.page-wishes .wish-list{max-height:calc(100svh - 250px)}
+.page-closing .sec-bg{background-position:center bottom}
+.page-closing .sec-bg::after{background:radial-gradient(90% 70% at 50% 45%, rgba(18,9,11,.35), rgba(18,9,11,.72) 100%)}
+.page-closing .sec-inner{padding:76px 24px 170px; z-index:3}
+.page-closing .closing{margin:0}
+.cl-hang{position:absolute; top:0; left:0; width:150px; pointer-events:none; z-index:2; transform-origin:top left; animation:hang 9s ease-in-out infinite}
+@keyframes hang{0%,100%{transform:rotate(0)}50%{transform:rotate(2.2deg)}}
+.cl-moss{position:absolute; bottom:0; right:0; width:190px; pointer-events:none; z-index:2}
+.page-closing .emblem{width:84px}
+.cl-aceh{font-family:var(--f-script); font-size:2.5rem; line-height:1.1; color:var(--gold-2); margin-top:2px; text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.cl-aceh-id{font-family:var(--f-display); font-style:italic; font-size:.9rem; color:rgba(247,241,229,.7); margin-top:-2px}
+.cl-text{font-family:var(--f-display); font-style:italic; font-size:1.05rem; line-height:1.6; max-width:30ch; margin:14px auto 0; color:var(--ivory)}
+.cl-salam{font-family:var(--f-display); font-size:1.02rem; margin-top:10px}
+.cl-kami{font-family:var(--f-display); font-style:italic; font-size:.98rem; opacity:.8; margin-top:18px}
+.page-closing .names{font-size:1.85rem; margin-top:4px; text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.page-closing .names .amp{display:inline; font-size:1.8rem}
+.page-closing .fam{font-size:.82rem; line-height:1.6; margin-top:8px}
+.cl-pepatah{margin-top:16px}
+.cl-div{display:block; color:var(--gold); font-size:10px; margin-bottom:6px}
+.cl-pepatah p{font-family:var(--f-display); font-style:italic; font-weight:600; font-size:1.05rem; color:var(--gold-2)}
+.cl-pepatah small{display:block; font-family:var(--f-display); font-style:italic; font-size:.82rem; opacity:.7}
+.site-foot{scroll-snap-align:end}
 
 /* =====================================================================
    MUSIK & TOAST
@@ -524,17 +628,20 @@ a{color:inherit}
     <div class="cover-bg"></div>
     <div class="cover-shade"></div>
     <div class="cover-inner">
-      <div>
+      <div class="cover-head">
         <p class="eyebrow">THE WEDDING OF</p>
         <h1 class="cover-names" id="coverNames"><span data-bind="nickFirst"></span><span class="amp">&amp;</span><span data-bind="nickSecond"></span></h1>
         <p class="cover-date" data-bind="coverDate"></p>
       </div>
 
-      <div class="cover-env float">
-        <img  src="public/assets/transparan/amplop_01_tertutup_segel_pinto_aceh.png" alt="Amplop undangan bersegel Pinto Aceh">
-        <button class="seal-btn" id="openBtn" aria-label="Buka undangan">
-          <span class="seal-glint" aria-hidden="true"></span>
-        </button>
+      <div class="cover-env">
+        <div class="env-inner float">
+          <img src="public/assets/transparan/amplop_01_tertutup_segel_pinto_aceh.png" alt="Amplop undangan bersegel Pinto Aceh">
+          <span class="seal-burst" aria-hidden="true"></span>
+          <button class="seal-btn" id="openBtn" aria-label="Buka undangan">
+            <span class="seal-glint" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
 
       <div class="cover-foot">
@@ -572,20 +679,27 @@ a{color:inherit}
   <section class="sec s-date" id="s-date">
     <div class="sec-bg bg-taman"></div>
     <div class="sec-inner">
-      <p class="script rv" style="font-size:2.8rem">Save The Date</p>
-      <div class="env-open rv rv-scale" style="--i:1">
-        <img  src="public/assets/transparan/amplop_02_terbuka_kartu_gading.png" alt="">
-        <div class="env-card">
-          <p class="d" data-bind="akadDateShort"></p>
-          <div class="count" id="count" aria-live="off">
-            <div><b data-c="d">0</b><span>Hari</span></div>
-            <div><b data-c="h">0</b><span>Jam</span></div>
-            <div><b data-c="m">0</b><span>Menit</span></div>
-            <div><b data-c="s">0</b><span>Detik</span></div>
+      <p class="eyebrow rv">SAVE THE DATE</p>
+      <div class="env-stage rv rv-scale" style="--i:1">
+        <div class="env-open">
+          <img src="public/assets/transparan/amplop_02_terbuka_kartu_gading.png" alt="">
+          <div class="env-card">
+            <p class="ec-day" data-bind="akadDay"></p>
+            <p class="ec-date" data-bind="akadDayMonth"></p>
+            <p class="ec-year" data-bind="akadYear"></p>
           </div>
         </div>
+        <img class="env-bloom l" src="public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png" alt="">
+        <img class="env-bloom r" src="public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png" alt="">
       </div>
-      <div class="after rv" style="--i:2">
+      <p class="script count-title rv" style="--i:2">Menuju Hari Bahagia</p>
+      <div class="count rv" style="--i:3" id="count" aria-live="off">
+        <div><b data-c="d">0</b><span>HARI</span></div><i aria-hidden="true">:</i>
+        <div><b data-c="h">00</b><span>JAM</span></div><i aria-hidden="true">:</i>
+        <div><b data-c="m">00</b><span>MENIT</span></div><i aria-hidden="true">:</i>
+        <div><b data-c="s">00</b><span>DETIK</span></div>
+      </div>
+      <div class="after rv" style="--i:4">
         <a class="btn-ghost" id="calAkad" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
           Simpan ke Kalender
@@ -603,55 +717,47 @@ a{color:inherit}
        =================================================================== -->
   <section class="sec" id="s-quote">
     <div class="sec-bg bg-tirai"></div>
-    <div class="sec-inner" style="display:flex;flex-direction:column;justify-content:center;min-height:100dvh">
+    <div class="sec-inner">
       <img class="emblem rv float" src="public/assets/transparan/ornamen_01_emblem_pinto_aceh_rencong.png" alt="">
       <div class="scallop rv" style="--i:1;background-image:url('public/assets/transparan/bingkai_02_kartu_scalloped_marun_kasab.png')">
         <p class="ayat-id">"Di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir."</p>
         <div class="rule"></div>
         <span class="ayat-src">QS. AR-RUM : 21</span>
       </div>
+      <p class="salam-q rv" style="--i:2">Assalamu'alaikum Warahmatullahi Wabarakatuh.<br>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
     </div>
   </section>
 
   <!-- ===================================================================
        S4 · PROFIL MEMPELAI
        =================================================================== -->
-  <section class="sec paper" id="s-couple">
-    <div class="corner tr"><img class="sway" src="public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png" alt=""></div>
-    <div class="corner bl"><img class="sway" style="animation-delay:-3s" src="public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png" alt=""></div>
-    <div class="sec-inner">
-      <p class="script rv">Bismillahirrahmanirrahim</p>
-      <p class="salam rv" style="--i:1">Assalamu'alaikum Warahmatullahi Wabarakatuh.<br>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
-      <div id="couple"></div>
-    </div>
-  </section>
+  <div id="couple"></div>
 
   <!-- ===================================================================
-       S5 · RANGKAIAN ACARA
+       ACARA — satu halaman per acara (dirender dari DATA.events)
        =================================================================== -->
-  <section class="sec" id="s-event">
+  <div id="events"></div>
+
+  <!-- ===================================================================
+       DRESSCODE — di dalam gapura Rumoh Aceh
+       =================================================================== -->
+  <section class="sec page-dress" id="s-dress">
     <div class="sec-bg bg-tirai"></div>
     <div class="sec-inner">
-      <div class="arch rv">
-        <img  src="public/assets/transparan/bingkai_01_ukiran_rumoh_aceh.png" alt="">
+      <div class="arch rv rv-scale">
+        <img src="public/assets/transparan/bingkai_01_ukiran_rumoh_aceh.png" alt="">
         <div class="arch-text">
-          <p class="script">Rangkaian</p>
-          <h2 class="title">Acara</h2>
+          <img class="icon" src="public/assets/transparan/ikon_03_dresscode_jas_gaun.png" alt="">
+          <p class="script">Dresscode</p>
+          <p class="dress-txt" data-bind="dresscode"></p>
+          <div class="swatches" id="swatches"></div>
         </div>
-      </div>
-      <div id="events"></div>
-
-      <div class="dress rv">
-        <img class="icon" src="public/assets/transparan/ikon_03_dresscode_jas_gaun.png" alt="">
-        <h3>Dresscode</h3>
-        <p data-bind="dresscode"></p>
-        <div class="swatches" id="swatches"></div>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================
-       S6 · LOVE STORY
+       LOVE STORY
        =================================================================== -->
   <section class="sec paper" id="s-story">
     <div class="sec-inner">
@@ -662,7 +768,7 @@ a{color:inherit}
   </section>
 
   <!-- ===================================================================
-       S7 · GALERI
+       GALERI — geser ke samping
        =================================================================== -->
   <section class="sec" id="s-gallery">
     <div class="sec-bg bg-damask"></div>
@@ -670,20 +776,19 @@ a{color:inherit}
       <p class="script rv">Galeri Momen</p>
       <h2 class="title rv" style="--i:1">Potret Kebersamaan</h2>
       <div class="gallery" id="gallery"></div>
+      <p class="g-hint rv">Geser untuk melihat foto lainnya</p>
     </div>
   </section>
 
   <!-- ===================================================================
-       S8 · RSVP & UCAPAN
+       RSVP
        =================================================================== -->
   <section class="sec" id="s-rsvp">
     <div class="sec-bg bg-tirai"></div>
     <div class="sec-inner">
       <p class="script rv">Konfirmasi Kehadiran</p>
-      <h2 class="title rv" style="--i:1">RSVP &amp; Doa Restu</h2>
-
-      <form class="scroll rv" style="--i:2;background-image:url('public/assets/transparan/props_01_gulungan_perkamen_rsvp.png')" id="rsvpForm" novalidate>
-        <h3>Kirim Ucapan</h3>
+      <form class="scroll rv" style="--i:1;background-image:url('public/assets/transparan/props_01_gulungan_perkamen_rsvp.png')" id="rsvpForm" novalidate>
+        <h3>RSVP &amp; Ucapan</h3>
         <p class="hint">Mohon konfirmasi kehadiran Anda</p>
         <div class="field">
           <label for="fName">Nama</label>
@@ -710,16 +815,25 @@ a{color:inherit}
         <p class="form-err" id="formErr" role="alert"></p>
         <button class="submit" type="submit">Kirim Ucapan</button>
       </form>
+    </div>
+  </section>
 
-      <div class="wishes rv">
-        <h3><span id="wishCount">0</span> Ucapan &amp; Doa</h3>
+  <!-- ===================================================================
+       UCAPAN & DOA
+       =================================================================== -->
+  <section class="sec page-wishes" id="s-wishes">
+    <div class="sec-bg bg-tirai"></div>
+    <div class="sec-inner">
+      <p class="script rv">Doa Restu</p>
+      <h2 class="title rv" style="--i:1"><span id="wishCount">0</span> Ucapan &amp; Doa</h2>
+      <div class="wishes rv" style="--i:2">
         <div class="wish-list" id="wishList"></div>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================
-       S9 · TANDA KASIH & PENUTUP
+       TANDA KASIH
        =================================================================== -->
   <section class="sec s-gift" id="s-gift">
     <div class="sec-bg bg-damask"></div>
@@ -730,21 +844,38 @@ a{color:inherit}
       <div id="banks"></div>
       <div id="addrWrap"></div>
       <img class="qris" id="qris" alt="QRIS" hidden>
+    </div>
+  </section>
 
+  <!-- ===================================================================
+       PENUTUP + FOOTER
+       =================================================================== -->
+  <section class="sec page-closing" id="s-closing">
+    <div class="sec-bg bg-damask"></div>
+    <img class="cl-hang sway" src="public/assets/transparan/botani_03_bunga_gantung_pojok_kiri.png" alt="">
+    <img class="cl-moss" src="public/assets/transparan/botani_04_lumut_bunga_pojok_kanan.png" alt="">
+    <div class="sec-inner">
       <div class="closing">
         <img class="emblem rv" src="public/assets/transparan/ornamen_01_emblem_pinto_aceh_rencong.png" alt="">
-        <p class="lead rv" style="max-width:32ch;margin:10px auto 0">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
-        <p class="rv" style="margin-top:14px;font-family:var(--f-display);font-size:1.1rem">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
-        <p class="rv" style="margin-top:26px;font-family:var(--f-display);font-style:italic;opacity:.85">Kami yang berbahagia,</p>
-        <p class="names rv"><span data-bind="nickFirst"></span><span class="amp">&amp;</span><span data-bind="nickSecond"></span></p>
-        <p class="fam rv" data-bind="families"></p>
-      </div>
-      <div class="footer-moss">
-        <img  src="public/assets/transparan/botani_02_batu_lumut_kupu_emas.png" alt="">
+        <p class="cl-aceh rv">Teurimong Geunaseh</p>
+        <p class="cl-aceh-id rv">Terima kasih</p>
+        <p class="cl-text rv" style="--i:1">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+        <p class="cl-salam rv" style="--i:1">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+        <p class="cl-kami rv" style="--i:2">Kami yang berbahagia,</p>
+        <p class="names rv" style="--i:2"><span data-bind="nickFirst"></span> <span class="amp">&amp;</span> <span data-bind="nickSecond"></span></p>
+        <p class="fam rv" style="--i:3" data-bind="families"></p>
+        <div class="cl-pepatah rv" style="--i:4">
+          <span class="cl-div" aria-hidden="true">&#10070;</span>
+          <p lang="ace">&ldquo;Peumulia jamee adat geutanyoe&rdquo;</p>
+          <small>Memuliakan tamu adalah adat kita</small>
+        </div>
       </div>
     </div>
   </section>
-  <p class="credit">Dibuat dengan doa untuk <span data-bind="nickFirst"></span> &amp; <span data-bind="nickSecond"></span></p>
+  <footer class="site-foot">
+    <span class="foot-rule" aria-hidden="true">&#10070;</span>
+    <p>Made with <span class="heart" aria-label="cinta">&#9829;</span> by <a href="https://yumastudio.digital/" target="_blank" rel="noopener">Yuma Studio</a></p>
+  </footer>
 </main>
 
 <!-- Tombol musik (vinyl) -->
@@ -825,7 +956,6 @@ const DATA = {
 
   // Countdown menuju acara pertama (akad)
   countdownTo: "2026-12-10T09:00:00+07:00",
-  akadDateShort: "10 . 12 . 2026",
 
   // ---- Dresscode ----
   dresscode: "Pakaian Adat Aceh / Formal bernuansa Royal Maroon, Emerald & Gold",
@@ -895,15 +1025,25 @@ const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const OVAL_FRAME = 'public/assets/transparan/bingkai_03_foto_oval_emas_jeumpa.png';
 const SCALLOP = 'public/assets/transparan/bingkai_02_kartu_scalloped_marun_kasab.png';
 const BLOOM = 'public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png';
+const MOSS = 'public/assets/transparan/botani_02_batu_lumut_kupu_emas.png';
 const EMBLEM = 'public/assets/transparan/ornamen_01_emblem_pinto_aceh_rencong.png';
 
 /* =====================================================================
    RENDER DARI DATA
    ===================================================================== */
+const AKAD = (() => {
+  const d = new Date(DATA.countdownTo), tz = { timeZone: 'Asia/Jakarta' };
+  return {
+    day: d.toLocaleDateString('id-ID', { weekday: 'long', ...tz }).toUpperCase() + ',',
+    dayMonth: d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', ...tz }),
+    year: d.toLocaleDateString('id-ID', { year: 'numeric', ...tz }),
+  };
+})();
 function bindText(){
   const map = {
     nickFirst: P.nick, nickSecond: Q.nick,
-    coverDate: DATA.coverDate, akadDateShort: DATA.akadDateShort,
+    coverDate: DATA.coverDate,
+    akadDay: AKAD.day, akadDayMonth: AKAD.dayMonth, akadYear: AKAD.year,
     dresscode: DATA.dresscode,
     families: `Keluarga ${DATA.bride.father} & ${DATA.bride.mother}<br>Keluarga ${DATA.groom.father} & ${DATA.groom.mother}`,
   };
@@ -912,29 +1052,38 @@ function bindText(){
   $('#guest').textContent = (to && to.trim()) || 'Tamu Undangan';
 }
 
-function personHTML(p, role){
+function personHTML(p, side){
+  const title = p === DATA.bride ? 'Mempelai Wanita' : 'Mempelai Pria';
   return `
-  <div class="person">
-    <div class="oval rv rv-scale">
-      <div class="photo"><span class="ini">${esc(p.initial)}</span>${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.remove()">` : ''}</div>
-      <img class="frame" src="${OVAL_FRAME}" alt="">
+  <section class="sec paper person-page side-${side}">
+    <div class="sec-inner">
+      <p class="script pp-title rv">${title}</p>
+      <div class="pp-stage rv rv-scale" style="--i:1">
+        <div class="oval">
+          <div class="photo"><span class="ini">${esc(p.initial)}</span>${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.remove()">` : ''}</div>
+          <img class="frame" src="${OVAL_FRAME}" alt="">
+        </div>
+        <img class="pp-bloom" src="${BLOOM}" alt="">
+        <img class="pp-moss" src="${MOSS}" alt="">
+      </div>
+      <h3 class="pp-name rv" style="--i:2">${esc(p.name)}</h3>
+      <p class="pp-parent rv" style="--i:3">${esc(p.childOf)} <b>${esc(p.father)}</b> dan <b>${esc(p.mother)}</b></p>
+      ${p.instagram ? `<a class="pill rv" style="--i:4" href="https://instagram.com/${esc(p.instagram)}" target="_blank" rel="noopener">${IG}@${esc(p.instagram)}</a>` : ''}
     </div>
-    <p class="p-nick rv">${esc(p.nick)}</p>
-    <h3 class="p-name rv" style="--i:1">${esc(p.name)}</h3>
-    <p class="p-parent rv" style="--i:2">${esc(p.childOf)}<br><b>${esc(p.father)}</b> &amp; <b>${esc(p.mother)}</b></p>
-    ${p.instagram ? `<a class="pill rv" style="--i:3" href="https://instagram.com/${esc(p.instagram)}" target="_blank" rel="noopener">${IG}@${esc(p.instagram)}</a>` : ''}
-  </div>`;
+  </section>`;
 }
 function renderCouple(){
-  $('#couple').innerHTML = personHTML(P) +
-    `<img class="divider-emblem rv" src="${EMBLEM}" alt="">` +
-    personHTML(Q);
+  $('#couple').outerHTML = personHTML(P, 'l') + personHTML(Q, 'r');
 }
 function renderEvents(){
-  $('#events').innerHTML = DATA.events.map(ev => {
+  $('#events').outerHTML = DATA.events.map(ev => {
     const t = (iso) => new Date(iso).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit', timeZone:'Asia/Jakarta' });
     return `
-    <article class="event rv">
+  <section class="sec page-event">
+    <div class="sec-bg bg-tirai"></div>
+    <div class="sec-inner">
+    <p class="script ev-head rv">Rangkaian Acara</p>
+    <article class="event rv" style="--i:1">
       <div class="scallop" style="background-image:url('${SCALLOP}')">
         <img class="icon" src="${esc(ev.icon)}" alt="">
         <h3>${esc(ev.title)}</h3>
@@ -947,7 +1096,9 @@ function renderEvents(){
           <a class="btn-ghost" href="${gcalLink(ev)}" target="_blank" rel="noopener">${CAL}Kalender</a>
         </div>
       </div>
-    </article>`;
+    </article>
+    </div>
+  </section>`;
   }).join('');
   $('#swatches').innerHTML = DATA.swatches.map(c => `<span style="background:${esc(c)}" title="${esc(c)}"></span>`).join('');
   $('#calAkad').href = gcalLink(DATA.events[0]);
@@ -965,7 +1116,7 @@ function renderGallery(){
   $('#gallery').innerHTML = DATA.gallery.map((g, i) => {
     const ph = `<div class="ph"><span class="ph-mark">${esc(P.initial)}&amp;${esc(Q.initial)}</span><img src="${esc(g.src)}" alt="Foto ${i+1}" loading="lazy" onerror="this.remove()"></div>`;
     if (g.type === 'oval') return `<button class="g-item g-ov rv" style="--i:${i%2}" data-i="${i}" aria-label="Buka foto ${i+1}">${ph}<img class="frame" src="${OVAL_FRAME}" alt=""></button>`;
-    return `<button class="g-item g-sq ${g.type === 'wide' ? 'wide' : ''} rv" style="--i:${i%2}" data-i="${i}" aria-label="Buka foto ${i+1}">${ph}</button>`;
+    return `<button class="g-item g-sq rv" style="--i:${i%2}" data-i="${i}" aria-label="Buka foto ${i+1}">${ph}</button>`;
   }).join('');
 }
 function renderGift(){
@@ -1106,16 +1257,25 @@ function setupOpen(){
   audio.addEventListener('play',  () => setPlaying(true));
   audio.addEventListener('pause', () => setPlaying(false));
 
+  let opened = false;
   $('#openBtn').addEventListener('click', () => {
+    if (opened) return; opened = true;
     audio.play().catch(() => setPlaying(false));
     window.scrollTo(0, 0);
-    document.body.classList.remove('locked');
-    cover.classList.add('leaving');
-    btn.classList.add('show');
-    // picu reveal section 2 segera
-    $$('#s-date .rv').forEach(e => e.classList.add('in'));
-    setTimeout(() => cover.classList.add('gone'), REDUCE ? 0 : 1400);
+    cover.classList.add('opening');            // segel pecah -> amplop naik -> cover memudar
+    const wait = ms => REDUCE ? 0 : ms;
+    setTimeout(() => {                          // section 2 muncul saat cover mulai memudar
+      $$('#s-date .rv').forEach(e => e.classList.add('in'));
+    }, wait(750));
+    setTimeout(() => {
+      document.body.classList.remove('locked');
+      btn.classList.add('show');
+      cover.classList.add('gone');
+    }, wait(1700));
   });
+  // decode gambar section berikutnya sejak awal supaya transisi tidak tersendat
+  const warm = () => $$('#app img').forEach(im => im.decode && im.decode().catch(() => {}));
+  ('requestIdleCallback' in window) ? requestIdleCallback(warm, { timeout: 1500 }) : setTimeout(warm, 600);
   btn.addEventListener('click', () => audio.paused ? audio.play() : audio.pause());
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && !audio.paused){ audio.pause(); audio.dataset.resume = '1'; }
