@@ -167,18 +167,19 @@ a{color:inherit}
 .cover.gone{display:none}
 .cover.opening .cover-bg{animation-play-state:paused}
 .cover-frame{position:relative; width:100%; max-width:430px; height:100%; overflow:hidden}
-.cover-bg{position:absolute; inset:0; background:center/cover no-repeat url("public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png"); animation:kenburns 18s ease-in-out infinite alternate; will-change:transform}
-.cover-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,9,11,.78) 0%, rgba(18,9,11,.15) 30%, rgba(18,9,11,.1) 55%, rgba(18,9,11,.88) 100%)}
+.cover-bg{position:absolute; inset:0; background:center/cover no-repeat url("public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png"); animation:kenburns 18s ease-in-out infinite alternate; will-change:transform; filter:brightness(1.18) saturate(1.06)}
+/* lebih terang: gelap tipis hanya di belakang teks atas & bawah */
+.cover-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,9,11,.42) 0%, rgba(18,9,11,.08) 26%, rgba(18,9,11,0) 50%, rgba(18,9,11,.08) 68%, rgba(18,9,11,.55) 100%)}
 .cover-inner{
   position:relative; height:100%;
   display:flex; flex-direction:column; align-items:center; justify-content:space-between;
   padding:max(36px, env(safe-area-inset-top)) 24px max(26px, env(safe-area-inset-bottom));
   text-align:center; overflow:hidden; gap:14px;
 }
-.eyebrow{font-family:var(--f-display); font-weight:600; font-size:.8rem; letter-spacing:.42em; color:var(--gold-2); padding-left:.42em}
-.cover-names{font-family:var(--f-deco); font-weight:400; font-size:2.35rem; line-height:1.1; margin:10px 0 6px; color:var(--ivory-2); text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.eyebrow{font-family:var(--f-display); font-weight:600; font-size:.8rem; letter-spacing:.42em; color:var(--gold-2); padding-left:.42em; text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.cover-names{font-family:var(--f-deco); font-weight:400; font-size:2.35rem; line-height:1.1; margin:10px 0 6px; color:var(--ivory-2); text-shadow:0 2px 18px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.45)}
 .cover-names .amp{display:block; font-family:var(--f-script); font-size:2.2rem; color:var(--gold-2); margin:2px 0}
-.cover-date{font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ivory)}
+.cover-date{font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ivory); text-shadow:0 1px 10px rgba(0,0,0,.7)}
 
 .cover-head, .cover-foot{transition:opacity .5s var(--ease), transform .6s var(--ease); will-change:opacity, transform}
 .cover.opening .cover-head{opacity:0; transform:translate3d(0,-16px,0)}
