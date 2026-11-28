@@ -49,6 +49,28 @@ def main():
         before += b; after += a
         print(f"{name:48s} {b//1024:6d} KB -> {a//1024:5d} KB  {im.size}")
     print(f"TOTAL {before/1e6:.1f} MB -> {after/1e6:.1f} MB")
+    slices()
+
+
+def slices():
+    """Potongan untuk bingkai gerbang & renda kertas (pengganti border-image,
+    yang tidak tampil di Safari iPhone)."""
+    import numpy as np
+    g = Image.open(os.path.join(ROOT, "public/assets/transparan/bingkai_01_ukiran_rumoh_aceh.png")).convert("RGBA")
+    a = np.asarray(g).astype(float)
+    y0, y1, n = 794, 990, 28                    # rentang tiang paling mulus (bebas sulur bunga)
+    tile = a[y0:y1].copy()
+    for k in range(n):                           # pudarkan ujung bawah ke baris di atas y0 -> sambungan tak terlihat
+        al = (k + 1) / (n + 1)
+        tile[-n + k] = tile[-n + k] * (1 - al) + a[y0 - n + k] * al
+    g.crop((0, 0, g.width, y0)).save(os.path.join(OUT, "gate_top.webp"), "WEBP", quality=84, method=6)
+    Image.fromarray(tile.round().clip(0, 255).astype("uint8"), "RGBA").save(os.path.join(OUT, "gate_pillar.webp"), "WEBP", quality=86, method=6)
+
+    p = Image.open(os.path.join(ROOT, "public/assets/01_Backgrounds/bg_04_kertas_renda_kasab_aceh.png")).convert("RGB")
+    p.crop((0, 0, 768, 196)).save(os.path.join(OUT, "paper_top.webp"), "WEBP", quality=84, method=6)
+    p.crop((0, 1148, 768, 1376)).save(os.path.join(OUT, "paper_bottom.webp"), "WEBP", quality=84, method=6)
+    p.crop((0, 196, 768, 1148)).save(os.path.join(OUT, "paper_mid.webp"), "WEBP", quality=80, method=6)
+    print("slices: gate_top, gate_pillar, paper_top, paper_bottom, paper_mid")
 
 
 if __name__ == "__main__":

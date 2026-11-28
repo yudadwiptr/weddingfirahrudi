@@ -110,19 +110,15 @@ a{color:inherit}
 .bg-damask::after{background:linear-gradient(180deg, rgba(18,9,11,.45), rgba(38,23,16,.25) 50%, rgba(18,9,11,.7))}
 
 /* Kertas renda kasab — renda atas & bawah dijaga, bagian tengah memanjang */
-.paper{color:var(--ink); background:#EFE4CF}
-/* renda digambar di lapisan terpisah; Safari hanya menggambar border-image
-   bila border-width > 0, jadi lebar border diisi sama dengan lebar renda */
-.paper::before{
-  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-  border-style:solid; border-color:transparent;
-  border-width:min(calc(var(--W) * .255 * var(--lace, 1)), 11svh) 0 min(calc(var(--W) * .297 * var(--lace, 1)), 12.8svh) 0;
-  border-image-source:url("public/assets/web/bg_04_kertas_renda_kasab_aceh.webp");
-  border-image-slice:196 0 228 0 fill;
-  border-image-width:min(calc(var(--W) * .255 * var(--lace, 1)), 11svh) 0 min(calc(var(--W) * .297 * var(--lace, 1)), 12.8svh) 0;
-  border-image-repeat:stretch;
+.paper{
+  color:var(--ink);
+  background:
+    url("public/assets/web/paper_top.webp") center top / 100% auto no-repeat,
+    url("public/assets/web/paper_bottom.webp") center bottom / 100% auto no-repeat,
+    url("public/assets/web/paper_mid.webp") center / 100% 100% no-repeat,
+    #EFE4CF;
 }
-.paper .sec-inner{padding-top:calc(min(calc(var(--W) * .255 * var(--lace, 1)), 11svh) + 40px); padding-bottom:calc(min(calc(var(--W) * .297 * var(--lace, 1)), 12.8svh) + 40px)}
+.paper .sec-inner{padding-top:calc(calc(var(--W) * .2552) + 40px); padding-bottom:calc(calc(var(--W) * .2969) + 40px)}
 
 /* =====================================================================
    TIPOGRAFI
@@ -160,18 +156,45 @@ a{color:inherit}
    LOADING
    ===================================================================== */
 .loader{
-  position:fixed; inset:0; z-index:300;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
-  background:radial-gradient(120% 80% at 50% 40%, #3A0A12 0%, #1F0506 60%, #12090B 100%);
-  transition:opacity .7s cubic-bezier(.4,0,.2,1), visibility .7s;
+  position:fixed; inset:0; z-index:300; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:
+    radial-gradient(60% 40% at 50% 42%, rgba(120,24,38,.55) 0%, transparent 70%),
+    radial-gradient(130% 90% at 50% 40%, #33080F 0%, #1C0507 58%, #0E0708 100%);
+  transition:opacity .8s cubic-bezier(.4,0,.2,1) .1s, visibility .9s;
 }
 .loader.done{opacity:0; visibility:hidden}
-.loader-mark{width:96px; height:96px; border-radius:50%; overflow:hidden; box-shadow:0 0 0 1px rgba(200,164,93,.45), 0 0 34px rgba(200,164,93,.25); animation:markGlow 2.4s ease-in-out infinite}
+.loader-glow{
+  position:absolute; left:50%; top:42%; width:320px; height:320px; border-radius:50%; transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(226,194,117,.16) 0%, rgba(226,194,117,0) 65%);
+  animation:glowPulse 3.2s ease-in-out infinite;
+}
+@keyframes glowPulse{0%,100%{opacity:.55; transform:translate(-50%,-50%) scale(.94)}50%{opacity:1; transform:translate(-50%,-50%) scale(1.04)}}
+.loader-orn{position:relative; width:172px; height:172px; margin-bottom:26px; transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.loader-ring, .loader-ring2{position:absolute; inset:0; width:100%; height:100%}
+.loader-ring{animation:ringSpin 40s linear infinite}
+.loader-ring2{animation:ringSpin 2.6s cubic-bezier(.5,.1,.5,.9) infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+.loader-mark{
+  position:absolute; left:50%; top:50%; width:104px; height:104px; margin:-52px 0 0 -52px; border-radius:50%; overflow:hidden;
+  box-shadow:0 0 0 1px rgba(200,164,93,.55), 0 10px 30px rgba(0,0,0,.55);
+}
 .loader-mark img{width:100%; height:100%; display:block}
-@keyframes markGlow{0%,100%{box-shadow:0 0 0 1px rgba(200,164,93,.45), 0 0 22px rgba(200,164,93,.18)}50%{box-shadow:0 0 0 1px rgba(226,194,117,.8), 0 0 42px rgba(226,194,117,.38)}}
-.loader-bar{width:150px; height:2px; border-radius:2px; background:rgba(200,164,93,.18); overflow:hidden}
-.loader-bar span{display:block; height:100%; width:0; background:linear-gradient(90deg, #B98D46, #F3D58D); transition:width .35s ease}
-.loader-txt{font-family:Georgia, "Cormorant Garamond", serif; font-size:12px; letter-spacing:.3em; padding-left:.3em; color:rgba(243,213,141,.75)}
+.loader-sub{font-family:var(--f-display); font-weight:700; font-size:11px; letter-spacing:.42em; padding-left:.42em; color:rgba(246,222,156,.82)}
+.loader-name{
+  font-family:var(--f-script); font-size:2.7rem; line-height:1.15; margin:4px 0 22px;
+  background:linear-gradient(180deg, #FCEBB8 0%, #E2C275 55%, #B98D46 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#E2C275;
+}
+.loader-name span{font-size:.8em}
+.loader-sub, .loader-name{opacity:0; transform:translate3d(0,8px,0); transition:opacity .8s ease, transform .8s ease}
+.loader.fonts .loader-sub, .loader.fonts .loader-name{opacity:1; transform:none}
+.loader-bar{position:relative; width:168px; height:1px; background:rgba(200,164,93,.22)}
+.loader-bar span{position:absolute; left:0; top:0; display:block; height:1px; width:0; background:linear-gradient(90deg, rgba(185,141,70,0), #F3D58D); transition:width .4s ease}
+.loader-bar span::after{content:""; position:absolute; right:-3px; top:-2px; width:5px; height:5px; border-radius:50%; background:#FFF1C9; box-shadow:0 0 8px 2px rgba(243,213,141,.75)}
+.loader-txt{margin-top:14px; font-family:var(--f-display); font-style:italic; font-size:13px; letter-spacing:.04em; color:rgba(247,241,229,.62)}
+.loader-txt b{font-style:normal; font-weight:600; color:rgba(243,213,141,.85); margin-left:4px; font-variant-numeric:tabular-nums}
+.loader.done .loader-orn{transform:scale(1.08)}
 
 /* =====================================================================
    S1 · COVER
@@ -287,18 +310,16 @@ a{color:inherit}
   animation:kenburns2 20s ease-in-out infinite alternate; will-change:transform;
 }
 @keyframes kenburns2{from{transform:scale(1)}to{transform:scale(1.07)}}
-/* lengkung atas proporsional; tiang (45% ke bawah) disambung memanjang sampai dasar layar */
+/* bingkai gerbang: lengkung (gambar utuh) + potongan tiang yang diulang ke bawah.
+   Tanpa border-image supaya tampil di semua browser (termasuk Safari iPhone). */
 .gate-frame{
   /* diperbesar 8%: lengkung menyentuh tepi atas, ukiran tiang tetap terlihat */
   position:absolute; top:calc(var(--W) * -.072); left:calc(var(--W) * -.04); right:calc(var(--W) * -.04); bottom:0;
   z-index:2; pointer-events:none;
-  border-style:solid; border-color:transparent;
-  border-width:calc(var(--W) * 1.08 * .6027) 0 0 0;    /* Safari: wajib > 0 agar border-image tampil */
-  border-image-source:url("public/assets/web/bingkai_01_ukiran_rumoh_aceh.webp");
-  border-image-slice:540 0 0 0 fill;
-  border-image-width:calc(var(--W) * 1.08 * .6027) 0 0 0;
-  border-image-repeat:stretch round;
+  display:flex; flex-direction:column;
 }
+.gate-top{display:block; width:100%; height:auto; aspect-ratio:896/794; flex:none}
+.gate-pillars{flex:1; margin-top:-1px; background:url("public/assets/web/gate_pillar.webp") center top / 100% auto repeat-y}
 .gate-bloom{position:absolute; bottom:-10px; right:-15px; width:190px; z-index:3; pointer-events:none; filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
 .gate-inner{position:relative; z-index:4; padding:calc(var(--W) * .44) 16% 70px}
 .gate-names span, .gate-sub, .gate-date, .gate-tag{will-change:opacity, transform}
@@ -387,7 +408,7 @@ a{color:inherit}
 .person-page .sec-inner{
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   min-height:100vh; min-height:100svh;
-  padding-top:calc(min(calc(var(--W) * .255 * var(--lace, 1)), 11svh) + 12px); padding-bottom:calc(min(calc(var(--W) * .297 * var(--lace, 1)), 12.8svh) + 12px);
+  padding-top:calc(calc(var(--W) * .2552) + 12px); padding-bottom:calc(calc(var(--W) * .2969) + 12px);
 }
 .pp-title{font-size:clamp(2rem, 5.6svh, 2.5rem); margin-bottom:2px}
 .pp-stage{position:relative; width:min(78%, 290px, 35svh); margin:0 auto}
@@ -599,7 +620,7 @@ html{scroll-snap-type:y mandatory}
 .ev-div::after{background:linear-gradient(90deg, #C8A45D, transparent)}
 .page-event .event{margin-top:0}
 .timeline{margin-top:16px}
-#s-story .sec-inner{padding-top:calc(min(calc(var(--W) * .255 * var(--lace, 1)), 11svh) + 6px); padding-bottom:calc(min(calc(var(--W) * .297 * var(--lace, 1)), 12.8svh) + 6px)}
+#s-story .sec-inner{padding-top:calc(calc(var(--W) * .2552) + 6px); padding-bottom:calc(calc(var(--W) * .2969) + 6px)}
 .story{margin-bottom:16px; padding:14px 16px 13px}
 .story p{font-size:.86rem; margin-top:3px; line-height:1.6}
 .story h3{font-size:1.3rem}
@@ -679,7 +700,6 @@ html{scroll-snap-type:y mandatory}
 /* =====================================================================
    LAYAR PENDEK — setiap halaman tetap muat satu layar
    ===================================================================== */
-html.is-short{--lace:.78}
   /* save the date */
 html.is-short .s-date .sec-inner{padding-top:26px}
 html.is-short .s-date .env-stage{max-width:min(320px, 41svh)}
@@ -727,9 +747,30 @@ html.is-short .story::before{top:16px}
 
 <!-- Loading: menunggu gambar penting & font sebelum cover tampil -->
 <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Memuat undangan">
-  <div class="loader-mark"><img src="public/icons/icon-192.png" alt="" width="96" height="96"></div>
+  <div class="loader-glow" aria-hidden="true"></div>
+  <div class="loader-orn" aria-hidden="true">
+    <svg class="loader-ring" viewBox="0 0 200 200">
+      <defs>
+        <linearGradient id="lgGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F6DE9C"/><stop offset=".5" stop-color="#C8A45D"/><stop offset="1" stop-color="#8C6A2C"/>
+        </linearGradient>
+      </defs>
+      <circle cx="100" cy="100" r="94" fill="none" stroke="url(#lgGold)" stroke-width=".7" stroke-dasharray="1.2 5.2" stroke-linecap="round"/>
+      <g fill="url(#lgGold)">
+        <path d="M100 2l3 4-3 4-3-4z"/><path d="M198 100l-4 3-4-3 4-3z"/>
+        <path d="M100 198l-3-4 3-4 3 4z"/><path d="M2 100l4-3 4 3-4 3z"/>
+      </g>
+    </svg>
+    <svg class="loader-ring2" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(200,164,93,.5)" stroke-width=".6"/>
+      <circle cx="100" cy="100" r="82" fill="none" stroke="#F3D58D" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="40 476"/>
+    </svg>
+    <div class="loader-mark"><img src="public/icons/icon-192.png" alt="" width="104" height="104"></div>
+  </div>
+  <p class="loader-sub">THE WEDDING OF</p>
+  <p class="loader-name">Firah <span>&amp;</span> Rudi</p>
   <div class="loader-bar"><span id="loaderBar"></span></div>
-  <p class="loader-txt" id="loaderTxt">0%</p>
+  <p class="loader-txt"><span id="loaderTxt">Membuka undangan</span> <b id="loaderPct">0%</b></p>
 </div>
 
 <!-- =====================================================================
@@ -773,7 +814,10 @@ html.is-short .story::before{top:16px}
        =================================================================== -->
   <section class="sec s-gate" id="s-gate">
     <div class="gate-bg" aria-hidden="true"></div>
-    <div class="gate-frame" aria-hidden="true"></div>
+    <div class="gate-frame" aria-hidden="true">
+      <img class="gate-top" src="public/assets/web/gate_top.webp" alt="" width="896" height="794" decoding="async">
+      <div class="gate-pillars"></div>
+    </div>
     <img class="gate-bloom" src="public/assets/web/botani_01_kluster_bunga_moody_jeumpa.webp" alt="">
     <div class="sec-inner gate-inner">
       <div class="gate-text">
@@ -1431,7 +1475,7 @@ function setupOpen(){
     $$('#s-gate img, #s-date img').forEach(im => im.decode && im.decode().catch(() => {}));
     audio.preload = 'auto';                    // lagu mulai diunduh setelah gambar awal siap
     // gambar latar (CSS) gerbang juga di-decode lebih awal
-    ['public/assets/web/bingkai_01_ukiran_rumoh_aceh.webp', 'public/assets/web/bg_01_lanskap_taman_klasik.webp']
+    ['public/assets/web/gate_top.webp', 'public/assets/web/gate_pillar.webp', 'public/assets/web/bg_01_lanskap_taman_klasik.webp']
       .forEach(src => { const im = new Image(); im.src = src; im.decode && im.decode().catch(() => {}); });
   };
   ('requestIdleCallback' in window) ? requestIdleCallback(warm, { timeout: 1500 }) : setTimeout(warm, 600);
@@ -1493,12 +1537,19 @@ function setupFit(){
    LOADING — muat gambar penting (cover, gerbang, save the date) & font
    ===================================================================== */
 function setupLoader(){
-  const loader = $('#loader'), bar = $('#loaderBar'), txt = $('#loaderTxt');
+  const loader = $('#loader'), bar = $('#loaderBar'), pctEl = $('#loaderPct');
+  // nama di loading muncul setelah font kaligrafi siap (tanpa kedip font cadangan)
+  const showNames = () => loader.classList.add('fonts');
+  if (document.fonts && document.fonts.load){
+    Promise.all([document.fonts.load('400 2.7rem "Great Vibes"'), document.fonts.load('700 11px "Cormorant Garamond"')]).then(showNames, showNames);
+  } else showNames();
+  setTimeout(showNames, 1500);
   const W = 'public/assets/web/';
   const critical = [
     W + 'bg_01_lanskap_taman_klasik.webp',
     W + 'amplop_01_tertutup_segel_pinto_aceh.webp',
-    W + 'bingkai_01_ukiran_rumoh_aceh.webp',
+    W + 'gate_top.webp',
+    W + 'gate_pillar.webp',
     W + 'botani_01_kluster_bunga_moody_jeumpa.webp',
     W + 'amplop_02_terbuka_kartu_gading.webp',
     W + 'botani_02_batu_lumut_kupu_emas.webp',
@@ -1511,7 +1562,7 @@ function setupLoader(){
   const tick = () => {
     done++;
     const pct = Math.min(100, Math.round(done / total * 100));
-    bar.style.width = pct + '%'; txt.textContent = pct + '%';
+    bar.style.width = pct + '%'; pctEl.textContent = pct + '%';
   };
   const loadImg = src => new Promise(res => {
     const im = new Image();
@@ -1525,10 +1576,12 @@ function setupLoader(){
     fitPages();
     requestAnimationFrame(() => {
       loader.classList.add('done');
-      setTimeout(() => loader.remove(), 800);
+      setTimeout(() => loader.remove(), 1000);
     });
   };
-  Promise.all([...critical.map(loadImg), fonts]).then(() => setTimeout(finish, 250));
+  // tampil minimal ~1,4 detik supaya animasi loading sempat terlihat
+  const minShow = new Promise(r => setTimeout(r, 1400));
+  Promise.all([...critical.map(loadImg), fonts, minShow]).then(() => setTimeout(finish, 200));
   setTimeout(finish, 12000);               // jaringan sangat lambat: tetap lanjut
 }
 
