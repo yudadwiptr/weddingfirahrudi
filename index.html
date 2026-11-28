@@ -23,9 +23,10 @@
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Undangan Firah & Rudi">
 <meta property="og:title" content="The Wedding of Firah & Rudi">
-<meta property="og:description" content="Kamis, 10 Desember 2026 · Pidie Jaya, Aceh. Mohon doa restu dan kehadiran Bapak/Ibu/Saudara/i.">
+<meta property="og:description" content="Kamis, 10 Desember 2026 · Pidie Jaya, Aceh. Mohon doa restu dan kehadiran Bapak/Ibu/Saudara/i. #MeuligoeFirahRudi">
 <meta property="og:url" content="https://theweddingof-firahrudi.vercel.app/">
 <meta property="og:image" content="https://theweddingof-firahrudi.vercel.app/public/icons/og-image.jpg">
+<meta property="og:image:secure_url" content="https://theweddingof-firahrudi.vercel.app/public/icons/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -278,7 +279,13 @@ a{color:inherit}
 }
 .gate-bloom{position:absolute; bottom:-10px; right:-15px; width:190px; z-index:3; pointer-events:none; filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
 .gate-inner{position:relative; z-index:4; padding:calc(var(--W) * .44) 16% 70px}
-.gate-names span, .gate-sub, .gate-date{will-change:opacity, transform}
+.gate-names span, .gate-sub, .gate-date, .gate-tag{will-change:opacity, transform}
+.gate-tag{
+  display:inline-block; margin-top:22px; padding:7px 18px;
+  font-family:var(--f-display); font-style:italic; font-weight:600; font-size:17px; letter-spacing:.06em;
+  color:#FAF6EE; text-shadow:0 1px 10px rgba(0,0,0,.7);
+  border-top:1px solid rgba(243,213,141,.55); border-bottom:1px solid rgba(243,213,141,.55);
+}
 .gate-text{
   position:relative; text-align:center; padding:28px 0;
 }
@@ -311,7 +318,7 @@ a{color:inherit}
 .env-bloom.l{left:-12%; top:12%; transform:rotate(-16deg)}
 .env-bloom.r{right:-12%; bottom:12%; transform:scaleX(-1) rotate(-12deg)}
 .count-title{font-size:2.4rem; margin-top:4px; text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.count{display:flex; align-items:flex-start; justify-content:center; gap:4px; margin-top:8px}
+.count{display:flex; align-items:flex-start; justify-content:center; gap:4px; margin-top:22px}
 .count div{min-width:62px; text-align:center}
 .count b{display:block; font-family:var(--f-display); font-weight:600; font-size:clamp(2.3rem, 11vw, 2.9rem); line-height:1; color:var(--ivory-2); font-variant-numeric:tabular-nums; text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .count span{display:block; margin-top:6px; font-size:.62rem; letter-spacing:.22em; padding-left:.22em; color:var(--gold-2)}
@@ -351,7 +358,7 @@ a{color:inherit}
    S4 · MEMPELAI
    ===================================================================== */
 .paper .sec-inner{z-index:1}
-.salam-q{font-family:var(--f-display); font-size:13.5px; line-height:1.6; margin:24px auto 0; padding:0 28px; color:var(--ivory)}
+.salam-q{font-family:var(--f-display); font-size:14.5px; line-height:1.6; margin:0 auto 22px; padding:0 22px; color:var(--ivory); text-shadow:0 1px 10px rgba(0,0,0,.75)}
 #s-quote .emblem{width:95px; margin:32px auto 16px}
 #s-quote .scallop{width:88%; max-width:340px; aspect-ratio:3/4; margin:0 auto; padding:22% 18%; justify-content:center; align-items:center}
 #s-quote .sec-inner{padding-top:24px; padding-bottom:64px}
@@ -401,7 +408,8 @@ a{color:inherit}
 .arch-text .script{font-size:2.1rem}
 .arch-text .title{font-size:1.75rem; color:var(--ivory-2)}
 .event{margin-top:26px}
-.event .scallop{padding:20% 16%}
+.event .scallop{padding:20% 19%}
+.event .scallop > *{max-width:100%}
 .event .actions{display:flex; flex-wrap:wrap; justify-content:center; gap:6px}
 .event .btn-ghost{font-size:.74rem; padding:6px 11px; white-space:nowrap; gap:5px}
 .event .btn-ghost svg{width:13px;height:13px}
@@ -410,7 +418,7 @@ a{color:inherit}
 .event .day{font-family:var(--f-display); font-size:1.08rem; font-weight:600; margin-top:4px}
 .event .time{font-size:.85rem; color:var(--gold-2); letter-spacing:.04em}
 .event .place{font-weight:600; font-size:.92rem; margin-top:8px; line-height:1.35}
-.event .addr{font-size:.78rem; opacity:.85; margin:3px auto 12px; line-height:1.45}
+.event .addr{font-size:.76rem; opacity:.85; margin:3px auto 14px; line-height:1.45; text-wrap:balance}
 
 /* =====================================================================
    S6 · LOVE STORY
@@ -499,8 +507,9 @@ a{color:inherit}
 .form-err{position:absolute; left:0; right:0; top:100%; margin-top:8px; font-size:.84rem; color:#F3D58D; text-align:center; text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .wishes{margin:26px auto 0; max-width:390px; text-align:left}
 .wishes h3{font-family:var(--f-display); font-weight:600; font-size:1.45rem; text-align:center; color:var(--gold-2); margin-bottom:12px}
-.wish-list{max-height:420px; overflow-y:auto; padding-right:4px; display:flex; flex-direction:column; gap:10px; overscroll-behavior:contain}
-.wish{padding:14px 16px; border-radius:12px; background:rgba(18,9,11,.5); border:1px solid rgba(200,164,93,.35); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+.wish-list{max-height:420px; overflow-y:auto; padding-right:4px; display:flex; flex-direction:column; gap:10px; scrollbar-width:none}
+.wish-list::-webkit-scrollbar{display:none}
+.wish{padding:14px 16px; border-radius:12px; background:rgba(18,9,11,.72); border:1px solid rgba(200,164,93,.35)}
 .wish.new{animation:wishIn .6s var(--ease)}
 @keyframes wishIn{from{opacity:0;transform:translate3d(0,-10px,0)}to{opacity:1;transform:none}}
 .wish .who{display:flex; justify-content:space-between; gap:10px; align-items:baseline}
@@ -585,7 +594,6 @@ html{scroll-snap-type:y mandatory}
 .page-wishes .wishes{margin-top:16px; width:100%}
 #s-rsvp .sec-inner{padding:40px 14px 64px}
 #s-rsvp .ev-div{margin:6px auto 16px}
-.s-gift .tray{width:165px; margin:36px auto 12px}
 .s-gift .gift-lead{margin:6px auto 24px}
 .s-gift .sec-inner{padding-top:8px}
 .page-wishes .wish-list{max-height:calc(100svh - 250px)}
@@ -721,6 +729,7 @@ html{scroll-snap-type:y mandatory}
           <span class="rv" style="--i:3" data-bind="nickSecond"></span>
         </h2>
         <p class="gate-date rv" style="--i:4" data-bind="akadDots"></p>
+        <p class="gate-tag rv" style="--i:5" data-bind="hashtag"></p>
       </div>
     </div>
   </section>
@@ -744,7 +753,6 @@ html{scroll-snap-type:y mandatory}
         <img class="env-bloom l" src="public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png" alt="">
         <img class="env-bloom r" src="public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png" alt="">
       </div>
-      <p class="script count-title rv" style="--i:2">Menuju Hari Bahagia</p>
       <div class="count rv" style="--i:3" id="count" aria-live="off">
         <div><b data-c="d">0</b><span>HARI</span></div><i aria-hidden="true">:</i>
         <div><b data-c="h">00</b><span>JAM</span></div><i aria-hidden="true">:</i>
@@ -770,12 +778,11 @@ html{scroll-snap-type:y mandatory}
   <section class="sec" id="s-quote">
     <div class="sec-bg bg-tirai"></div>
     <div class="sec-inner">
-      <img class="emblem rv float" src="public/assets/transparan/ornamen_01_emblem_pinto_aceh_rencong.png" alt="">
+      <p class="salam-q rv">Assalamu'alaikum Warahmatullahi Wabarakatuh.<br>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
       <div class="scallop rv" style="--i:1;background-image:url('public/assets/transparan/bingkai_02_kartu_scalloped_marun_kasab.png')">
         <p class="ayat-id">"Di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir."</p>
         <span class="ayat-src">QS. AR-RUM : 21</span>
       </div>
-      <p class="salam-q rv" style="--i:2">Assalamu'alaikum Warahmatullahi Wabarakatuh.<br>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
     </div>
   </section>
 
@@ -867,7 +874,6 @@ html{scroll-snap-type:y mandatory}
   <section class="sec s-gift" id="s-gift">
     <div class="sec-bg bg-damask"></div>
     <div class="sec-inner">
-      <img class="tray rv float" src="public/assets/transparan/props_02_nampan_perak_amplop_gift.png" alt="">
       <p class="script rv">Tanda Kasih</p>
       <p class="lead gift-lead rv" style="--i:1;max-width:32ch">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui:</p>
       <div id="banks"></div>
@@ -967,6 +973,9 @@ const DATA = {
 
   // Tanggal di cover
   coverDate: "Kamis, 10 Desember 2026",
+
+  // Hashtag pernikahan (tampil di halaman gerbang)
+  hashtag: "#MeuligoeFirahRudi",
 
   // ---- Rangkaian acara ---- (waktu ISO dengan zona +07:00 = WIB)
   events: [
@@ -1078,7 +1087,7 @@ const AKAD = (() => {
 function bindText(){
   const map = {
     nickFirst: P.nick, nickSecond: Q.nick,
-    coverDate: DATA.coverDate,
+    coverDate: DATA.coverDate, hashtag: DATA.hashtag,
     akadDay: AKAD.day, akadDayMonth: AKAD.dayMonth, akadYear: AKAD.year, akadDots: AKAD.dots,
     families: `Keluarga ${DATA.bride.father} & ${DATA.bride.mother}<br>Keluarga ${DATA.groom.father} & ${DATA.groom.mother}`,
   };
@@ -1134,7 +1143,6 @@ function renderEvents(){
         <p class="addr">${esc(ev.address)}</p>
         <div class="actions">
           <a class="btn-ghost" href="${esc(ev.maps)}" target="_blank" rel="noopener">${PIN}Lihat Lokasi</a>
-          <a class="btn-ghost" href="${gcalLink(ev)}" target="_blank" rel="noopener">${CAL}Kalender</a>
         </div>
       </div>
     </article>
