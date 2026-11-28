@@ -116,10 +116,10 @@ a{color:inherit}
   border-style:solid; border-width:0;
   border-image-source:url("public/assets/web/bg_04_kertas_renda_kasab_aceh.webp");
   border-image-slice:196 0 228 0 fill;
-  border-image-width:calc(var(--W) * .255 * var(--lace, 1)) 0 calc(var(--W) * .297 * var(--lace, 1)) 0;
+  border-image-width:min(calc(var(--W) * .255 * var(--lace, 1)), 11svh) 0 min(calc(var(--W) * .297 * var(--lace, 1)), 12.8svh) 0;
   border-image-repeat:stretch;
 }
-.paper .sec-inner{padding-top:calc(var(--W) * .255 * var(--lace, 1) + 40px); padding-bottom:calc(var(--W) * .297 * var(--lace, 1) + 40px)}
+.paper .sec-inner{padding-top:calc(min(calc(var(--W) * .255 * var(--lace, 1)), 11svh) + 40px); padding-bottom:calc(min(calc(var(--W) * .297 * var(--lace, 1)), 12.8svh) + 40px)}
 
 /* =====================================================================
    TIPOGRAFI
@@ -365,16 +365,16 @@ a{color:inherit}
 .person-page .sec-inner{
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   min-height:100vh; min-height:100svh;
-  padding-top:calc(var(--W) * .255 * var(--lace, 1) + 12px); padding-bottom:calc(var(--W) * .297 * var(--lace, 1) + 12px);
+  padding-top:calc(min(calc(var(--W) * .255 * var(--lace, 1)), 11svh) + 12px); padding-bottom:calc(min(calc(var(--W) * .297 * var(--lace, 1)), 12.8svh) + 12px);
 }
-.pp-title{font-size:2.5rem; margin-bottom:2px}
-.pp-stage{position:relative; width:min(78%, 290px); margin:0 auto}
+.pp-title{font-size:clamp(2rem, 5.6svh, 2.5rem); margin-bottom:2px}
+.pp-stage{position:relative; width:min(78%, 290px, 35svh); margin:0 auto}
 .pp-stage .oval{width:78%}
 .pp-bloom{position:absolute; width:58%; top:-2%; z-index:2; pointer-events:none; filter:drop-shadow(0 8px 12px rgba(44,26,18,.3))}
 .side-l .pp-bloom{left:-20%; transform:rotate(-14deg)}
 .side-r .pp-bloom{right:-20%; transform:scaleX(-1) rotate(-14deg)}
 .pp-moss{position:absolute; left:50%; bottom:-9%; width:84%; transform:translateX(-50%); z-index:2; pointer-events:none}
-.pp-name{font-family:var(--f-script); font-weight:400; font-size:clamp(2.3rem, 11vw, 2.9rem); line-height:1.15; color:var(--maroon); margin-top:18px}
+.pp-name{font-family:var(--f-script); font-weight:400; font-size:clamp(2rem, min(11vw, 6.2svh), 2.9rem); line-height:1.15; color:var(--maroon); margin-top:clamp(8px, 2svh, 18px)}
 .pp-parent{margin:6px auto 0; text-align:center}
 .pp-of{font-family:var(--f-display); font-style:italic; font-size:.98rem; letter-spacing:.02em; color:#6B4A2E; margin-bottom:6px}
 .pp-of::before, .pp-of::after{content:""; display:inline-block; width:22px; height:1px; vertical-align:middle; margin:0 10px; background:linear-gradient(90deg, transparent, #A9824A)}
@@ -577,7 +577,7 @@ html{scroll-snap-type:y mandatory}
 .ev-div::after{background:linear-gradient(90deg, #C8A45D, transparent)}
 .page-event .event{margin-top:0}
 .timeline{margin-top:16px}
-#s-story .sec-inner{padding-top:calc(var(--W) * .255 * var(--lace, 1) + 6px); padding-bottom:calc(var(--W) * .297 * var(--lace, 1) + 6px)}
+#s-story .sec-inner{padding-top:calc(min(calc(var(--W) * .255 * var(--lace, 1)), 11svh) + 6px); padding-bottom:calc(min(calc(var(--W) * .297 * var(--lace, 1)), 12.8svh) + 6px)}
 .story{margin-bottom:16px; padding:14px 16px 13px}
 .story p{font-size:.86rem; margin-top:3px; line-height:1.6}
 .story h3{font-size:1.3rem}
@@ -925,7 +925,6 @@ html{scroll-snap-type:y mandatory}
         <p class="cl-salam rv" style="--i:1">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
         <p class="cl-kami rv" style="--i:2">Kami yang berbahagia,</p>
         <p class="names rv" style="--i:2"><span data-bind="nickFirst"></span> <span class="amp">&amp;</span> <span data-bind="nickSecond"></span></p>
-        <p class="fam rv" style="--i:3" data-bind="families"></p>
         <div class="cl-pepatah rv" style="--i:4">
           <span class="cl-div" aria-hidden="true">&#10070;</span>
           <p lang="ace">&ldquo;Peumulia jamee adat geutanyoe&rdquo;</p>
@@ -1113,7 +1112,6 @@ function bindText(){
     nickFirst: P.nick, nickSecond: Q.nick,
     hashtag: DATA.hashtag,
     akadDay: AKAD.day, akadDayMonth: AKAD.dayMonth, akadYear: AKAD.year, akadDots: AKAD.dots,
-    families: `Keluarga ${DATA.bride.father} & ${DATA.bride.mother}<br>Keluarga ${DATA.groom.father} & ${DATA.groom.mother}`,
   };
   $$('[data-bind]').forEach(el => { const v = map[el.dataset.bind]; if (v != null) el.innerHTML = v.includes('<br>') ? v : esc(v); });
   const to = new URLSearchParams(location.search).get('to');
@@ -1418,6 +1416,49 @@ function setupOpen(){
 }
 
 /* =====================================================================
+   PENGAMAN "SATU HALAMAN = SATU LAYAR"
+   Jika isi sebuah halaman lebih tinggi dari layar yang terlihat (HP kecil,
+   toolbar browser tebal), isinya diperkecil proporsional dengan CSS zoom.
+   ===================================================================== */
+function visibleHeight(){
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  const h = probe.offsetHeight || innerHeight;
+  probe.remove();
+  return Math.min(h, innerHeight);
+}
+function fitPages(){
+  const vh = visibleHeight();
+  $$('.sec > .sec-inner').forEach(inner => {
+    const kids = [...inner.children].filter(k => getComputedStyle(k).position !== 'absolute');
+    if (!kids.length) return;
+    kids.forEach(k => { k.style.zoom = ''; });
+    const cs = getComputedStyle(inner);
+    const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    const avail = vh - pad;
+    // tinggi kontainer (tidak di-zoom) = max(tinggi layar, isi + padding) -> pengukuran akurat
+    let f = 1;
+    // elemen berlebar persen (kartu, gulungan) tidak langsung mengecil: turun minimal 2% per putaran
+    for (let i = 0; i < 8; i++){
+      if (inner.offsetHeight <= vh + 1) break;
+      const need = inner.offsetHeight - pad;
+      f = Math.max(0.7, Math.min(f * (avail / need), f - 0.02));
+      kids.forEach(k => { k.style.zoom = f.toFixed(3); });
+      if (f === 0.7) break;
+    }
+  });
+}
+function setupFit(){
+  let t;
+  const run = () => { clearTimeout(t); t = setTimeout(fitPages, 120); };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fitPages);
+  addEventListener('load', fitPages);
+  addEventListener('resize', run);
+  addEventListener('orientationchange', run);
+}
+
+/* =====================================================================
    INIT
    ===================================================================== */
 bindText();
@@ -1432,6 +1473,7 @@ setupMotes();
 setupReveal();
 setupLightbox();
 setupOpen();
+setupFit();
 </script>
 </body>
 </html>
