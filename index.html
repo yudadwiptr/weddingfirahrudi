@@ -38,8 +38,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png">
-<link rel="preload" as="image" href="public/assets/transparan/amplop_01_tertutup_segel_pinto_aceh.png">
+<link rel="preload" as="image" href="public/assets/web/bg_01_lanskap_taman_klasik.webp">
+<link rel="preload" as="image" href="public/assets/web/amplop_01_tertutup_segel_pinto_aceh.webp">
 
 <style>
 /* =====================================================================
@@ -102,9 +102,9 @@ a{color:inherit}
 .sec-bg::after{content:"";position:absolute;inset:0}
 .sec-inner{position:relative; padding:88px 26px 96px; text-align:center}
 
-.bg-taman  {background-image:url("public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png")}
-.bg-tirai  {background-image:url("public/assets/01_Backgrounds/bg_02_tirai_beludru_hijau_marun.png")}
-.bg-damask {background-image:url("public/assets/01_Backgrounds/bg_03_dinding_kayu_damask.png")}
+.bg-taman  {background-image:url("public/assets/web/bg_01_lanskap_taman_klasik.webp")}
+.bg-tirai  {background-image:url("public/assets/web/bg_02_tirai_beludru_hijau_marun.webp")}
+.bg-damask {background-image:url("public/assets/web/bg_03_dinding_kayu_damask.webp")}
 .bg-taman::after {background:radial-gradient(120% 80% at 50% 45%, rgba(56,8,16,.25), rgba(18,9,11,.82) 85%)}
 .bg-tirai::after {background:linear-gradient(180deg, rgba(13,31,22,.55), rgba(18,9,11,.35) 40%, rgba(56,8,16,.6))}
 .bg-damask::after{background:linear-gradient(180deg, rgba(18,9,11,.45), rgba(38,23,16,.25) 50%, rgba(18,9,11,.7))}
@@ -114,12 +114,12 @@ a{color:inherit}
   color:var(--ink);
   background:#EFE4CF;
   border-style:solid; border-width:0;
-  border-image-source:url("public/assets/01_Backgrounds/bg_04_kertas_renda_kasab_aceh.png");
+  border-image-source:url("public/assets/web/bg_04_kertas_renda_kasab_aceh.webp");
   border-image-slice:196 0 228 0 fill;
-  border-image-width:calc(var(--W) * .255) 0 calc(var(--W) * .297) 0;
+  border-image-width:calc(var(--W) * .255 * var(--lace, 1)) 0 calc(var(--W) * .297 * var(--lace, 1)) 0;
   border-image-repeat:stretch;
 }
-.paper .sec-inner{padding-top:calc(var(--W) * .255 + 40px); padding-bottom:calc(var(--W) * .297 + 40px)}
+.paper .sec-inner{padding-top:calc(var(--W) * .255 * var(--lace, 1) + 40px); padding-bottom:calc(var(--W) * .297 * var(--lace, 1) + 40px)}
 
 /* =====================================================================
    TIPOGRAFI
@@ -167,7 +167,7 @@ a{color:inherit}
 .cover.gone{display:none}
 .cover.opening .cover-bg{animation-play-state:paused}
 .cover-frame{position:relative; width:100%; max-width:430px; height:100%; overflow:hidden}
-.cover-bg{position:absolute; inset:0; background:center/cover no-repeat url("public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png"); animation:kenburns 18s ease-in-out infinite alternate; will-change:transform; filter:brightness(1.18) saturate(1.06)}
+.cover-bg{position:absolute; inset:0; background:center/cover no-repeat url("public/assets/web/bg_01_lanskap_taman_klasik.webp"); animation:kenburns 18s ease-in-out infinite alternate; will-change:transform; filter:brightness(1.18) saturate(1.06)}
 /* lebih terang: gelap tipis hanya di belakang teks atas & bawah */
 .cover-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,9,11,.42) 0%, rgba(18,9,11,.08) 26%, rgba(18,9,11,0) 50%, rgba(18,9,11,.08) 68%, rgba(18,9,11,.55) 100%)}
 .cover-inner{
@@ -262,7 +262,7 @@ a{color:inherit}
 .s-gate{background:#140C0A}
 .gate-bg{
   position:absolute; inset:0; z-index:0;
-  background:center/cover no-repeat url("public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png");
+  background:center/cover no-repeat url("public/assets/web/bg_01_lanskap_taman_klasik.webp");
   animation:kenburns2 20s ease-in-out infinite alternate; will-change:transform;
 }
 @keyframes kenburns2{from{transform:scale(1)}to{transform:scale(1.07)}}
@@ -272,7 +272,7 @@ a{color:inherit}
   position:absolute; top:calc(var(--W) * -.072); left:calc(var(--W) * -.04); right:calc(var(--W) * -.04); bottom:0;
   z-index:2; pointer-events:none;
   border-style:solid; border-width:0;
-  border-image-source:url("public/assets/transparan/bingkai_01_ukiran_rumoh_aceh.png");
+  border-image-source:url("public/assets/web/bingkai_01_ukiran_rumoh_aceh.webp");
   border-image-slice:540 0 0 0 fill;
   border-image-width:calc(var(--W) * 1.08 * .6027) 0 0 0;
   border-image-repeat:stretch round;
@@ -365,7 +365,7 @@ a{color:inherit}
 .person-page .sec-inner{
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   min-height:100vh; min-height:100svh;
-  padding-top:calc(var(--W) * .255 + 12px); padding-bottom:calc(var(--W) * .297 + 12px);
+  padding-top:calc(var(--W) * .255 * var(--lace, 1) + 12px); padding-bottom:calc(var(--W) * .297 * var(--lace, 1) + 12px);
 }
 .pp-title{font-size:2.5rem; margin-bottom:2px}
 .pp-stage{position:relative; width:min(78%, 290px); margin:0 auto}
@@ -413,7 +413,6 @@ a{color:inherit}
 .event .actions{display:flex; flex-wrap:wrap; justify-content:center; gap:6px}
 .event .btn-ghost{font-size:.74rem; padding:6px 11px; white-space:nowrap; gap:5px}
 .event .btn-ghost svg{width:13px;height:13px}
-.event .icon{width:54px; height:54px; object-fit:contain; mix-blend-mode:screen; margin:-10px auto 10px}
 .event h3{font-family:var(--f-display); font-weight:600; font-size:1.6rem; line-height:1.15; color:var(--gold-2)}
 .event .day{font-family:var(--f-display); font-size:1.08rem; font-weight:600; margin-top:4px}
 .event .time{font-size:.85rem; color:var(--gold-2); letter-spacing:.04em}
@@ -578,7 +577,7 @@ html{scroll-snap-type:y mandatory}
 .ev-div::after{background:linear-gradient(90deg, #C8A45D, transparent)}
 .page-event .event{margin-top:0}
 .timeline{margin-top:16px}
-#s-story .sec-inner{padding-top:calc(var(--W) * .255 + 6px); padding-bottom:calc(var(--W) * .297 + 6px)}
+#s-story .sec-inner{padding-top:calc(var(--W) * .255 * var(--lace, 1) + 6px); padding-bottom:calc(var(--W) * .297 * var(--lace, 1) + 6px)}
 .story{margin-bottom:16px; padding:14px 16px 13px}
 .story p{font-size:.86rem; margin-top:3px; line-height:1.6}
 .story h3{font-size:1.3rem}
@@ -655,6 +654,36 @@ html{scroll-snap-type:y mandatory}
 }
 #s-quote .sec-inner, #s-event .sec-inner{padding-left:14px; padding-right:14px}
 /* Layar pendek: semua isi cover tetap muat tanpa scroll */
+/* =====================================================================
+   LAYAR PENDEK — setiap halaman tetap muat satu layar
+   ===================================================================== */
+@media (max-height:760px){
+  :root{--lace:.78}
+  /* save the date */
+  .s-date .sec-inner{padding-top:26px}
+  .s-date .env-stage{max-width:min(320px, 41svh)}
+  .s-date .count{margin-top:14px}
+  .count b{font-size:clamp(2rem, 6.4svh, 2.6rem)}
+  .s-date .after{margin-top:12px}
+  .s-date .moss{width:min(100%, 44svh); margin-left:auto; margin-right:auto}
+  /* mempelai */
+  .pp-title{font-size:2.1rem}
+  .pp-stage{width:min(72%, 260px, 33svh)}
+  .pp-name{font-size:clamp(2rem, 6svh, 2.6rem); margin-top:12px}
+  .pp-of{font-size:.9rem; margin-bottom:3px}
+  .pp-ortu{font-size:1.05rem}
+  .pp-amp{font-size:1.25rem}
+  .person-page .pill{margin-top:10px; padding:6px 14px}
+  /* kisah */
+  #s-story .title{font-size:1.7rem}
+  .timeline{margin-top:10px}
+  .story{margin-bottom:10px; padding:10px 14px 10px}
+  .story h3{font-size:1.15rem}
+  .story .yr{font-size:.82rem}
+  .story p{font-size:.8rem; line-height:1.5; margin-top:2px}
+  .story .bloom{width:52px; top:-16px}
+  .story::before{top:16px}
+}
 @media (max-height:740px){
   .cover-inner{padding-top:max(22px, env(safe-area-inset-top)); padding-bottom:max(16px, env(safe-area-inset-bottom)); gap:8px}
   .cover-names{font-size:1.95rem; margin:6px 0 4px}
@@ -691,7 +720,7 @@ html{scroll-snap-type:y mandatory}
 
       <div class="cover-env">
         <div class="env-inner float">
-          <img src="public/assets/transparan/amplop_01_tertutup_segel_pinto_aceh.png" alt="Amplop undangan bersegel Pinto Aceh">
+          <img src="public/assets/web/amplop_01_tertutup_segel_pinto_aceh.webp" alt="Amplop undangan bersegel Pinto Aceh">
           <span class="seal-burst" aria-hidden="true"></span>
           <button class="seal-btn" id="openBtn" aria-label="Buka undangan">
             <span class="seal-glint" aria-hidden="true"></span>
@@ -718,7 +747,7 @@ html{scroll-snap-type:y mandatory}
   <section class="sec s-gate" id="s-gate">
     <div class="gate-bg" aria-hidden="true"></div>
     <div class="gate-frame" aria-hidden="true"></div>
-    <img class="gate-bloom" src="public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png" alt="">
+    <img class="gate-bloom" src="public/assets/web/botani_01_kluster_bunga_moody_jeumpa.webp" alt="">
     <div class="sec-inner gate-inner">
       <div class="gate-text">
         <p class="gate-sub rv">PERAYAAN PERNIKAHAN</p>
@@ -742,15 +771,15 @@ html{scroll-snap-type:y mandatory}
       <p class="eyebrow rv">SAVE THE DATE</p>
       <div class="env-stage rv rv-scale" style="--i:1">
         <div class="env-open">
-          <img src="public/assets/transparan/amplop_02_terbuka_kartu_gading.png" alt="">
+          <img src="public/assets/web/amplop_02_terbuka_kartu_gading.webp" alt="">
           <div class="env-card">
             <p class="ec-day" data-bind="akadDay"></p>
             <p class="ec-date" data-bind="akadDayMonth"></p>
             <p class="ec-year" data-bind="akadYear"></p>
           </div>
         </div>
-        <img class="env-bloom l" src="public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png" alt="">
-        <img class="env-bloom r" src="public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png" alt="">
+        <img class="env-bloom l" src="public/assets/web/botani_01_kluster_bunga_moody_jeumpa.webp" alt="">
+        <img class="env-bloom r" src="public/assets/web/botani_01_kluster_bunga_moody_jeumpa.webp" alt="">
       </div>
       <div class="count rv" style="--i:3" id="count" aria-live="off">
         <div><b data-c="d">0</b><span>HARI</span></div><i aria-hidden="true">:</i>
@@ -765,7 +794,7 @@ html{scroll-snap-type:y mandatory}
         </a>
       </div>
       <div class="moss">
-        <img class="sway" src="public/assets/transparan/botani_02_batu_lumut_kupu_emas.png" alt="">
+        <img class="sway" src="public/assets/web/botani_02_batu_lumut_kupu_emas.webp" alt="">
         <div class="motes" id="motes" aria-hidden="true"></div>
       </div>
     </div>
@@ -778,7 +807,7 @@ html{scroll-snap-type:y mandatory}
     <div class="sec-bg bg-tirai"></div>
     <div class="sec-inner">
       <p class="salam-q rv">Assalamu'alaikum Warahmatullahi Wabarakatuh.<br>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
-      <div class="scallop rv" style="--i:1;background-image:url('public/assets/transparan/bingkai_02_kartu_scalloped_marun_kasab.png')">
+      <div class="scallop rv" style="--i:1;background-image:url('public/assets/web/bingkai_02_kartu_scalloped_marun_kasab.webp')">
         <p class="ayat-id">"Di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir."</p>
         <span class="ayat-src">QS. AR-RUM : 21</span>
       </div>
@@ -800,7 +829,6 @@ html{scroll-snap-type:y mandatory}
        =================================================================== -->
   <section class="sec paper" id="s-story">
     <div class="sec-inner">
-      <p class="script rv">Kisah Kami</p>
       <h2 class="title rv" style="--i:1;color:var(--maroon)">Perjalanan Cinta</h2>
       <div class="timeline" id="timeline"></div>
     </div>
@@ -827,7 +855,7 @@ html{scroll-snap-type:y mandatory}
     <div class="sec-inner">
       <p class="script ev-head rv">Konfirmasi Kehadiran</p>
       <div class="ev-div rv" aria-hidden="true">&#10070;</div>
-      <form class="scroll rv" style="--i:1;background-image:url('public/assets/transparan/props_01_gulungan_perkamen_rsvp.png')" id="rsvpForm" novalidate>
+      <form class="scroll rv" style="--i:1;background-image:url('public/assets/web/props_01_gulungan_perkamen_rsvp.webp')" id="rsvpForm" novalidate>
         <h3>RSVP &amp; Ucapan</h3>
         <label class="sr" for="fName">Nama</label>
         <input id="fName" name="name" maxlength="50" autocomplete="name" placeholder="Nama Anda" required>
@@ -877,7 +905,7 @@ html{scroll-snap-type:y mandatory}
       <p class="lead gift-lead rv" style="--i:1;max-width:32ch">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui:</p>
       <div id="banks"></div>
       <div id="addrWrap"></div>
-      <img class="qris" id="qris" alt="QRIS" hidden>
+      <img loading="lazy" decoding="async" class="qris" id="qris" alt="QRIS" hidden>
     </div>
   </section>
 
@@ -886,11 +914,11 @@ html{scroll-snap-type:y mandatory}
        =================================================================== -->
   <section class="sec page-closing" id="s-closing">
     <div class="sec-bg bg-damask"></div>
-    <img class="cl-hang" src="public/assets/transparan/botani_03_bunga_gantung_pojok_kiri.png" alt="">
-    <img class="cl-moss" src="public/assets/transparan/botani_04_lumut_bunga_pojok_kanan.png" alt="">
+    <img loading="lazy" decoding="async" class="cl-hang" src="public/assets/web/botani_03_bunga_gantung_pojok_kiri.webp" alt="">
+    <img loading="lazy" decoding="async" class="cl-moss" src="public/assets/web/botani_04_lumut_bunga_pojok_kanan.webp" alt="">
     <div class="sec-inner">
       <div class="closing">
-        <img class="emblem rv" src="public/assets/transparan/ornamen_01_emblem_pinto_aceh_rencong.png" alt="">
+        <img loading="lazy" decoding="async" class="emblem rv" src="public/assets/web/ornamen_01_emblem_pinto_aceh_rencong.webp" alt="">
         <p class="cl-aceh rv">Teurimong Geunaseh</p>
         <p class="cl-aceh-id rv">Terima kasih</p>
         <p class="cl-text rv" style="--i:1">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
@@ -913,14 +941,14 @@ html{scroll-snap-type:y mandatory}
 
 <!-- Tombol musik (vinyl) -->
 <button class="music" id="music" aria-label="Jeda musik">
-  <img class="icon" src="public/assets/transparan/ikon_04_pemutar_musik_vinyl.png" alt="">
+  <img loading="lazy" decoding="async" class="icon" src="public/assets/web/ikon_04_pemutar_musik_vinyl.webp" alt="">
 </button>
-<audio id="audio" loop preload="auto"></audio>
+<audio id="audio" loop preload="none"></audio>
 
 <!-- Lightbox galeri -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto galeri">
   <button class="x" id="lbClose" aria-label="Tutup">×</button>
-  <img alt="">
+  <img loading="lazy" decoding="async" alt="">
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -979,7 +1007,6 @@ const DATA = {
   events: [
     {
       title: "Akad Nikah",
-      icon: "public/assets/transparan/ikon_01_cincin_pernikahan.png",
       day: "Kamis, 10 Desember 2026",
       start: "2026-12-10T09:00:00+07:00",
       end:   "2026-12-10T11:00:00+07:00",
@@ -989,7 +1016,6 @@ const DATA = {
     },
     {
       title: "Walimatul Ursy",
-      icon: "public/assets/transparan/ikon_02_gelas_toast.png",
       day: "Kamis, 17 Desember 2026",
       start: "2026-12-17T10:00:00+07:00",
       end:   "2026-12-17T14:00:00+07:00",
@@ -1064,11 +1090,11 @@ const IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
-const OVAL_FRAME = 'public/assets/transparan/bingkai_03_foto_oval_emas_jeumpa.png';
-const SCALLOP = 'public/assets/transparan/bingkai_02_kartu_scalloped_marun_kasab.png';
-const BLOOM = 'public/assets/transparan/botani_01_kluster_bunga_moody_jeumpa.png';
-const MOSS = 'public/assets/transparan/botani_02_batu_lumut_kupu_emas.png';
-const EMBLEM = 'public/assets/transparan/ornamen_01_emblem_pinto_aceh_rencong.png';
+const OVAL_FRAME = 'public/assets/web/bingkai_03_foto_oval_emas_jeumpa.webp';
+const SCALLOP = 'public/assets/web/bingkai_02_kartu_scalloped_marun_kasab.webp';
+const BLOOM = 'public/assets/web/botani_01_kluster_bunga_moody_jeumpa.webp';
+const MOSS = 'public/assets/web/botani_02_batu_lumut_kupu_emas.webp';
+const EMBLEM = 'public/assets/web/ornamen_01_emblem_pinto_aceh_rencong.webp';
 
 /* =====================================================================
    RENDER DARI DATA
@@ -1102,11 +1128,11 @@ function personHTML(p, side){
       <p class="script pp-title rv">${title}</p>
       <div class="pp-stage rv rv-scale" style="--i:1">
         <div class="oval">
-          <div class="photo"><span class="ini">${esc(p.initial)}</span>${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.remove()">` : ''}</div>
-          <img class="frame" src="${OVAL_FRAME}" alt="">
+          <div class="photo"><span class="ini">${esc(p.initial)}</span>${p.photo ? `<img loading="lazy" decoding="async" src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.remove()">` : ''}</div>
+          <img loading="lazy" decoding="async" class="frame" src="${OVAL_FRAME}" alt="">
         </div>
-        <img class="pp-bloom" src="${BLOOM}" alt="">
-        <img class="pp-moss" src="${MOSS}" alt="">
+        <img loading="lazy" decoding="async" class="pp-bloom" src="${BLOOM}" alt="">
+        <img loading="lazy" decoding="async" class="pp-moss" src="${MOSS}" alt="">
       </div>
       <h3 class="pp-name rv" style="--i:2">${esc(p.name)}</h3>
       <div class="pp-parent rv" style="--i:3">
@@ -1133,7 +1159,6 @@ function renderEvents(){
     <div class="ev-div rv" aria-hidden="true">&#10070;</div>
     <article class="event rv" style="--i:1">
       <div class="scallop" style="background-image:url('${SCALLOP}')">
-        <img class="icon" src="${esc(ev.icon)}" alt="">
         <h3>${esc(ev.title)}</h3>
         <p class="day">${esc(ev.day)}</p>
         <p class="time">Pukul ${t(ev.start)} – ${t(ev.end)} WIB</p>
@@ -1155,13 +1180,13 @@ function renderStory(){
       ${s.year ? `<p class="yr">${esc(s.year)}</p>` : ''}
       <h3>${esc(s.title)}</h3>
       <p>${esc(s.text)}</p>
-      <img class="bloom" src="${BLOOM}" alt="">
+      <img loading="lazy" decoding="async" class="bloom" src="${BLOOM}" alt="">
     </article>`).join('');
 }
 function renderGallery(){
   $('#gallery').innerHTML = DATA.gallery.map((g, i) => {
     const ph = `<div class="ph"><span class="ph-mark">${esc(P.initial)}&amp;${esc(Q.initial)}</span><img src="${esc(g.src)}" alt="Foto ${i+1}" loading="lazy" onerror="this.remove()"></div>`;
-    if (g.type === 'oval') return `<button class="g-item g-ov rv" style="--i:${i%2}" data-i="${i}" aria-label="Buka foto ${i+1}">${ph}<img class="frame" src="${OVAL_FRAME}" alt=""></button>`;
+    if (g.type === 'oval') return `<button class="g-item g-ov rv" style="--i:${i%2}" data-i="${i}" aria-label="Buka foto ${i+1}">${ph}<img loading="lazy" decoding="async" class="frame" src="${OVAL_FRAME}" alt=""></button>`;
     return `<button class="g-item g-sq rv" style="--i:${i%2}" data-i="${i}" aria-label="Buka foto ${i+1}">${ph}</button>`;
   }).join('');
 }
@@ -1378,9 +1403,10 @@ function setupOpen(){
   });
   // decode gambar section berikutnya sejak awal supaya transisi tidak tersendat
   const warm = () => {
-    $$('#app img').forEach(im => im.decode && im.decode().catch(() => {}));
+    $$('#s-gate img, #s-date img').forEach(im => im.decode && im.decode().catch(() => {}));
+    audio.preload = 'auto';                    // lagu mulai diunduh setelah gambar awal siap
     // gambar latar (CSS) gerbang juga di-decode lebih awal
-    ['public/assets/transparan/bingkai_01_ukiran_rumoh_aceh.png', 'public/assets/01_Backgrounds/bg_01_lanskap_taman_klasik.png']
+    ['public/assets/web/bingkai_01_ukiran_rumoh_aceh.webp', 'public/assets/web/bg_01_lanskap_taman_klasik.webp']
       .forEach(src => { const im = new Image(); im.src = src; im.decode && im.decode().catch(() => {}); });
   };
   ('requestIdleCallback' in window) ? requestIdleCallback(warm, { timeout: 1500 }) : setTimeout(warm, 600);
