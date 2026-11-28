@@ -110,10 +110,13 @@ a{color:inherit}
 .bg-damask::after{background:linear-gradient(180deg, rgba(18,9,11,.45), rgba(38,23,16,.25) 50%, rgba(18,9,11,.7))}
 
 /* Kertas renda kasab — renda atas & bawah dijaga, bagian tengah memanjang */
-.paper{
-  color:var(--ink);
-  background:#EFE4CF;
-  border-style:solid; border-width:0;
+.paper{color:var(--ink); background:#EFE4CF}
+/* renda digambar di lapisan terpisah; Safari hanya menggambar border-image
+   bila border-width > 0, jadi lebar border diisi sama dengan lebar renda */
+.paper::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  border-style:solid; border-color:transparent;
+  border-width:min(calc(var(--W) * .255 * var(--lace, 1)), 11svh) 0 min(calc(var(--W) * .297 * var(--lace, 1)), 12.8svh) 0;
   border-image-source:url("public/assets/web/bg_04_kertas_renda_kasab_aceh.webp");
   border-image-slice:196 0 228 0 fill;
   border-image-width:min(calc(var(--W) * .255 * var(--lace, 1)), 11svh) 0 min(calc(var(--W) * .297 * var(--lace, 1)), 12.8svh) 0;
@@ -152,6 +155,23 @@ a{color:inherit}
 @keyframes mote{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translate3d(var(--dx,10px),-90px,0) scale(1);opacity:0}}
 .float{animation:float 6s ease-in-out infinite; will-change:transform}
 .sway{animation:sway 8s ease-in-out infinite; will-change:transform}
+
+/* =====================================================================
+   LOADING
+   ===================================================================== */
+.loader{
+  position:fixed; inset:0; z-index:300;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+  background:radial-gradient(120% 80% at 50% 40%, #3A0A12 0%, #1F0506 60%, #12090B 100%);
+  transition:opacity .7s cubic-bezier(.4,0,.2,1), visibility .7s;
+}
+.loader.done{opacity:0; visibility:hidden}
+.loader-mark{width:96px; height:96px; border-radius:50%; overflow:hidden; box-shadow:0 0 0 1px rgba(200,164,93,.45), 0 0 34px rgba(200,164,93,.25); animation:markGlow 2.4s ease-in-out infinite}
+.loader-mark img{width:100%; height:100%; display:block}
+@keyframes markGlow{0%,100%{box-shadow:0 0 0 1px rgba(200,164,93,.45), 0 0 22px rgba(200,164,93,.18)}50%{box-shadow:0 0 0 1px rgba(226,194,117,.8), 0 0 42px rgba(226,194,117,.38)}}
+.loader-bar{width:150px; height:2px; border-radius:2px; background:rgba(200,164,93,.18); overflow:hidden}
+.loader-bar span{display:block; height:100%; width:0; background:linear-gradient(90deg, #B98D46, #F3D58D); transition:width .35s ease}
+.loader-txt{font-family:Georgia, "Cormorant Garamond", serif; font-size:12px; letter-spacing:.3em; padding-left:.3em; color:rgba(243,213,141,.75)}
 
 /* =====================================================================
    S1 · COVER
@@ -272,7 +292,8 @@ a{color:inherit}
   /* diperbesar 8%: lengkung menyentuh tepi atas, ukiran tiang tetap terlihat */
   position:absolute; top:calc(var(--W) * -.072); left:calc(var(--W) * -.04); right:calc(var(--W) * -.04); bottom:0;
   z-index:2; pointer-events:none;
-  border-style:solid; border-width:0;
+  border-style:solid; border-color:transparent;
+  border-width:calc(var(--W) * 1.08 * .6027) 0 0 0;    /* Safari: wajib > 0 agar border-image tampil */
   border-image-source:url("public/assets/web/bingkai_01_ukiran_rumoh_aceh.webp");
   border-image-slice:540 0 0 0 fill;
   border-image-width:calc(var(--W) * 1.08 * .6027) 0 0 0;
@@ -658,33 +679,31 @@ html{scroll-snap-type:y mandatory}
 /* =====================================================================
    LAYAR PENDEK — setiap halaman tetap muat satu layar
    ===================================================================== */
-@media (max-height:760px){
-  :root{--lace:.78}
+html.is-short{--lace:.78}
   /* save the date */
-  .s-date .sec-inner{padding-top:26px}
-  .s-date .env-stage{max-width:min(320px, 41svh)}
-  .s-date .count{margin-top:14px}
-  .count b{font-size:clamp(2rem, 6.4svh, 2.6rem)}
-  .s-date .after{margin-top:12px}
-  .s-date .moss{width:min(100%, 44svh); margin-left:auto; margin-right:auto}
+html.is-short .s-date .sec-inner{padding-top:26px}
+html.is-short .s-date .env-stage{max-width:min(320px, 41svh)}
+html.is-short .s-date .count{margin-top:14px}
+html.is-short .count b{font-size:clamp(2rem, 6.4svh, 2.6rem)}
+html.is-short .s-date .after{margin-top:12px}
+html.is-short .s-date .moss{width:min(100%, 44svh); margin-left:auto; margin-right:auto}
   /* mempelai */
-  .pp-title{font-size:2.1rem}
-  .pp-stage{width:min(72%, 260px, 33svh)}
-  .pp-name{font-size:clamp(2rem, 6svh, 2.6rem); margin-top:12px}
-  .pp-of{font-size:.9rem; margin-bottom:3px}
-  .pp-ortu{font-size:1.05rem}
-  .pp-amp{font-size:1.25rem}
-  .person-page .pill{margin-top:10px; padding:6px 14px}
+html.is-short .pp-title{font-size:2.1rem}
+html.is-short .pp-stage{width:min(72%, 260px, 33svh)}
+html.is-short .pp-name{font-size:clamp(2rem, 6svh, 2.6rem); margin-top:12px}
+html.is-short .pp-of{font-size:.9rem; margin-bottom:3px}
+html.is-short .pp-ortu{font-size:1.05rem}
+html.is-short .pp-amp{font-size:1.25rem}
+html.is-short .person-page .pill{margin-top:10px; padding:6px 14px}
   /* kisah */
-  #s-story .title{font-size:1.7rem}
-  .timeline{margin-top:10px}
-  .story{margin-bottom:10px; padding:10px 14px 10px}
-  .story h3{font-size:1.15rem}
-  .story .yr{font-size:.82rem}
-  .story p{font-size:.8rem; line-height:1.5; margin-top:2px}
-  .story .bloom{width:52px; top:-16px}
-  .story::before{top:16px}
-}
+html.is-short #s-story .title{font-size:1.7rem}
+html.is-short .timeline{margin-top:10px}
+html.is-short .story{margin-bottom:10px; padding:10px 14px 10px}
+html.is-short .story h3{font-size:1.15rem}
+html.is-short .story .yr{font-size:.82rem}
+html.is-short .story p{font-size:.8rem; line-height:1.5; margin-top:2px}
+html.is-short .story .bloom{width:52px; top:-16px}
+html.is-short .story::before{top:16px}
 @media (max-height:740px){
   .cover-inner{padding-top:max(22px, env(safe-area-inset-top)); padding-bottom:max(16px, env(safe-area-inset-bottom)); gap:8px}
   .cover-names{font-size:1.95rem; margin:6px 0 4px}
@@ -705,6 +724,13 @@ html{scroll-snap-type:y mandatory}
 </style>
 </head>
 <body class="locked">
+
+<!-- Loading: menunggu gambar penting & font sebelum cover tampil -->
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Memuat undangan">
+  <div class="loader-mark"><img src="public/icons/icon-192.png" alt="" width="96" height="96"></div>
+  <div class="loader-bar"><span id="loaderBar"></span></div>
+  <p class="loader-txt" id="loaderTxt">0%</p>
+</div>
 
 <!-- =====================================================================
      S1 · COVER (terkunci sampai "Buka Undangan")
@@ -1421,15 +1447,18 @@ function setupOpen(){
    Jika isi sebuah halaman lebih tinggi dari layar yang terlihat (HP kecil,
    toolbar browser tebal), isinya diperkecil proporsional dengan CSS zoom.
    ===================================================================== */
+// tinggi layar "kecil" (toolbar browser tampil) — stabil, tidak berubah saat di-scroll
 function visibleHeight(){
   const probe = document.createElement('div');
   probe.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden;pointer-events:none';
   document.body.appendChild(probe);
   const h = probe.offsetHeight || innerHeight;
   probe.remove();
-  return Math.min(h, innerHeight);
+  return h;
 }
+function markShort(){ document.documentElement.classList.toggle('is-short', visibleHeight() <= 760); }
 function fitPages(){
+  markShort();
   const vh = visibleHeight();
   $$('.sec > .sec-inner').forEach(inner => {
     const kids = [...inner.children].filter(k => getComputedStyle(k).position !== 'absolute');
@@ -1451,12 +1480,56 @@ function fitPages(){
   });
 }
 function setupFit(){
-  let t;
-  const run = () => { clearTimeout(t); t = setTimeout(fitPages, 120); };
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fitPages);
+  let t, lastW = innerWidth;
+  const run = () => { clearTimeout(t); t = setTimeout(fitPages, 150); };
+  markShort();
   addEventListener('load', fitPages);
-  addEventListener('resize', run);
+  // hanya saat lebar/orientasi berubah — bukan saat toolbar Safari muncul/hilang
+  addEventListener('resize', () => { if (innerWidth !== lastW){ lastW = innerWidth; run(); } });
   addEventListener('orientationchange', run);
+}
+
+/* =====================================================================
+   LOADING — muat gambar penting (cover, gerbang, save the date) & font
+   ===================================================================== */
+function setupLoader(){
+  const loader = $('#loader'), bar = $('#loaderBar'), txt = $('#loaderTxt');
+  const W = 'public/assets/web/';
+  const critical = [
+    W + 'bg_01_lanskap_taman_klasik.webp',
+    W + 'amplop_01_tertutup_segel_pinto_aceh.webp',
+    W + 'bingkai_01_ukiran_rumoh_aceh.webp',
+    W + 'botani_01_kluster_bunga_moody_jeumpa.webp',
+    W + 'amplop_02_terbuka_kartu_gading.webp',
+    W + 'botani_02_batu_lumut_kupu_emas.webp',
+    W + 'bg_02_tirai_beludru_hijau_marun.webp',
+    W + 'bingkai_02_kartu_scalloped_marun_kasab.webp',
+    W + 'ikon_04_pemutar_musik_vinyl.webp',
+  ];
+  const total = critical.length + 1;       // +1 untuk font
+  let done = 0, finished = false;
+  const tick = () => {
+    done++;
+    const pct = Math.min(100, Math.round(done / total * 100));
+    bar.style.width = pct + '%'; txt.textContent = pct + '%';
+  };
+  const loadImg = src => new Promise(res => {
+    const im = new Image();
+    im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(res);
+    im.onerror = res;
+    im.src = src;
+  }).then(tick);
+  const fonts = (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(tick);
+  const finish = () => {
+    if (finished) return; finished = true;
+    fitPages();
+    requestAnimationFrame(() => {
+      loader.classList.add('done');
+      setTimeout(() => loader.remove(), 800);
+    });
+  };
+  Promise.all([...critical.map(loadImg), fonts]).then(() => setTimeout(finish, 250));
+  setTimeout(finish, 12000);               // jaringan sangat lambat: tetap lanjut
 }
 
 /* =====================================================================
@@ -1475,6 +1548,7 @@ setupReveal();
 setupLightbox();
 setupOpen();
 setupFit();
+setupLoader();
 </script>
 </body>
 </html>
