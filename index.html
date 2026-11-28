@@ -179,7 +179,6 @@ a{color:inherit}
 .eyebrow{font-family:var(--f-display); font-weight:600; font-size:.8rem; letter-spacing:.42em; color:var(--gold-2); padding-left:.42em; text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .cover-names{font-family:var(--f-deco); font-weight:400; font-size:2.35rem; line-height:1.1; margin:10px 0 6px; color:var(--ivory-2); text-shadow:0 2px 18px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.45)}
 .cover-names .amp{display:block; font-family:var(--f-script); font-size:2.2rem; color:var(--gold-2); margin:2px 0}
-.cover-date{font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ivory); text-shadow:0 1px 10px rgba(0,0,0,.7)}
 
 .cover-head, .cover-foot{transition:opacity .5s var(--ease), transform .6s var(--ease); will-change:opacity, transform}
 .cover.opening .cover-head{opacity:0; transform:translate3d(0,-16px,0)}
@@ -688,7 +687,6 @@ html{scroll-snap-type:y mandatory}
       <div class="cover-head">
         <p class="eyebrow">THE WEDDING OF</p>
         <h1 class="cover-names" id="coverNames"><span data-bind="nickFirst"></span><span class="amp">&amp;</span><span data-bind="nickSecond"></span></h1>
-        <p class="cover-date" data-bind="coverDate"></p>
       </div>
 
       <div class="cover-env">
@@ -973,7 +971,6 @@ const DATA = {
   },
 
   // Tanggal di cover
-  coverDate: "Kamis, 10 Desember 2026",
 
   // Hashtag pernikahan (tampil di halaman gerbang)
   hashtag: "#MeuligoeFirahRudi",
@@ -1088,7 +1085,7 @@ const AKAD = (() => {
 function bindText(){
   const map = {
     nickFirst: P.nick, nickSecond: Q.nick,
-    coverDate: DATA.coverDate, hashtag: DATA.hashtag,
+    hashtag: DATA.hashtag,
     akadDay: AKAD.day, akadDayMonth: AKAD.dayMonth, akadYear: AKAD.year, akadDots: AKAD.dots,
     families: `Keluarga ${DATA.bride.father} & ${DATA.bride.mother}<br>Keluarga ${DATA.groom.father} & ${DATA.groom.mother}`,
   };
