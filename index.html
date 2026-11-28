@@ -355,16 +355,17 @@ a{color:inherit}
    ===================================================================== */
 .s-date .sec-inner{padding-bottom:0; display:flex; flex-direction:column; align-items:center; min-height:var(--page-h)}
 .env-stage{position:relative; width:100%; max-width:360px; margin:6px auto 0}
-.env-open{position:relative; width:100%; aspect-ratio:896/1200; margin:-10% 0 -14%}
+.env-open{position:relative; width:100%; aspect-ratio:896/1200; margin:-10% 0 -14%; container-type:inline-size}
 .env-open img{width:100%; height:100%; filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
 .env-card{
-  position:absolute; left:18%; right:18%; top:40.5%; height:22%;
+  /* area kertas gading yang terbuka (di bawah ujung lipatan bersegel) */
+  position:absolute; left:18%; right:18%; top:45.5%; height:17.5%;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   color:var(--ink); text-align:center;
 }
-.ec-day{font-family:var(--f-display); font-weight:600; font-size:clamp(.72rem, 3.3vw, .85rem); letter-spacing:.32em; padding-left:.32em; color:#5B3A22}
-.ec-date{font-family:var(--f-script); color:#7A2A20; font-size:clamp(1.9rem, 9.4vw, 2.5rem); line-height:1.05; margin:1px 0}
-.ec-year{font-family:var(--f-display); font-weight:600; font-size:clamp(.95rem, 4.4vw, 1.12rem); letter-spacing:.24em; padding-left:.24em; color:#5B3A22}
+.ec-day{font-family:var(--f-display); font-weight:700; font-size:clamp(.95rem, 4.3vw, 1.1rem); font-size:5cqw; line-height:1.1; letter-spacing:.2em; padding-left:.2em; color:#3A2214}
+.ec-date{font-family:var(--f-script); color:#7A2A20; font-size:clamp(1.8rem, 8.8vw, 2.35rem); font-size:10.6cqw; line-height:1; margin:.6cqw 0 .3cqw}
+.ec-year{font-family:var(--f-display); font-weight:700; font-size:clamp(1rem, 4.5vw, 1.15rem); font-size:5.2cqw; line-height:1.1; letter-spacing:.22em; padding-left:.22em; color:#3A2214}
 .env-bloom{position:absolute; width:44%; pointer-events:none; z-index:2; filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
 .env-bloom.l{left:-12%; top:12%; transform:rotate(-16deg)}
 .env-bloom.r{right:-12%; bottom:12%; transform:scaleX(-1) rotate(-12deg)}
