@@ -462,6 +462,8 @@ a{color:inherit}
 .wish .who b{font-family:var(--f-display); font-size:1.12rem; color:var(--gold-2)}
 .wish .tag{font-size:.7rem; padding:2px 9px; border-radius:999px; border:1px solid rgba(200,164,93,.5); white-space:nowrap}
 .wish p{font-size:.88rem; margin-top:4px}
+.wish-empty{font-family:var(--f-display); font-style:italic; text-align:center; opacity:.8; padding:24px 12px}
+.submit:disabled{opacity:.7; cursor:progress}
 .wish time{display:block; font-size:.72rem; opacity:.6; margin-top:6px}
 
 /* =====================================================================
@@ -900,6 +902,16 @@ const DATA = {
   // Lagu latar
   music: "public/song.mp3",
 
+  // ---- Supabase (RSVP & ucapan dibagikan ke semua tamu) ----
+  // Ambil dari Supabase → Connect → tab .env.local:
+  //   url = NEXT_PUBLIC_SUPABASE_URL, key = NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  // Pakai HANYA publishable/anon key (aman di browser). JANGAN secret / service_role key.
+  // Kosongkan keduanya = ucapan hanya tersimpan di HP tamu (mode lokal).
+  supabase: {
+    url: "",
+    key: "",
+  },
+
   // Urutan tampil: mempelai pertama di cover & profil (adat: wanita lebih dulu)
   first: "bride",            // "bride" atau "groom"
 
@@ -988,7 +1000,7 @@ const DATA = {
   // ---- Alamat kirim kado ---- (kosong = kotak alamat tidak tampil)
   giftAddress: { name: "", address: "" },
 
-  // ---- Ucapan contoh awal ---- (★ kosongkan [] sebelum disebar ke tamu)
+  // ---- Ucapan contoh ---- (hanya tampil di mode lokal; saat Supabase aktif tidak ditampilkan)
   sampleWishes: [
     { name: "Teungku Ahmad", status: "Hadir", msg: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Semoga menjadi keluarga sakinah, mawaddah, warahmah." },
     { name: "Cut Nurul", status: "Hadir", msg: "Selamat Firah & Rudi! Semoga Allah limpahkan berkah dalam setiap langkah rumah tangga kalian. Aamiin." },
@@ -1145,13 +1157,30 @@ function renderGift(){
 }
 
 /* =====================================================================
-   RSVP & UCAPAN (localStorage)
+   RSVP & UCAPAN — Supabase (bersama) dengan cadangan localStorage
    ===================================================================== */
 const WKEY = 'undangan-firah-rudi-wishes';
-function getWishes(){
-  try { return JSON.parse(localStorage.getItem(WKEY)) || []; } catch(_) { return []; }
+const SB_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+let sb = null;                 // klien Supabase bila terhubung
+let wishes = [];               // daftar yang sedang tampil
+const seen = new Set();        // id ucapan yang sudah tampil (hindari dobel dari realtime)
+
+const getLocal = () => { try { return JSON.parse(localStorage.getItem(WKEY)) || []; } catch(_) { return []; } };
+const saveLocal = list => { try { localStorage.setItem(WKEY, JSON.stringify(list)); } catch(_) {} };
+const fromRow = r => ({ id: r.id, name: r.name, status: r.status, count: r.guest_count, msg: r.message, at: r.created_at });
+
+function loadScript(src){
+  return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
 }
-function saveWishes(list){ try { localStorage.setItem(WKEY, JSON.stringify(list)); } catch(_) {} }
+async function connectSupabase(){
+  const c = DATA.supabase || {};
+  if (!c.url || !c.key) return null;
+  try {
+    await loadScript(SB_CDN);
+    return window.supabase.createClient(c.url, c.key, { auth: { persistSession: false } });
+  } catch (err) { console.warn('Supabase tidak termuat, pakai mode lokal', err); return null; }
+}
+
 function wishHTML(w, isNew){
   const when = w.at ? new Date(w.at).toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' }) : '';
   return `<div class="wish${isNew ? ' new' : ''}">
@@ -1160,27 +1189,64 @@ function wishHTML(w, isNew){
   </div>`;
 }
 function renderWishes(highlightFirst){
-  const mine = getWishes();
-  const all = [...mine, ...DATA.sampleWishes];
-  $('#wishList').innerHTML = all.map((w, i) => wishHTML(w, highlightFirst && i === 0)).join('');
-  $('#wishCount').textContent = all.length;
+  const list = $('#wishList');
+  list.innerHTML = wishes.length
+    ? wishes.map((w, i) => wishHTML(w, highlightFirst && i === 0)).join('')
+    : '<p class="wish-empty">Belum ada ucapan. Jadilah yang pertama mengirim doa untuk kedua mempelai.</p>';
+  $('#wishCount').textContent = wishes.length;
 }
-function setupRSVP(){
-  renderWishes(false);
-  const f = $('#rsvpForm');
+function addWish(w, highlight){
+  if (w.id != null){ if (seen.has(w.id)) return; seen.add(w.id); }
+  wishes.unshift(w);
+  renderWishes(highlight);
+  $('#wishList').scrollTop = 0;
+}
+
+async function setupRSVP(){
+  const f = $('#rsvpForm'), err = $('#formErr'), btnSend = $('button[type=submit]', f);
   const to = new URLSearchParams(location.search).get('to');
   if (to) f.name.value = to.trim();
-  f.addEventListener('submit', e => {
+
+  // tampilkan dulu isi lokal supaya halaman tidak kosong selagi memuat
+  wishes = [...getLocal(), ...DATA.sampleWishes];
+  renderWishes(false);
+
+  sb = await connectSupabase();
+  if (sb){
+    const { data, error } = await sb.from('wishes')
+      .select('id,name,status,guest_count,message,created_at')
+      .order('created_at', { ascending: false }).limit(300);
+    if (!error){
+      wishes = data.map(fromRow); wishes.forEach(w => seen.add(w.id));
+      renderWishes(false);
+      sb.channel('wishes-live')
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'wishes' }, payload => addWish(fromRow(payload.new), true))
+        .subscribe();
+    } else {
+      console.warn('Gagal memuat ucapan dari Supabase:', error.message);
+    }
+  }
+
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     const name = f.name.value.trim(), msg = f.msg.value.trim();
-    if (!name){ $('#formErr').textContent = 'Isi nama Anda terlebih dahulu.'; f.name.focus(); return; }
-    if (!msg){ $('#formErr').textContent = 'Tulis ucapan atau doa untuk mempelai.'; f.msg.focus(); return; }
-    $('#formErr').textContent = '';
-    const w = { name, status: f.status.value, count: f.count.value, msg, at: Date.now() };
-    saveWishes([w, ...getWishes()]);
-    renderWishes(true);
+    if (!name){ err.textContent = 'Isi nama Anda terlebih dahulu.'; f.name.focus(); return; }
+    if (!msg){ err.textContent = 'Tulis ucapan atau doa untuk mempelai.'; f.msg.focus(); return; }
+    err.textContent = '';
+    const row = { name, status: f.status.value, guest_count: Number(f.count.value), message: msg };
+
+    if (sb){
+      btnSend.disabled = true; btnSend.textContent = 'Mengirim…';
+      const { data, error } = await sb.from('wishes').insert(row).select('id,name,status,guest_count,message,created_at').single();
+      btnSend.disabled = false; btnSend.textContent = 'Kirim Ucapan';
+      if (error){ err.textContent = 'Ucapan belum terkirim. Periksa koneksi internet lalu coba lagi.'; return; }
+      addWish(fromRow(data), true);
+    } else {
+      const w = { name, status: row.status, count: row.guest_count, msg, at: Date.now() };
+      saveLocal([w, ...getLocal()]);
+      addWish(w, true);
+    }
     f.msg.value = '';
-    $('#wishList').scrollTop = 0;
     toast('Terima kasih, ucapan Anda terkirim');
   });
 }
