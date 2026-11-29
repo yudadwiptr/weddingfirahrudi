@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirim Undangan · Rudy & Firah</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico?v=rf" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="public/icons/favicon-32.png?v=rf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#4A0E17; --maroon-2:#380810; --ink:#2C1A12;
+  --gold:#C8A45D; --gold-2:#E2C275; --ivory:#FAF6EE; --paper:#F4EDE0;
+  --line:rgba(154,118,62,.35); --wa:#1F8F4E;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+body{
+  font-family:"Lora", Georgia, serif; font-size:15px; line-height:1.6; color:var(--ink);
+  background:radial-gradient(120% 70% at 50% 0%, #4A0E17 0%, #250609 55%, #12090B 100%) fixed;
+  min-height:100vh; padding:28px 16px 60px;
+}
+.wrap{max-width:720px; margin:0 auto}
+header{text-align:center; color:var(--ivory); margin-bottom:22px}
+header img{width:72px; height:72px; border-radius:50%; box-shadow:0 0 0 1px rgba(200,164,93,.6), 0 8px 24px rgba(0,0,0,.5)}
+header h1{font-family:"Great Vibes", cursive; font-weight:400; font-size:2.6rem; line-height:1.1; color:var(--gold-2); margin-top:10px}
+header p{font-family:"Cormorant Garamond", serif; font-style:italic; font-size:1.05rem; opacity:.85}
+.card{background:var(--paper); border:1px solid var(--gold); border-radius:14px; padding:20px; margin-bottom:16px; box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.card h2{font-family:"Cormorant Garamond", serif; font-weight:700; font-size:1.35rem; color:var(--maroon); margin-bottom:4px}
+.hint{font-size:.85rem; color:#6B4A2E; margin-bottom:10px}
+.hint code{background:rgba(154,118,62,.14); padding:1px 5px; border-radius:4px; font-size:.82rem}
+label{display:block; font-weight:600; font-size:.85rem; margin:10px 0 4px; color:#5B3A22}
+textarea, input[type=text], input[type=url]{
+  width:100%; font:inherit; font-size:14px; color:var(--ink);
+  background:rgba(255,251,242,.85); border:1px solid var(--line); border-radius:8px; padding:10px 12px;
+}
+textarea{resize:vertical}
+textarea:focus, input:focus{outline:none; border-color:#9A6B2A; box-shadow:0 0 0 3px rgba(200,164,93,.28)}
+#guests{min-height:150px}
+#template{min-height:260px; font-size:13.5px; line-height:1.55}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px}
+.btn{
+  font:inherit; font-weight:600; font-size:.88rem; cursor:pointer; border-radius:999px; padding:9px 16px;
+  border:1px solid var(--gold); background:linear-gradient(180deg, #5E1420, var(--maroon-2)); color:var(--gold-2);
+  display:inline-flex; align-items:center; gap:6px; text-decoration:none; white-space:nowrap;
+}
+.btn.ghost{background:transparent; color:var(--maroon); border-color:var(--line)}
+.btn.wa{background:var(--wa); border-color:var(--wa); color:#fff}
+.btn:active{transform:scale(.97)}
+.btn svg{width:16px; height:16px}
+.count{font-size:.85rem; color:#6B4A2E; margin-left:auto}
+.list{display:flex; flex-direction:column; gap:10px; margin-top:12px}
+.item{border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:rgba(255,251,242,.7)}
+.item.sent{background:rgba(31,143,78,.08); border-color:rgba(31,143,78,.35)}
+.item-top{display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap}
+.item b{font-family:"Cormorant Garamond", serif; font-size:1.2rem; color:var(--maroon)}
+.item .phone{font-size:.82rem; color:#6B4A2E}
+.item .link{display:block; font-size:.8rem; color:#7A5530; word-break:break-all; margin:4px 0 8px}
+.item .status{font-size:.78rem; color:var(--wa); font-weight:600}
+.empty{font-style:italic; color:#6B4A2E; text-align:center; padding:16px}
+.toast{
+  position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); opacity:0; pointer-events:none;
+  background:var(--ivory); color:var(--maroon-2); border:1px solid var(--gold); border-radius:999px; padding:10px 18px;
+  font-size:.9rem; box-shadow:0 10px 28px rgba(0,0,0,.45); transition:opacity .3s, transform .3s;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+footer{text-align:center; color:rgba(250,246,238,.6); font-size:.8rem; margin-top:24px}
+footer a{color:var(--gold-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="public/icons/icon-192.png?v=rf" alt="">
+    <h1>Kirim Undangan</h1>
+    <p>Rudy &amp; Firah · buat link pribadi &amp; pesan WhatsApp untuk setiap tamu</p>
+  </header>
+
+  <section class="card">
+    <h2>1. Daftar tamu</h2>
+    <p class="hint">Satu tamu per baris. Nomor WhatsApp opsional, tulis setelah tanda <code>-</code>.<br>
+      Contoh: <code>Bapak Fulan &amp; Keluarga - 081234567890</code> atau cukup <code>Ibu Siti</code></p>
+    <textarea id="guests" placeholder="Bapak Fulan &amp; Keluarga - 081234567890&#10;Ibu Siti&#10;Teuku Ahmad - 0852xxxxxxx"></textarea>
+    <div class="row">
+      <button class="btn" id="build" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Buat link undangan
+      </button>
+      <button class="btn ghost" id="copyAll" type="button">Salin semua link</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Pesan WhatsApp</h2>
+    <p class="hint"><code>{nama}</code> diganti nama tamu, <code>{link}</code> diganti link undangannya. Pesan ini tersimpan otomatis di browser ini.</p>
+    <textarea id="template"></textarea>
+    <label for="base">Alamat undangan</label>
+    <input type="url" id="base">
+    <div class="row">
+      <button class="btn ghost" id="reset" type="button">Kembalikan pesan bawaan</button>
+    </div>
+  </section>
+
+  <footer>Daftar tamu hanya tersimpan di HP/laptop ini, tidak dikirim ke mana pun.<br>
+    Made with ♥ by <a href="https://yumastudio.digital/" target="_blank" rel="noopener">Yuma Studio</a></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const BASE_DEFAULT = 'https://rudyfirah.vercel.app/';
+const TEMPLATE_DEFAULT =
+`Assalamu'alaikum Warahmatullahi Wabarakatuh
+
+Kepada Yth.
+*{nama}*
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami:
+
+*Rudy & Firah*
+
+Info lengkap acara dapat dilihat melalui undangan berikut:
+{link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+
+Wassalamu'alaikum Warahmatullahi Wabarakatuh
+
+Kami yang berbahagia,
+Rudy & Firah
+#MeuligoeRudyFirah`;
+
+const $ = s => document.querySelector(s);
+const K = { guests: 'kirim-rf-guests', tpl: 'kirim-rf-template', base: 'kirim-rf-base', sent: 'kirim-rf-sent' };
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (_) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+let sent = new Set(JSON.parse(load(K.sent, '[]')));
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); }
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); }
+  catch (_) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+}
+
+// 0812... / +62812... / 62812... -> 62812...
+function normPhone(p){
+  let d = (p || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.startsWith('0')) d = '62' + d.slice(1);
+  else if (d.startsWith('8')) d = '62' + d;
+  return d.length >= 9 ? d : '';
+}
+function parse(text){
+  return text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
+    // nomor = bagian setelah " - " terakhir yang berisi angka
+    const m = line.match(/^(.*?)\s*[-–—]\s*(\+?[\d\s.-]{8,})$/);
+    return m ? { name: m[1].trim(), phone: normPhone(m[2]) } : { name: line, phone: '' };
+  }).filter(g => g.name);
+}
+function linkFor(name){
+  let base = ($('#base').value || BASE_DEFAULT).trim();
+  if (!/\/$/.test(base) && !/\?/.test(base)) base += '/';
+  return base + '?' + new URLSearchParams({ to: name }).toString();
+}
+const messageFor = g => $('#template').value.replaceAll('{nama}', g.name).replaceAll('{link}', linkFor(g.name));
+const waUrl = g => (g.phone ? `https://wa.me/${g.phone}` : 'https://wa.me/') + '?text=' + encodeURIComponent(messageFor(g));
+
+let guests = [];
+function render(){
+  const list = $('#list');
+  if (!guests.length){ list.innerHTML = '<p class="empty">Tulis nama tamu di atas, lalu tekan “Buat link undangan”.</p>'; $('#count').textContent = ''; return; }
+  list.innerHTML = guests.map((g, i) => {
+    const key = g.name + '|' + g.phone, done = sent.has(key);
+    return `<div class="item${done ? ' sent' : ''}" data-i="${i}">
+      <div class="item-top"><b>${esc(g.name)}</b><span class="phone">${g.phone ? '+' + esc(g.phone) : 'tanpa nomor · pilih kontak di WhatsApp'}</span></div>
+      <a class="link" href="${esc(linkFor(g.name))}" target="_blank" rel="noopener">${esc(linkFor(g.name))}</a>
+      <div class="row" style="margin-top:0">
+        <a class="btn wa" data-act="wa" href="${esc(waUrl(g))}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.2 1.3z"/></svg>
+          Kirim WA</a>
+        <button class="btn ghost" data-act="msg" type="button">Salin pesan</button>
+        <button class="btn ghost" data-act="link" type="button">Salin link</button>
+        ${done ? '<span class="status">✓ sudah dibuka di WhatsApp</span>' : ''}
+      </div>
+    </div>`;
+  }).join('');
+  $('#count').textContent = `${guests.length} tamu · ${guests.filter(g => sent.has(g.name + '|' + g.phone)).length} sudah dikirim`;
+}
+
+function build(){
+  guests = parse($('#guests').value);
+  save(K.guests, $('#guests').value);
+  render();
+  if (guests.length) toast(`${guests.length} link undangan siap`);
+}
+
+$('#list').addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const g = guests[+el.closest('.item').dataset.i];
+  if (el.dataset.act === 'wa'){
+    sent.add(g.name + '|' + g.phone); save(K.sent, JSON.stringify([...sent]));
+    setTimeout(render, 300);                // biarkan tab WhatsApp terbuka dulu
+  } else if (el.dataset.act === 'msg'){ await copy(messageFor(g)); toast('Pesan disalin'); }
+  else if (el.dataset.act === 'link'){ await copy(linkFor(g.name)); toast('Link disalin'); }
+});
+$('#build').addEventListener('click', build);
+$('#copyAll').addEventListener('click', async () => {
+  if (!guests.length) build();
+  if (!guests.length) return;
+  await copy(guests.map(g => `${g.name}: ${linkFor(g.name)}`).join('\n'));
+  toast('Semua link disalin');
+});
+$('#template').addEventListener('input', () => { save(K.tpl, $('#template').value); render(); });
+$('#base').addEventListener('input', () => { save(K.base, $('#base').value); render(); });
+$('#reset').addEventListener('click', () => { $('#template').value = TEMPLATE_DEFAULT; save(K.tpl, TEMPLATE_DEFAULT); render(); toast('Pesan bawaan dikembalikan'); });
+
+$('#template').value = load(K.tpl, TEMPLATE_DEFAULT);
+$('#base').value = load(K.base, BASE_DEFAULT);
+$('#guests').value = load(K.guests, '');
+guests = parse($('#guests').value);
+render();
+</script>
+</body>
+</html>
