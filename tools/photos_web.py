@@ -5,6 +5,7 @@ Cara pakai (dari folder proyek):
     python tools/photos_web.py
 
 Input : public/photos/*.jpeg  (foto asli dari klien, tidak diubah)
+Input : public/photos/mempelai-pria.jpg, mempelai-wanita.jpg (foto mempelai)
 Output: public/assets/foto/pria.webp, wanita.webp  (potongan untuk bingkai oval)
         public/assets/foto/galeri-1.webp ... galeri-9.webp
 """
@@ -23,9 +24,13 @@ def open_photo(n):
     return ImageOps.exif_transpose(Image.open(SRC[n - 1])).convert("RGB")
 
 
-def portrait(n, face_x, face_y, width_frac, name):
-    """Potong 3:4 dengan wajah di 50% horizontal dan 40% vertikal potongan."""
-    im = open_photo(n)
+def portrait(src, face_x, face_y, width_frac, name):
+    """Potong 3:4 dengan wajah di 50% horizontal dan 40% vertikal potongan.
+    src = nomor foto (int) atau nama file di public/photos."""
+    if isinstance(src, int):
+        im = open_photo(src)
+    else:
+        im = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, "public/photos", src))).convert("RGB")
     W, H = im.size
     w = int(W * width_frac)
     h = int(w * 4 / 3)
@@ -65,8 +70,9 @@ def gallery(order):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    portrait(8, 0.52, 0.19, 0.32, "pria.webp")      # Rudy berdiri (foto #8)
-    portrait(9, 0.33, 0.31, 0.62, "wanita.webp")    # close-up Firah (foto #9)
+    # foto khusus mempelai (dikirim klien terpisah)
+    portrait("mempelai-pria.jpg", 0.595, 0.36, 0.92, "pria.webp")      # Rudy, peci & baju putih
+    portrait("mempelai-wanita.jpg", 0.52, 0.30, 0.92, "wanita.webp")  # Firah di masjid
     # urutan galeri: foto nomor ... (lihat urutan nama file di public/photos)
     gallery([7, 1, 3, 4, 9, 8, 2, 6, 5])
     # slide berbingkai oval: potongan berpusat di wajah
