@@ -496,8 +496,8 @@ a{color:inherit}
 .g-ov{aspect-ratio:896/1200}
 .g-ov .ph{position:absolute; inset:0; clip-path:ellipse(29% 36% at 51% 50%)}
 .g-ov img.frame{position:absolute; inset:0; width:100%; height:100%}
-.ph{background:radial-gradient(circle at 50% 35%, #5A2A1E, var(--teak) 75%); display:grid; place-items:center; overflow:hidden}
-.ph img{width:100%; height:100%; object-fit:cover}
+.ph{position:relative; background:radial-gradient(circle at 50% 35%, #5A2A1E, var(--teak) 75%); display:grid; place-items:center; overflow:hidden}
+.ph img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
 .ph .ph-mark{font-family:var(--f-deco); font-size:1.6rem; color:rgba(226,194,117,.55)}
 .lightbox{position:fixed; inset:0; z-index:120; background:rgba(18,9,11,.95); display:grid; place-items:center; padding:24px; opacity:0; pointer-events:none; transition:opacity .35s var(--ease)}
 .lightbox.open{opacity:1; pointer-events:auto}
@@ -642,6 +642,8 @@ a{color:inherit}
 .gallery::-webkit-scrollbar{display:none}
 .g-item{flex:0 0 min(72vw, 300px); scroll-snap-align:center}
 .g-sq{aspect-ratio:3/4}
+.gallery{align-items:center}
+.g-sq.land{aspect-ratio:4/3}
 .g-hint{font-family:var(--f-display); font-style:italic; font-size:.95rem; opacity:.75; margin-top:6px}
 .page-wishes .wishes{margin-top:16px; width:100%}
 #s-rsvp .sec-inner{padding:40px 14px 64px}
@@ -1059,7 +1061,7 @@ const DATA = {
     nick: "Firah",
     name: "Musfirah",                        // tambahkan gelar jika ada, mis. "Musfirah, S.Pd"
     initial: "F",
-    photo: "public/assets/foto/wanita.jpg",  // foto portrait; kosongkan "" jika belum ada
+    photo: "public/assets/foto/wanita.webp",  // dibuat oleh tools/photos_web.py; kosongkan "" jika belum ada
     childOf: "Putri keempat (bungsu) dari",
     father: "Bapak Iskandar (Alm.)",
     mother: "Ibu Asmaul Husna",
@@ -1071,7 +1073,7 @@ const DATA = {
     nick: "Rudy",
     name: "Rudy Salazar",
     initial: "R",
-    photo: "public/assets/foto/pria.jpg",
+    photo: "public/assets/foto/pria.webp",
     childOf: "Putra pertama dari",
     father: "Bapak Ahadi Yusuf",
     mother: "Ibu Nasriyati",
@@ -1118,14 +1120,17 @@ const DATA = {
     { year: "2026", title: "Menuju Pelaminan", text: "Dengan memohon ridha Allah, kami melangkah ke ikatan suci pernikahan. Mohon doa agar menjadi keluarga sakinah, mawaddah, warahmah." },
   ],
 
-  // ---- Galeri ---- (type: "sq" persegi berlist emas, "wide" lebar, "oval" bingkai jeumpa)
+  // ---- Galeri ---- (type: "sq" bingkai emas 3:4, "oval" bingkai jeumpa, "land" foto horizontal)
   gallery: [
-    { src: "public/assets/foto/galeri-1.jpg", type: "wide" },
-    { src: "public/assets/foto/galeri-2.jpg", type: "oval" },
-    { src: "public/assets/foto/galeri-3.jpg", type: "sq" },
-    { src: "public/assets/foto/galeri-4.jpg", type: "sq" },
-    { src: "public/assets/foto/galeri-5.jpg", type: "oval" },
-    { src: "public/assets/foto/galeri-6.jpg", type: "wide" },
+    { src: "public/assets/foto/galeri-1.webp", type: "sq" },
+    { src: "public/assets/foto/galeri-2.webp", type: "oval" },
+    { src: "public/assets/foto/galeri-3.webp", type: "sq" },
+    { src: "public/assets/foto/galeri-4.webp", type: "sq" },
+    { src: "public/assets/foto/galeri-5.webp", type: "oval" },
+    { src: "public/assets/foto/galeri-6.webp", type: "sq" },
+    { src: "public/assets/foto/galeri-7.webp", type: "sq" },
+    { src: "public/assets/foto/galeri-8.webp", type: "oval" },
+    { src: "public/assets/foto/galeri-9.webp", type: "land" },
   ],
 
   // ---- Rekening ----
@@ -1271,7 +1276,7 @@ function renderGallery(){
   $('#gallery').innerHTML = DATA.gallery.map((g, i) => {
     const ph = `<div class="ph"><span class="ph-mark">${esc(P.initial)}&amp;${esc(Q.initial)}</span><img src="${esc(g.src)}" alt="Foto ${i+1}" loading="lazy" onerror="this.remove()"></div>`;
     if (g.type === 'oval') return `<button class="g-item g-ov rv" style="--i:${i%2}" data-i="${i}" aria-label="Buka foto ${i+1}">${ph}<img loading="lazy" decoding="async" class="frame" src="${OVAL_FRAME}" alt=""></button>`;
-    return `<button class="g-item g-sq rv" style="--i:${i%2}" data-i="${i}" aria-label="Buka foto ${i+1}">${ph}</button>`;
+    return `<button class="g-item g-sq${g.type === 'land' ? ' land' : ''} rv" style="--i:${i%2}" data-i="${i}" aria-label="Buka foto ${i+1}">${ph}</button>`;
   }).join('');
 }
 function renderGift(){

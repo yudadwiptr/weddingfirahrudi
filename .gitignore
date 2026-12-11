@@ -6,3 +6,6 @@ Thumbs.db
 
 # sumber lagu asli (12,9 MB); yang dipakai: public/raja-siuroe.mp3
 public/RAJA SIUROE - LIZA RAHMI.mp3
+
+# foto asli klien; yang dipakai: public/assets/foto/*.webp (tools/photos_web.py)
+public/photos/

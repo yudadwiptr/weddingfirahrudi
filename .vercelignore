@@ -2,3 +2,4 @@ tools/
 supabase/
 .claude/
 *.jfif
+public/photos/

@@ -1,0 +1,54 @@
+"""
+Siapkan foto klien untuk undangan (WebP).
+
+Cara pakai (dari folder proyek):
+    python tools/photos_web.py
+
+Input : public/photos/*.jpeg  (foto asli dari klien, tidak diubah)
+Output: public/assets/foto/pria.webp, wanita.webp  (potongan untuk bingkai oval)
+        public/assets/foto/galeri-1.webp ... galeri-9.webp
+"""
+import glob
+import os
+
+from PIL import Image, ImageOps
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = sorted(glob.glob(os.path.join(ROOT, "public/photos/*.jpeg")))
+OUT = os.path.join(ROOT, "public/assets/foto")
+
+
+def open_photo(n):
+    """n = nomor urut foto (1-based) sesuai urutan nama file."""
+    return ImageOps.exif_transpose(Image.open(SRC[n - 1])).convert("RGB")
+
+
+def portrait(n, face_x, face_y, width_frac, name):
+    """Potong 3:4 dengan wajah di 50% horizontal dan 40% vertikal potongan."""
+    im = open_photo(n)
+    W, H = im.size
+    w = int(W * width_frac)
+    h = int(w * 4 / 3)
+    left = max(0, min(W - w, int(face_x * W - w / 2)))
+    top = max(0, min(H - h, int(face_y * H - h * 0.40)))
+    crop = im.crop((left, top, left + w, top + h))
+    crop.thumbnail((720, 960), Image.LANCZOS)
+    crop.save(os.path.join(OUT, name), "WEBP", quality=84, method=6)
+    print(name, crop.size)
+
+
+def gallery(order):
+    for i, n in enumerate(order, 1):
+        im = open_photo(n)
+        im.thumbnail((1200, 1200), Image.LANCZOS)
+        dst = os.path.join(OUT, f"galeri-{i}.webp")
+        im.save(dst, "WEBP", quality=80, method=6)
+        print(f"galeri-{i}.webp <- foto #{n}", im.size, os.path.getsize(dst) // 1024, "KB")
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    portrait(8, 0.52, 0.19, 0.32, "pria.webp")      # Rudy berdiri (foto #8)
+    portrait(9, 0.33, 0.31, 0.62, "wanita.webp")    # close-up Firah (foto #9)
+    # urutan galeri: foto nomor ... (lihat urutan nama file di public/photos)
+    gallery([7, 1, 3, 4, 9, 8, 2, 6, 5])
