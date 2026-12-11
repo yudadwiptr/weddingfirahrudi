@@ -37,6 +37,23 @@ def portrait(n, face_x, face_y, width_frac, name):
     print(name, crop.size)
 
 
+def oval_thumb(i, n, face_x, face_y, width_frac, face_pos=0.35, hpos=0.5):
+    """Potongan 3:4 khusus slide berbingkai oval (wajah di tengah oval).
+    Foto utuh tetap galeri-i.webp untuk lightbox. hpos > 0.5 menggeser subjek
+    ke kanan (bingkai oval punya rangkaian bunga di sisi kiri)."""
+    im = open_photo(n)
+    W, H = im.size
+    w = int(W * width_frac)
+    h = int(w * 4 / 3)
+    left = max(0, min(W - w, int(face_x * W - w * hpos)))
+    top = max(0, min(H - h, int(face_y * H - h * face_pos)))
+    crop = im.crop((left, top, left + w, top + h))
+    crop.thumbnail((720, 960), Image.LANCZOS)
+    name = f"galeri-{i}-oval.webp"
+    crop.save(os.path.join(OUT, name), "WEBP", quality=84, method=6)
+    print(name, "<- foto #%d" % n, crop.size)
+
+
 def gallery(order):
     for i, n in enumerate(order, 1):
         im = open_photo(n)
@@ -52,3 +69,6 @@ if __name__ == "__main__":
     portrait(9, 0.33, 0.31, 0.62, "wanita.webp")    # close-up Firah (foto #9)
     # urutan galeri: foto nomor ... (lihat urutan nama file di public/photos)
     gallery([7, 1, 3, 4, 9, 8, 2, 6, 5])
+    # slide berbingkai oval: potongan berpusat di wajah
+    oval_thumb(3, 3, 0.61, 0.22, 0.66, 0.42, 0.54)    # Rudy & Firah berdiri (foto #3)
+    oval_thumb(8, 6, 0.50, 0.38, 0.72, 0.44, 0.60)    # Firah di taman (foto #6)
